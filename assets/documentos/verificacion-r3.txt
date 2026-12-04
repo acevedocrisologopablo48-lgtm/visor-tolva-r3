@@ -1,0 +1,46 @@
+﻿TOLVA DE CARBÓN · RESULTADOS DE VERIFICACIÓN R3
+
+Geometría y uniones
+Boca 5.500 × 2.000 mm. Descarga frontal 2.800 × 900 mm. Fondo cerrado. Altura total 2.000 mm.
+Hojas deslizantes de 470 y 940 mm. Se ajustaron encuentros de perfiles, ménsulas, apoyos, orejas
+perforadas, fijaciones de resguardos y retención axial de pasadores. Se comprobaron los contactos
+de los soportes añadidos a las trabas y la holgura de 5 mm del nervio trasero en las dos posiciones.
+
+Barrido de recorrido
+48 posiciones regulares; paso 10.000 mm; 0 subintervalos AABB muestreados adicionalmente; 18331 pares posición relativa constante; 11804 pares movimiento relativo; 183 candidatos AABB; 653 operaciones booleanas; 0 solapes; 4 casos de envolvente de engrane; 0 errores; 0 consultas de respaldo; 0 solapes por debajo de 0.1 mm3.
+Los casos ENVOLVENTE_ENGRANE corresponden a modelos simplificados de piñón y cremallera.
+  ENVOLVENTE_ENGRANE · [53] Envolvente cremallera fija m8 izq / [85] Envolvente de piñón con alojamiento Cerrada izq · 83101.342204 mm³ · 0–470 mm
+  ENVOLVENTE_ENGRANE · [57] Cremallera móvil Cerrada izq / [85] Envolvente de piñón con alojamiento Cerrada izq · 83101.342204 mm³ · 0–470 mm
+  ENVOLVENTE_ENGRANE · [95] Envolvente cremallera fija m8 der / [228] Envolvente de piñón con alojamiento Cerrada der · 83101.342204 mm³ · 0–470 mm
+  ENVOLVENTE_ENGRANE · [100] Cremallera móvil Cerrada der / [228] Envolvente de piñón con alojamiento Cerrada der · 83101.342204 mm³ · 0–470 mm
+
+Comprobación de contactos en las configuraciones nativas
+Compuerta cerrada · 246 cuerpos; 30135 pares; 477 candidatos AABB; 183 booleanas; 4 solapes >= 0.1 mm3; 396 contactos; 16 holguras; 0 errores; 0 fallbacks nativos; 0 bajo umbral
+  4 cruces entre envolventes de engrane; 0 solapes de otras piezas.
+  Red de contactos y pasos de ajuste de hasta 0,30 mm · 1 grupo(s), 246 cuerpos por grupo.
+Compuerta abierta · 246 cuerpos; 30135 pares; 477 candidatos AABB; 175 booleanas; 4 solapes >= 0.1 mm3; 396 contactos; 16 holguras; 0 errores; 0 fallbacks nativos; 0 bajo umbral
+  4 cruces entre envolventes de engrane; 0 solapes de otras piezas.
+  Red de contactos y pasos de ajuste de hasta 0,30 mm · 1 grupo(s), 246 cuerpos por grupo.
+
+Operación con cucharón de 3,30 m y 5 m³ · caso base
+En vacío: ciclo simulado de 24,35 s, incluido el tiempo de espera.
+Tolva al ras: 7,65 m³, equivalentes a 9,18 t con densidad a granel supuesta de 1.200 kg/m³.
+Con cierre anticipado: 4,44 y 2,81 m³ en dos cucharones, 0,39 m³ en la tolva y cero derrame modelado.
+Con orden de cierre al alcanzar 5 m³: 2,17 m³ de derrame acumulado.
+
+El cálculo estructural de la memoria R2 usó uniones idealizadas. Queda por verificar la resistencia
+de las uniones locales R3 y su anclaje real. El dentado sigue representado por su envolvente.
+
+Acceso frontal para recepción
+Se reserva una franja recta de 3,60 m para el cucharón de 3,30 m, centrado frente a la descarga.
+Esta cota deja 150 mm por lado como reserva de trazado para el cucharón. El ancho de la vía
+y los giros del cargador dependen del equipo y de la disposición en planta.
+El carbón cae al cucharón por fuera del túnel frontal. La luz interior del túnel es de 2,921 m.
+Esta recepción directa reemplaza la opción de receptor fijo descrita en la memoria R2.
+El labio de descarga tiene su borde inferior a 371 mm del piso. En la verificación se supuso
+una nariz de hasta 300 mm de altura, con 150 mm de solape bajo el labio y la parte alta del
+cucharón a partir de Z = 950 mm, con Z = 0 en la cara frontal interior de la cuba.
+La envolvente de prueba dejó 71 mm de holgura vertical y 40,5 mm frente a las partes altas
+en ambas configuraciones nativas. Confirmar perfil, dientes y retirada con carbón en obra.
+Cerrar la compuerta antes de retirar el cucharón. Retirar en línea recta y subir o bascular
+una vez libre del labio. Mantener resguardos y separar a los peatones de la maniobra.
