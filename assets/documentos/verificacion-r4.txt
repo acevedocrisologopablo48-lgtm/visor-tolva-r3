@@ -1,0 +1,37 @@
+TOLVA DE CARBÓN R4
+TRANSFERENCIA Y ENTRADA DEL CUCHARÓN
+
+Se retiraron el piso horizontal del túnel, sus placas laterales y los empalmes del receptor.
+El escalón de 28 mm bajo el umbral da paso a una chapa de 12 mm, ancho 2795 mm y proyección
+de 435 mm, con pendiente de 7,5°. La chapa apoya en la pieza fija bajo el umbral. Se conservan
+las guardas laterales del accionamiento y el techo alto. La boca superior conserva 5500 ×
+2000 mm, la descarga 2800 × 900 mm y la altura total 2000 mm.
+
+Posición del cucharón de 3300 mm
+El eje del cucharón coincide con el eje de descarga. En SolidWorks, el proxy se traslada
+220 mm hacia la tolva (−Z) desde el origen de sus coordenadas, sin giro ni elevación.
+Su nariz queda en Z=535,5 mm y Y=300 mm. El labio llega a Z=580 mm y Y=365 mm, con un
+solape longitudinal de 44,5 mm. Entrada y retirada rectas, con compuerta cerrada
+durante la maniobra y después del fin de caída de material.
+
+Verificación geométrica
+En las configuraciones abierta y cerrada, los sólidos quedan fuera de la envolvente continua
+desde el punto de recepción hacia el exterior. Incluye descentrado de ±25 mm y elevación de
+0 a 20 mm. La separación vertical inferior conservadora fue de 8,9 mm, con ambos márgenes
+incluidos. La verificación corresponde al perfil proxy. Los dientes, el perfil real y la
+trayectoria de giro del cargador se comprueban con el equipo de obra.
+
+Ensayo parcial de transferencia
+En 35 s, el caso comparable de 454 trozos de 7–9 kg dejó 22 en el cucharón R4, 414 en la cuba,
+15 en la transferencia y 3 fuera por los costados. En el control R3, quedaron 3 en el cucharón.
+En la segunda corrida R4, de 583 trozos, quedaron 21 en el cucharón y 542 en la cuba.
+Las corridas usan contactos rígidos y fricción estimada. El flujo en la garganta terminó
+detenido. La prueba muestra mejor recepción del material que sí sale. Quedan pendientes
+la descarga a capacidad nominal y el cierre con carbón atrapado.
+
+Recorrido de la compuerta y conexiones
+SolidWorks verificó 95 posiciones cada 5 mm con 1.122 operaciones booleanas. Solo aparecieron
+los cuatro cruces de las envolventes del engrane. Las 240 piezas quedaron en una sola red
+geométrica de contacto, ajuste o transmisión. Se comprobó directamente el apoyo de la chapa
+nueva. Quedan por calificar la unión resistente de la chapa, la fijación superior, el dentado
+real y la protección frente al acceso de personas al mecanismo.
