@@ -26,7 +26,7 @@
         <div>
           <p class="eyebrow"><span></span> DISEÑO MECÁNICO · REVISIÓN 3</p>
           <h1 id="title">Tolva de carbón</h1>
-          <p class="lead">Explora la compuerta de doble hoja y la descarga frontal al cucharón.</p>
+          <p class="lead">Carga con compuerta cerrada, descarga por cucharón y cierre entre tandas.</p>
         </div>
         <dl class="dimensions" aria-label="Dimensiones principales">
           <div><dt>Boca superior</dt><dd>5,50 × 2,00 <small>m</small></dd></div>
@@ -65,6 +65,14 @@
             <label for="flowCase">Sensibilidad de flujo</label>
             <select id="flowCase"><option value="base">Referencia</option><option value="slow">Lento</option><option value="fast">Rápido</option></select>
           </div>
+          <div id="cycleOptions" class="cycle-options" hidden>
+            <label for="feedRate">Alimentación estimada</label>
+            <select id="feedRate">
+              <option value="1" selected>Una piedra por segundo</option>
+              <option value="2">Una piedra cada 2 s</option>
+              <option value="3">Una piedra cada 3 s</option>
+            </select>
+          </div>
           <p id="scenarioDescription" class="scenario-description"></p>
                     <div id="openingGauge" class="opening-gauge" role="meter" aria-label="Apertura de descarga" aria-valuemin="0" aria-valuemax="900" aria-valuenow="0">
             <div class="gauge-arc"></div>
@@ -73,9 +81,31 @@
           <div class="phase-line"><span><i aria-hidden="true"></i><strong id="phase">Preparado</strong></span><output id="clock" for="seek">0,0 s</output></div>
           <input id="seek" class="timeline" type="range" min="0" max="6" step="0.01" value="0" aria-label="Tiempo de la simulación">
           <div class="play-row"><button type="button" id="play" class="play"><span aria-hidden="true">▶</span> Reproducir</button><button type="button" id="reset" class="reset" aria-label="Volver al inicio" title="Volver al inicio">↺</button></div>
+          <div id="cycleNavigation" class="cycle-navigation" hidden>
+            <div class="speed-row"><label for="playbackSpeed">Reproducción</label><select id="playbackSpeed"><option value="auto" selected>Carga rápida · descarga 1×</option><option value="1">1×</option><option value="5">5×</option><option value="20">20×</option><option value="60">60×</option></select></div>
+            <div id="cycleMarks" class="cycle-marks" role="group" aria-label="Ir a una fase del ciclo"></div>
+            <p id="gateInterlock" class="interlock"></p>
+          </div>
           <dl class="telemetry" id="telemetry"></dl>
           <p id="scenarioFootnote" class="footnote"></p>
         </aside>
+      </section>
+
+      <section id="revision" class="documentation" aria-labelledby="review-title">
+        <div class="section-heading"><div><p class="eyebrow"><span></span> CONTROL DEL DISEÑO</p><h2 id="review-title">Verificación del ciclo</h2></div></div>
+        <div class="review-grid">
+          <article class="review-card">
+            <h3>Tandas de descarga</h3>
+            <p>El cucharón admite 5 m³. El modelo anticipa el cierre con una consigna de 4,50 m³ y mantiene el cucharón abajo hasta que finaliza la caída.</p>
+            <dl id="cycleSummary" class="review-summary" aria-label="Balance volumétrico por tanda"></dl>
+          </article>
+          <article class="review-card">
+            <h3>Ruta del carbón y uniones</h3>
+            <p><strong>CAD verificado.</strong> Los 246 cuerpos tienen una conexión prevista. En 95 posiciones no hubo interferencias fuera de las envolventes del engrane. El dentado real queda pendiente.</p>
+            <p class="review-finding"><strong>Flujo pendiente de validación.</strong> Con 583 trozos y la compuerta completamente abierta, solo 3 llegaron al cucharón en el caso mostrado. El resto quedó mayormente en la cuba y el canal.</p>
+            <div class="review-links"><a href="./assets/documentos/revision-ciclo-nominal.txt" target="_blank" rel="noopener">Resultados y alcance</a><a href="./assets/documentos/prueba-granular-reproducible.zip" download>Datos y prueba reproducible</a></div>
+          </article>
+        </div>
       </section>
 
       <section id="documentacion" class="documentation" aria-labelledby="docs-title">
@@ -89,6 +119,8 @@
             <div><h3>Estudios y resultados</h3><p>Documentación del recorrido, las uniones y el caso de descarga por gravedad.</p></div>
             <ul>
               <li><a href="./assets/documentos/verificacion-r3.txt" target="_blank" rel="noopener"><span>Verificación geométrica R3</span><small>TXT</small></a></li>
+              <li><a href="./assets/documentos/contactos-nativos-r3.csv" download><span>Contactos nativos R3</span><small>CSV</small></a></li>
+              <li><a href="./assets/documentos/recorrido-r3-5mm.csv" download><span>Barrido de 95 posiciones</span><small>CSV</small></a></li>
               <li><a href="./assets/documentos/trayectorias-carbon.csv" download><span>Trayectorias calculadas de los trozos</span><small>CSV</small></a></li>
               <li><a href="./assets/documentos/desplazamientos-vacio.csv" download><span>Recorrido medido en vacío</span><small>CSV</small></a></li>
               <li><a href="./assets/documentos/memoria-estructural.pdf" target="_blank" rel="noopener"><span>Memoria estructural de referencia</span><small>PDF</small></a></li>

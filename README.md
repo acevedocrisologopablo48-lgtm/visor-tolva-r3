@@ -21,3 +21,9 @@ npm run build
 ```
 
 La versión pública de GitHub Pages se sirve desde la rama `gh-pages`. La carpeta `dist` contiene la compilación estática.
+
+## Verificación del ciclo nominal
+
+La revisión del CAD usa 95 posiciones. El caso por tandas reproduce una secuencia de mando
+con balance volumétrico, y la prueba granular muestra por separado la retención observada con
+583 trozos. Los resultados y sus límites están en `public/assets/documentos/revision-ciclo-nominal.txt`.

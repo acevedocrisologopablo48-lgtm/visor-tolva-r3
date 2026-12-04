@@ -1,19 +1,26 @@
 import './styles.css';
 import { createViewer } from './viewer.js';
 import { scenarios, sampleScenario } from './simulation.js';
+import { FULL_CYCLE_META, fullCycleSummary, sampleFullCycle } from './cycle.js';
+import { GRANULAR_STUDY, loadGranularStudy } from './granular.js';
 
 const byId = (id)=>document.getElementById(id);
 const ui = Object.fromEntries([
   'viewport','viewportCard','viewerStatus','viewportFallback','edges','cut','fullscreen','copyLink',
   'scenario','sourceTag','scenarioDescription','volumeOptions','timing','flowCase','phase','clock','seek',
   'play','reset','telemetry','scenarioFootnote','openingGauge','openingValue',
+  'cycleOptions','feedRate','cycleNavigation','playbackSpeed','cycleMarks','gateInterlock','cycleSummary',
 ].map(id=>[id,byId(id)]));
 const fmt=new Intl.NumberFormat('es-PE',{maximumFractionDigits:2});
 const timeFmt=new Intl.NumberFormat('es-PE',{maximumFractionDigits:1,minimumFractionDigits:1});
 const integer=new Intl.NumberFormat('es-PE',{maximumFractionDigits:0});
-let choice='sample', elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
+const fullId='full-cycle';
+const studies=[FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
+let choice=fullId, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
+let stageButtons=[], cycleResult=null;
+let granularSampler=null, granularRequest=null, granularUnavailable=false;
 
-for(const meta of scenarios) {
+for(const meta of studies) {
   const option=document.createElement('option');
   option.value=meta.id;
   option.textContent=meta.title;
@@ -21,7 +28,10 @@ for(const meta of scenarios) {
 }
 ui.scenario.value=choice;
 const options=()=>({timing:ui.timing.value,flowCase:ui.flowCase.value});
+const cycleOptions=()=>({feedCadenceS:Number(ui.feedRate.value),flowCase:'base'});
 const sourceNotes={
+  [fullId]:'Balance volumétrico estimado. El ensayo granular mostró retención. Para operar, quedan por comprobar el caudal y el cierre bajo carga.',
+  granular:'Rapier3D, 35 s de descarga, contactos sin calibrar. El visor interpola posiciones cada 0,5 s. Cuatro centros quedaron sobre la boca después del asentamiento inicial.',
   sample:'Movimiento básico de SolidWorks. Se interpolan los centros medidos para reproducir la muestra en la web.',
   empty:'Recorrido de las hojas en SolidWorks. Valores intermedios del perfil de mando.',
   volume:'Modelo de volumen y caudal. Los trozos animados ilustran el flujo.',
@@ -32,8 +42,37 @@ const phaseLabels={
   opening:'Abriendo', holding:'Descargando', braking:'Orden de cierre', closing:'Cerrando',
   settling:'Material en tránsito', change:'Cambio de cucharón', done:'Ciclo terminado',
   closed:'Cerrada', open:'Apertura completa', ready:'Preparada',
+  loading:'Llenando con compuerta cerrada', 'feed-stopped':'Cinta detenida',
+  retained:'Material retenido al final',
 };
+function showTime(time){
+  if(time<60)return timeFmt.format(time)+' s';
+  const seconds=Math.floor(time);
+  return Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+}
+function updateCycleReview(summary){
+  const values=summary.buckets.map((bucket,index)=>['Cucharón '+(index+1),v(bucket.bucketM3)]);
+  values.push(['En tolva al terminar',v(summary.remainingM3)],['Derrame calculado',v(summary.overflowM3)]);
+  ui.cycleSummary.replaceChildren(...values.map(([label,value])=>{
+    const item=document.createElement('div');
+    const title=document.createElement('dt');
+    const stat=document.createElement('dd');
+    title.textContent=label;stat.textContent=value;item.append(title,stat);
+    return item;
+  }));
+}
 function stats(state){
+  if(state.id==='granular') return [
+    ['Trozos en la cuba',integer.format(state.grainHopper)],
+    ['En el canal',integer.format(state.grainChannel)],
+    ['En el cucharón',integer.format(state.grainBucket)],
+    ['Fuera del conjunto',integer.format(state.grainOutside)],
+  ];
+  if(state.id===fullId) return [
+    ['Carbón en tolva',v(state.fillVolumeM3)],['En cucharón '+state.bucketIndex,v(state.bucketM3)],
+    [state.feedEnabled?'Trozos alimentados':'Material en tránsito',state.feedEnabled?integer.format(state.loadedPieces)+' / '+integer.format(state.totalPieces):v(state.inFlightM3)],
+    ['Derrame calculado',v(state.overflowM3)],
+  ];
   if(state.id==='volume') return [
     ['Carbón en tolva',v(state.fillVolumeM3)],['En cucharón '+state.bucketIndex,v(state.bucketM3)],
     ['Derrame acumulado',v(state.overflowM3)],['Caudal',fmt.format(state.flowM3s ?? 0)+' m³/s'],
@@ -53,12 +92,17 @@ const tele = Array.from({length:4},()=>{
   return {label,number};
 });
 function refresh() {
-  const state=sampleScenario(choice,elapsed,options());
+  const state=choice===fullId?sampleFullCycle(elapsed,cycleOptions()):
+    choice==='granular'?granularSampler(elapsed):sampleScenario(choice,elapsed,options());
   lastState=state;
   ui.seek.max=state.duration;
   ui.seek.value=state.time;
-  ui.clock.textContent=timeFmt.format(state.time)+' / '+timeFmt.format(state.duration)+' s';
+  ui.clock.textContent=showTime(state.time)+' / '+showTime(state.duration);
   ui.phase.textContent=phaseLabels[state.phase] || state.phase;
+  if(choice===fullId){
+    ui.gateInterlock.textContent=state.feedEnabled?'Cinta activa · descarga cerrada':state.canChangeBucket?'Compuerta cerrada · retirada habilitada en el modelo':state.gateClosed?'Compuerta cerrada':'Cucharón posicionado · mantener en su sitio';
+    for(const button of stageButtons)button.setAttribute('aria-current',String(button.dataset.stage===state.stage));
+  }
   ui.openingValue.textContent=mm(state.openingMm);
   const ratio=Math.max(0,Math.min(1,state.openingMm/900));
   ui.openingGauge.style.setProperty('--progress',(ratio*180)+'deg');
@@ -80,7 +124,12 @@ function setPlaying(value) {
   if(!frameRequest)frameRequest=requestAnimationFrame(step);
 }
 function step(now){
-  elapsed+=Math.min((now-last)/1000,.15);
+  const delta=Math.min((now-last)/1000,.15);
+  const setting=choice===fullId?ui.playbackSpeed.value:'1';
+  if(setting==='auto'){
+    const fast=Math.min(delta,Math.max(0,cycleResult.loadingDuration-elapsed)/60);
+    elapsed+=fast*60+delta-fast;
+  }else elapsed+=delta*Number(setting);
   last=now;
   const state=refresh();
   if(state.time>=state.duration){elapsed=state.duration;setPlaying(false);return;}
@@ -90,16 +139,48 @@ function choose(){
   setPlaying(false);
   choice=ui.scenario.value;
   elapsed=0;
-  const meta=scenarios.find(s=>s.id===choice);
+  const meta=studies.find(s=>s.id===choice);
   ui.volumeOptions.hidden=choice!=='volume';
-  ui.sourceTag.textContent=choice==='volume'?'MODELO VOLUMÉTRICO':'SOLIDWORKS';
+  ui.cycleOptions.hidden=choice!==fullId;
+  ui.cycleNavigation.hidden=choice!==fullId;
+  ui.sourceTag.textContent=choice==='granular'?'ENSAYO GRANULAR':choice==='volume'||choice===fullId?'MODELO VOLUMÉTRICO':'SOLIDWORKS';
   ui.scenarioDescription.textContent=meta.description;
   ui.scenarioFootnote.textContent=sourceNotes[choice];
-  refresh();
+  if(choice==='granular'&&!granularSampler){
+    ui.phase.textContent=granularUnavailable?'Ensayo no disponible':'Cargando trayectorias';
+    if(!granularRequest&&!granularUnavailable){
+      granularRequest=loadGranularStudy().then(sampler=>{
+        granularSampler=sampler;
+        if(choice==='granular')choose();
+      }).catch(error=>{
+        console.error(error);
+        granularUnavailable=true;
+        if(choice==='granular')choose();
+      });
+    }
+    ui.play.disabled=ui.seek.disabled=ui.reset.disabled=true;
+    return;
+  }
+  ui.play.disabled=ui.seek.disabled=ui.reset.disabled=false;
+  if(choice===fullId){
+    cycleResult=fullCycleSummary(cycleOptions());
+    stageButtons=cycleResult.stages.map(stage=>{
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=stage.label;
+      button.dataset.stage=stage.id;
+      button.addEventListener('click',()=>{setPlaying(false);elapsed=stage.startS;refresh();});
+      return button;
+    });
+    ui.cycleMarks.replaceChildren(...stageButtons);
+    updateCycleReview(cycleResult);
+  }
+  if(choice!=='granular'||granularSampler)refresh();
 }
 ui.scenario.addEventListener('change',choose);
 ui.timing.addEventListener('change',choose);
 ui.flowCase.addEventListener('change',choose);
+ui.feedRate.addEventListener('change',choose);
 ui.seek.addEventListener('input',()=>{
   setPlaying(false);
   elapsed=Number(ui.seek.value);
@@ -146,7 +227,7 @@ try{
   viewer=await createViewer(ui.viewport);
   viewer.setEdges(ui.edges.checked);
   viewer.setCut(ui.cut.checked);
-  refresh();
+  if(choice!=='granular'||granularSampler)refresh();
   ui.viewerStatus.textContent='Geometría CAD exportada de SolidWorks';
   ui.viewportCard.dataset.ready='true';
 } catch(error){

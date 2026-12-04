@@ -1,0 +1,75 @@
+TOLVA DE CARBÓN R3
+VERIFICACIÓN DEL CICLO NOMINAL Y DEL PASO DEL MATERIAL
+
+1. CAD NATIVO. UNIONES, RECORRIDO Y ACCESO
+Se reabrió el R3 vigente en SolidWorks y se verificaron 246 sólidos en cada posición extrema.
+En cada extremo, 396 pares dieron distancia cero y 16 pares de ajuste dieron 0,150 mm de juego.
+Doce conjuntos por contacto exacto pasan a dos al reconocer esos juegos mecánicos (232 + 14).
+La hoja inferior de 14 cuerpos queda vinculada por la transmisión prevista. Así, los 246 cuerpos
+se vinculan en la red de montaje y movimiento. Los contactos de CAD no prueban la resistencia
+de cordones, pernos, anclajes ni engranajes.
+
+Se evaluaron 95 posiciones, cada 5 mm de carrera de la hoja superior. Las 1.123 operaciones
+booleanas dieron cero solapes ajenos al engrane simplificado y cero errores de cálculo. Quedan
+cuatro cruces entre envolventes de piñón y cremallera (83.092 mm³ por par en las poses reales).
+Deben verificarse el dentado y las uniones resistentes antes de fabricar.
+
+Fondo interior de 37,8°. La boca libre es de 2,80 × 0,90 m. El contacto del apoyo con el umbral
+y el piso se confirmó en CAD. Hay un desnivel descendente de 39 mm a z=145 mm y un piso
+horizontal hasta z=895,5 mm. Las placas laterales del tramo de salida empiezan en z=658 mm.
+La recepción es frontal. Se mantienen la franja nominal de 3,60 m y los 71 mm de holgura
+vertical para la nariz supuesta del cucharón. Debe comprobarse con dientes y cucharón real,
+en la postura de entrada y retirada con carga.
+
+2. BALANCE VOLUMÉTRICO Y ORDEN DE OPERACIÓN
+Capacidad geométrica al ras: 7,6467 m³. El modelo usa 1.200 kg/m³ y 8 kg por trozo como
+supuestos. Equivalen a 9.176 kg y 1.147 trozos. Con 1 s/trozo, la carga dura 19 min 07 s.
+La compuerta queda cerrada durante toda la alimentación. La cinta se detiene y el modelo
+espera 2 s antes de abrir. El cucharón está en recepción y el objetivo es 4,50 de 5 m³.
+En el primer cucharón la orden de cierre se anticipa cuando hay 1,71 m³ en el cucharón
+y el modelo prevé 2,73 m³ adicionales hasta completar el cierre y la caída. La retirada
+solo se habilita una vez cerradas ambas hojas y con material en tránsito igual a cero.
+Tras una pausa de 6 s, el segundo cucharón recibe el material que aún puede salir.
+
+Caso de referencia: 4,44 m³ y 2,81 m³ en dos cucharones. Remanente 0,39 m³ (unos 472 kg
+a la densidad asumida). Derrame calculado 0 m³ y cierre final completo en el modelo.
+Los tiempos, caudales, pesos y rendimientos son valores de cálculo. Los 1,71 m³ del disparo
+resultan de este escenario. El caudal medido y el retardo real deben gobernar el ajuste.
+
+3. PRUEBA GRANULAR INDEPENDIENTE
+Rapier3D 0.21.0. Partículas rígidas convexas basadas en el trozo CAD de ancho 254 mm y masa
+variable de 7 a 9 kg, con la gravedad, contactos, canal horizontal y cucharón nominales.
+Las pruebas parten de un lecho precolocado y asentado durante 4 s con la compuerta cerrada.
+El llenado continuo de la cinta figura en el modelo volumétrico. El caso de 583 trozos
+alcanza 4.663 kg, alrededor del 51 % de la masa de cálculo. Cuatro centros quedaron por
+encima del borde después del asentamiento inicial. El caso de 454 quedó dentro del borde.
+La fricción y la distribución real de formas y tamaños carecen de calibración de campo.
+
+Resultados por centros de partículas al final
+Caso                    Trozos   En cuba   En canal   En cuch.   Fuera
+Fricción 0,52 / 0,45       454      413        36           3        2
+Menor fricción 0,30 / 0,25 454      355        84           6        9
+Mayor carga, 35 s          583      544        34           3        2
+Paso temporal a la mitad   583      547        34           1        1
+Cierre y reapertura, 45 s  583      538        39           4        2
+
+En la corrida de 45 s se cerraron las hojas por recorrido prescrito y luego se reabrieron
+con el mismo cucharón. Al cierre, solo habían llegado cuatro. El ensayo tampoco calcula
+la fuerza para cerrar sobre fragmentos atrapados. Una trayectoria individual logra llegar
+al cucharón. Con el lecho denso aparece retención cerca de la garganta y en el canal.
+Quitar el tramo horizontal en una prueba diagnóstica tampoco liberó el lecho y aumentó
+la expulsión fuera del cucharón. El resultado apunta a más de una condición de paso.
+
+El proxy de 8 kg tiene 0,006182 m³ de sólido, unos 1.294 kg/m³. Representar 1.200 kg/m³
+a granel con esos mismos trozos exigiría aproximadamente 93 % de empaque. Los 9.176 kg
+siguen siendo una hipótesis de diseño. Conviene medir la densidad a granel real.
+
+ESTADO DEL R3
+Recorrido y conexión geométrica revisados dentro del modelo CAD. Flujo a capacidad nominal,
+cierre bajo carga y llenado por tandas pendientes de validación. El modelo de mando queda
+disponible para estudiar la secuencia. La prueba granular no respalda asegurar la descarga
+operativa con la geometría actual. Para ajustar la garganta y el canal, se requieren el
+carbón real, mediciones de fricción y una nueva validación con el perfil del cucharón.
+
+Archivos de evidencia: contactos de SolidWorks, barrido a 5 mm, trayectorias y resultados
+de la corrida granular, y paquete reproducible con el script y las corridas de sensibilidad.

@@ -164,6 +164,7 @@ export async function createViewer(parent) {
   setup(cucharon,.82);
   setup(carbon,.62);
   scene.add(tolva,cucharon);
+  const bucketHome=cucharon.position.z;
   const upper=tolva.getObjectByName('hoja_superior');
   const lower=tolva.getObjectByName('hoja_inferior');
   if(!upper||!lower) {
@@ -189,6 +190,10 @@ export async function createViewer(parent) {
     stone.traverse(n=>{if(n.isLineSegments)edgeLines.push(n);});
     return stone;
   });
+  const incoming=carbon.clone(true);
+  incoming.visible=false;
+  scene.add(incoming);
+  incoming.traverse(node=>{if(node.isLineSegments)edgeLines.push(node);});
 
   const coalMaterial=new THREE.MeshStandardMaterial({color:colors.coal,roughness:.89,metalness:.05,side:THREE.DoubleSide});
   clipMaterials.add(coalMaterial);
@@ -197,10 +202,46 @@ export async function createViewer(parent) {
   const heap=makeFill(new Array(15).fill(0),
     [0,1,4,1,2,4,2,3,4,3,0,4,0,3,2,0,2,1],coalMaterial);
   scene.add(fill,heap);
+  // A shallow layer of faceted rocks makes the bulk surface legible from above.
+  const surfaceCount=160;
+  const stoneShell=carbon.getObjectByProperty('isMesh',true);
+  const surface=stoneShell ? new THREE.InstancedMesh(stoneShell.geometry,coalMaterial,surfaceCount) : null;
+  const granularBed=stoneShell ? new THREE.InstancedMesh(stoneShell.geometry,coalMaterial,583) : null;
+  const pebble=new THREE.Object3D();
+  let previousHeight=-1;
+  if(surface){
+    surface.visible=false;
+    surface.frustumCulled=false;
+    surface.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    for(let i=0;i<surfaceCount;i++)surface.setColorAt(i,new THREE.Color().setScalar(.75+(i%9)*.043));
+    scene.add(surface);
+  }
+  if(granularBed){
+    granularBed.visible=false;
+    granularBed.frustumCulled=false;
+    granularBed.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    granularBed.castShadow=true;
+    granularBed.receiveShadow=true;
+    for(let i=0;i<granularBed.count;i++)granularBed.setColorAt(i,new THREE.Color().setScalar(.70+(i%13)*.037));
+    scene.add(granularBed);
+  }
 
   function update(state) {
     upper.position.y=upperY+state.upperMm/1000;
     lower.position.y=lowerY+state.lowerMm/1000;
+    if(granularBed){
+      granularBed.visible=Boolean(state.grainPositions);
+      if(granularBed.visible){
+        for(let i=0;i<granularBed.count;i++){
+          pebble.position.fromArray(state.grainPositions,i*3);
+          pebble.rotation.set(0,2.39996*i,0);
+          pebble.scale.setScalar(1);
+          pebble.updateMatrix();
+          granularBed.setMatrixAt(i,pebble.matrix);
+        }
+        granularBed.instanceMatrix.needsUpdate=true;
+      }
+    }
     for(let i=0;i<stones.length;i++){
       const rock=state.stones[i], target=stones[i];
       target.visible=Boolean(rock);
@@ -209,17 +250,51 @@ export async function createViewer(parent) {
         target.rotation.set(.32*i+.5*state.time,.82*i+.25*state.time,.19*i);
       }
     }
-    const h=clamp(state.fillHeightM ?? 0,0,1.55), open=state.id==='volume';
-    fill.visible=open&&h>.015;
+    const h=clamp(state.fillHeightM ?? 0,0,1.55);
+    const full=state.id==='full-cycle';
+    const bulk=state.id==='volume'||full;
+    const transfer=state.changeProgress;
+    const movingBucket=full&&transfer!=null;
+    const movement=movingBucket?Math.sin(Math.PI*clamp(transfer,0,1))*3:0;
+    cucharon.position.z=bucketHome+movement;
+    const feedPeriod=state.feedCadenceS ?? 1;
+    const fallTime=Math.sqrt(5/9.81);
+    const impactAge=state.time%feedPeriod;
+    incoming.visible=full&&state.feedEnabled&&impactAge<fallTime;
+    if(incoming.visible){
+      const impactY=Math.max(.45+.775*.69,.45+h);
+      incoming.position.set(.08*Math.sin(Math.floor(state.time/feedPeriod)*2.6),impactY+2.5-4.905*impactAge**2,-.69);
+      incoming.rotation.set(state.time*1.1,.5,state.time*1.4);
+    }
+    fill.visible=bulk&&h>.015;
     if(fill.visible){
-      const width=1.9+.85*h/1.55-.026, y=.452+h, depth=-h/.775+.009;
+      const width=1.9+.85*h/1.55-.026, y=.448+h, depth=-h/.775+.009;
       const p=fill.geometry.getAttribute('position');
       p.array.set([-1.875,.46,.002,1.875,.46,.002,-width,y,.002,width,y,.002,-width,y,depth,width,y,depth]);
       p.needsUpdate=true;
       fill.geometry.computeVertexNormals();
     }
-    const v=state.bucketM3 ?? 0;
-    heap.visible=open&&v>.05;
+    if(surface){
+      surface.visible=bulk&&h>.18;
+      if(surface.visible&&Math.abs(previousHeight-h)>.006){
+        previousHeight=h;
+        const availableDepth=h/.775-.185;
+        const availableWidth=1.9+.85*h/1.55-.14;
+        surface.count=Math.min(surfaceCount,Math.ceil(35+55*availableDepth));
+        for(let i=0;i<surface.count;i++){
+          const px=(i*.61803398875)%1, pz=(i*.41421356237)%1;
+          pebble.position.set((px*2-1)*availableWidth,.428+h,-.085-pz*availableDepth);
+          pebble.rotation.set(.3*i,.9*i,.65*i);
+          pebble.scale.setScalar(.58+(i%7)*.07);
+          pebble.updateMatrix();
+          surface.setMatrixAt(i,pebble.matrix);
+        }
+        surface.instanceMatrix.needsUpdate=true;
+      }
+    }
+    const v=movingBucket&&transfer>=.5?0:(state.bucketM3 ?? 0);
+    heap.visible=bulk&&v>.05;
+    heap.position.z=movement;
     if(heap.visible){
       const peak=.20+Math.pow(v/5,.85)*.92, x=.56+Math.sqrt(v/5)*.94;
       const p=heap.geometry.getAttribute('position');
@@ -229,7 +304,8 @@ export async function createViewer(parent) {
     }
     for(let i=0;i<stream.length;i++){
       const rock=stream[i];
-      rock.visible=open&&i<Math.ceil(clamp((state.flowM3s ?? 0)*13,0,14));
+      const amount=Math.max(state.flowM3s ?? 0,(state.inFlightM3 ?? 0)*2);
+      rock.visible=bulk&&i<Math.ceil(clamp(amount*13,0,14));
       if(rock.visible) {
         const q=(state.time*2.3+i*.167)%1;
         const x=Math.sin((i+1)*93.4)*1.25;

@@ -118,6 +118,10 @@ function level(volume) {
   return HEIGHT_M * (lower + fraction) / 520;
 }
 
+export function fillLevelForVolume(volumeM3) {
+  return level(clamp(volumeM3, 0, FULL_VOLUME_M3));
+}
+
 function scenarioOptions(options) {
   const { timing = 'prior', flowCase = 'base' } = options ?? {};
   if (timing !== 'prior' && timing !== 'late') throw new RangeError('Momento de cierre desconocido.');
@@ -160,6 +164,8 @@ function volumeCycle(options) {
   const transit = new Float64Array(FLIGHT_STEPS);
   const frames = [];
   const bucketEndings = [];
+  const bucketStarts = [{ time: 0, bucketIndex: 1 }];
+  const closeOrders = [];
   let remaining = FULL_VOLUME_M3;
   let current = 0;
   let overflow = 0;
@@ -174,6 +180,7 @@ function volumeCycle(options) {
   let lowFlowTime = 0;
   let firstClose = null;
   let done = false;
+  let lastStoredState;
 
   for (let i = 0; i < 11000 && !done; i++) {
     const time = i * DT;
@@ -192,6 +199,11 @@ function volumeCycle(options) {
       const depleted = state === 'holding' && lowFlowTime > 2;
 
       if (anticipate || late || depleted) {
+        const reason = anticipate ? 'forecast' : late ? 'target-reached' : 'low-flow';
+        closeOrders.push({
+          time, bucketIndex, reason, bucketM3: current, inFlightM3: Math.max(0, inFlight),
+          openingMm: apertureM(travel) * 1000, fillVolumeM3: remaining,
+        });
         if (firstClose === null) {
           firstClose = { time, bucketM3: current, openingMm: apertureM(travel) * 1000,
             fillVolumeM3: remaining };
@@ -219,9 +231,10 @@ function volumeCycle(options) {
         }
         break;
       case 'settling':
-        if (time - phaseStarted >= 0.55) {
+        if (time - phaseStarted >= 0.55 && travel === 0 && inFlight <= 1e-8) {
           bucketEndings.push({ time, bucketIndex, bucketM3: current, fillVolumeM3: remaining,
-            overflowM3: overflow });
+            overflowM3: overflow, gateClosed: true, gateClosedSinceS: phaseStarted,
+            inFlightM3: Math.max(0, inFlight) });
           if (bucketIndex === 1 && remaining > terminal + 0.015 && current >= BUCKET_TARGET_M3 - 0.18) {
             state = 'change';
             phaseStarted = time;
@@ -237,6 +250,7 @@ function volumeCycle(options) {
           current = 0;
           lowFlowTime = 0;
           state = 'opening';
+          bucketStarts.push({ time, bucketIndex });
         }
         break;
       default:
@@ -256,15 +270,18 @@ function volumeCycle(options) {
       overflow += received - fits;
     }
 
-    if (i % 4 === 0 || done) {
+    if (i % 4 === 0 || done || state !== lastStoredState) {
       frames.push({ time, travel, remaining, current, overflow, captured, inFlight,
         bucketIndex, state, flow: release / DT });
+      lastStoredState = state;
     }
   }
 
   const data = {
     frames,
     bucketEndings,
+    bucketStarts,
+    closeOrders,
     firstClose,
     remaining,
     captured,
@@ -294,6 +311,8 @@ export function volumeSummary(options = {}) {
     bucketTargetM3: BUCKET_TARGET_M3,
     firstClose: data.firstClose ? { ...data.firstClose } : null,
     bucketEndings: data.bucketEndings.map((row) => ({ ...row })),
+    bucketStarts: data.bucketStarts.map((row) => ({ ...row })),
+    closeOrders: data.closeOrders.map((row) => ({ ...row })),
     massBalanceErrorM3: data.discrepancy,
     finished: data.finished,
   };
