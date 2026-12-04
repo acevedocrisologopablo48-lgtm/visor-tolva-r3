@@ -27,3 +27,9 @@ La versión pública de GitHub Pages se sirve desde la rama `gh-pages`. La carpe
 La revisión del CAD usa 95 posiciones. El caso por tandas reproduce una secuencia de mando
 con balance volumétrico, y la prueba granular muestra por separado la retención observada con
 583 trozos. Los resultados y sus límites están en `public/assets/documentos/revision-ciclo-nominal.txt`.
+
+## R4 · transferencia corta
+
+El R4 retira el piso plano del túnel y sus empalmes. El cucharón de referencia mide 3,30 m y avanza 220 mm respecto a R3.
+El escenario R4 carga la geometría nueva y las trayectorias del ensayo parcial. Los demás estudios conservan la geometría R3.
+Las comprobaciones y sus límites se explican en `public/assets/documentos/verificacion-r4.txt`.

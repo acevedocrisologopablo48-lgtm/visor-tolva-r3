@@ -2,7 +2,7 @@ import './styles.css';
 import { createViewer } from './viewer.js';
 import { scenarios, sampleScenario } from './simulation.js';
 import { FULL_CYCLE_META, fullCycleSummary, sampleFullCycle } from './cycle.js';
-import { GRANULAR_STUDY, loadGranularStudy } from './granular.js';
+import { GRANULAR_STUDY, R4_STUDY, loadGranularStudy } from './granular.js';
 
 const byId = (id)=>document.getElementById(id);
 const ui = Object.fromEntries([
@@ -15,15 +15,17 @@ const fmt=new Intl.NumberFormat('es-PE',{maximumFractionDigits:2});
 const timeFmt=new Intl.NumberFormat('es-PE',{maximumFractionDigits:1,minimumFractionDigits:1});
 const integer=new Intl.NumberFormat('es-PE',{maximumFractionDigits:0});
 const fullId='full-cycle';
-const studies=[FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
-let choice=fullId, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
+const r4Id=R4_STUDY.id;
+const studies=[R4_STUDY,FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
+const isGranular=(id)=>id==='granular'||id===r4Id;
+let choice=r4Id, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
 let stageButtons=[], cycleResult=null;
-let granularSampler=null, granularRequest=null, granularUnavailable=false;
+const granularSamplers=new Map(), granularRequests=new Map(), granularUnavailable=new Set();
 
 for(const meta of studies) {
   const option=document.createElement('option');
   option.value=meta.id;
-  option.textContent=meta.title;
+  option.textContent=meta.id===r4Id?meta.title:meta.title+' · R3';
   ui.scenario.append(option);
 }
 ui.scenario.value=choice;
@@ -32,6 +34,7 @@ const cycleOptions=()=>({feedCadenceS:Number(ui.feedRate.value),flowCase:'base'}
 const sourceNotes={
   [fullId]:'Balance volumétrico estimado. El ensayo granular mostró retención. Para operar, quedan por comprobar el caudal y el cierre bajo carga.',
   granular:'Rapier3D, 35 s de descarga, contactos sin calibrar. El visor interpola posiciones cada 0,5 s. Cuatro centros quedaron sobre la boca después del asentamiento inicial.',
+  [r4Id]:'Ensayo parcial de partículas rígidas, con gravedad y fricción estimada. La animación interpola las posiciones calculadas cada 0,5 s.',
   sample:'Movimiento básico de SolidWorks. Se interpolan los centros medidos para reproducir la muestra en la web.',
   empty:'Recorrido de las hojas en SolidWorks. Valores intermedios del perfil de mando.',
   volume:'Modelo de volumen y caudal. Los trozos animados ilustran el flujo.',
@@ -62,7 +65,7 @@ function updateCycleReview(summary){
   }));
 }
 function stats(state){
-  if(state.id==='granular') return [
+  if(isGranular(state.id)) return [
     ['Trozos en la cuba',integer.format(state.grainHopper)],
     ['En el canal',integer.format(state.grainChannel)],
     ['En el cucharón',integer.format(state.grainBucket)],
@@ -93,7 +96,7 @@ const tele = Array.from({length:4},()=>{
 });
 function refresh() {
   const state=choice===fullId?sampleFullCycle(elapsed,cycleOptions()):
-    choice==='granular'?granularSampler(elapsed):sampleScenario(choice,elapsed,options());
+    isGranular(choice)?granularSamplers.get(choice)(elapsed):sampleScenario(choice,elapsed,options());
   lastState=state;
   ui.seek.max=state.duration;
   ui.seek.value=state.time;
@@ -111,7 +114,10 @@ function refresh() {
     tele[i].label.textContent=label;
     tele[i].number.textContent=number;
   }
-  if(viewer)viewer.update(state);
+  if(viewer){
+    viewer.update(state);
+    ui.viewerStatus.textContent=choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
+  }
   return state;
 }
 function setPlaying(value) {
@@ -143,20 +149,21 @@ function choose(){
   ui.volumeOptions.hidden=choice!=='volume';
   ui.cycleOptions.hidden=choice!==fullId;
   ui.cycleNavigation.hidden=choice!==fullId;
-  ui.sourceTag.textContent=choice==='granular'?'ENSAYO GRANULAR':choice==='volume'||choice===fullId?'MODELO VOLUMÉTRICO':'SOLIDWORKS';
+  ui.sourceTag.textContent=isGranular(choice)?'ENSAYO GRANULAR':choice==='volume'||choice===fullId?'MODELO VOLUMÉTRICO':'SOLIDWORKS';
   ui.scenarioDescription.textContent=meta.description;
   ui.scenarioFootnote.textContent=sourceNotes[choice];
-  if(choice==='granular'&&!granularSampler){
-    ui.phase.textContent=granularUnavailable?'Ensayo no disponible':'Cargando trayectorias';
-    if(!granularRequest&&!granularUnavailable){
-      granularRequest=loadGranularStudy().then(sampler=>{
-        granularSampler=sampler;
-        if(choice==='granular')choose();
+  if(isGranular(choice)&&!granularSamplers.has(choice)){
+    const selected=choice;
+    ui.phase.textContent=granularUnavailable.has(selected)?'Ensayo no disponible':'Cargando trayectorias';
+    if(!granularRequests.has(selected)&&!granularUnavailable.has(selected)){
+      granularRequests.set(selected,loadGranularStudy(selected).then(sampler=>{
+        granularSamplers.set(selected,sampler);
+        if(choice===selected)choose();
       }).catch(error=>{
         console.error(error);
-        granularUnavailable=true;
-        if(choice==='granular')choose();
-      });
+        granularUnavailable.add(selected);
+        if(choice===selected)choose();
+      }));
     }
     ui.play.disabled=ui.seek.disabled=ui.reset.disabled=true;
     return;
@@ -175,7 +182,7 @@ function choose(){
     ui.cycleMarks.replaceChildren(...stageButtons);
     updateCycleReview(cycleResult);
   }
-  if(choice!=='granular'||granularSampler)refresh();
+  refresh();
 }
 ui.scenario.addEventListener('change',choose);
 ui.timing.addEventListener('change',choose);
@@ -222,13 +229,13 @@ ui.copyLink.addEventListener('click',async()=>{
     setTimeout(()=>{ui.copyLink.textContent='Copiar enlace';},1700);
   } catch { ui.copyLink.textContent='Enlace en la barra del navegador'; }
 });
+updateCycleReview(fullCycleSummary());
 choose();
 try{
   viewer=await createViewer(ui.viewport);
   viewer.setEdges(ui.edges.checked);
   viewer.setCut(ui.cut.checked);
-  if(choice!=='granular'||granularSampler)refresh();
-  ui.viewerStatus.textContent='Geometría CAD exportada de SolidWorks';
+  if(!isGranular(choice)||granularSamplers.has(choice))refresh();
   ui.viewportCard.dataset.ready='true';
 } catch(error){
   console.error(error);

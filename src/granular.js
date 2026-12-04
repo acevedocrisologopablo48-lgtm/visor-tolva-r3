@@ -4,10 +4,18 @@ export const GRANULAR_STUDY = Object.freeze({
   description:'583 trozos rígidos tras asentamiento con la compuerta cerrada. Compara lo que llega al cucharón con lo que se acumula en la garganta y el canal.',
 });
 
+export const R4_STUDY = Object.freeze({
+  id:'r4',
+  title:'R4 · descarga con transferencia inclinada',
+  description:'Cucharón frontal de 3,30 m y transferencia corta. La prueba muestra el paso de los trozos y la retención que sigue en la garganta.',
+});
+
 const baseUrl='./assets/documentos/';
-export async function loadGranularStudy() {
+export async function loadGranularStudy(id='granular') {
+  const r4=id===R4_STUDY.id;
   const [pos,report]=await Promise.all(
-    ['trayectorias-ensayo-granular.json','resultado-ensayo-granular.json'].map(async file=>{
+    (r4?['trayectorias-r4.json','resultado-granular-r4.json']:
+      ['trayectorias-ensayo-granular.json','resultado-ensayo-granular.json']).map(async file=>{
       const response=await fetch(baseUrl+file);
       if(!response.ok)throw new Error('No se pudo leer '+file);
       return response.json();
@@ -26,7 +34,7 @@ export async function loadGranularStudy() {
     const accounting=report.times[Math.min(report.times.length-1,Math.floor(time+1e-8))];
     const progress=Math.min(time/10.72,1);
     return {
-      id:'granular',time,duration,phase:time===0?'closed':time<10.72?'opening':time>=duration?'retained':'holding',
+      id,time,duration,phase:time===0?'closed':time<10.72?'opening':time>=duration?'retained':'holding',
       upperMm:470*progress,lowerMm:940*progress,openingMm:Math.max(0,Math.min(900,940*progress-25)),
       stones:[],grainPositions:buffer,
       grainTotal:count,grainHopper:accounting.hopper.n,grainChannel:accounting.channel.n,

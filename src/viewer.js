@@ -110,7 +110,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r3.glb','cucharon.glb','carbon.glb'].map(n=>loader.loadAsync(relativeAsset(n))));
+    models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','cucharon.glb','carbon.glb'].map(n=>loader.loadAsync(relativeAsset(n))));
   } catch(error) {
     renderer.setAnimationLoop(null);
     renderer.dispose();
@@ -159,15 +159,19 @@ export async function createViewer(parent) {
       clipMaterials.add(material);
     }
   }
-  const [tolva,cucharon,carbon]=models.map(model=>model.scene);
+  const [tolva,tolvaR4,cucharon,carbon]=models.map(model=>model.scene);
   setup(tolva);
+  setup(tolvaR4);
   setup(cucharon,.82);
   setup(carbon,.62);
-  scene.add(tolva,cucharon);
+  tolva.visible=false;
+  scene.add(tolva,tolvaR4,cucharon);
   const bucketHome=cucharon.position.z;
   const upper=tolva.getObjectByName('hoja_superior');
   const lower=tolva.getObjectByName('hoja_inferior');
-  if(!upper||!lower) {
+  const upperR4=tolvaR4.getObjectByName('hoja_superior');
+  const lowerR4=tolvaR4.getObjectByName('hoja_inferior');
+  if(!upper||!lower||!upperR4||!lowerR4) {
     renderer.setAnimationLoop(null);
     renderer.dispose();
     observer.disconnect();
@@ -175,6 +179,7 @@ export async function createViewer(parent) {
     throw new Error('Faltan grupos móviles del modelo R3');
   }
   const upperY=upper.position.y,lowerY=lower.position.y;
+  const upperR4Y=upperR4.position.y,lowerR4Y=lowerR4.position.y;
   const stones=Array.from({length:5},()=>{
     const stone=carbon.clone(true);
     scene.add(stone);
@@ -227,11 +232,17 @@ export async function createViewer(parent) {
   }
 
   function update(state) {
+    const r4=state.id==='r4';
+    tolva.visible=!r4;
+    tolvaR4.visible=r4;
     upper.position.y=upperY+state.upperMm/1000;
     lower.position.y=lowerY+state.lowerMm/1000;
+    upperR4.position.y=upperR4Y+state.upperMm/1000;
+    lowerR4.position.y=lowerR4Y+state.lowerMm/1000;
     if(granularBed){
       granularBed.visible=Boolean(state.grainPositions);
       if(granularBed.visible){
+        granularBed.count=state.grainPositions.length/3;
         for(let i=0;i<granularBed.count;i++){
           pebble.position.fromArray(state.grainPositions,i*3);
           pebble.rotation.set(0,2.39996*i,0);
@@ -256,7 +267,7 @@ export async function createViewer(parent) {
     const transfer=state.changeProgress;
     const movingBucket=full&&transfer!=null;
     const movement=movingBucket?Math.sin(Math.PI*clamp(transfer,0,1))*3:0;
-    cucharon.position.z=bucketHome+movement;
+    cucharon.position.z=bucketHome+movement-(r4 ? .220 : 0);
     const feedPeriod=state.feedCadenceS ?? 1;
     const fallTime=Math.sqrt(5/9.81);
     const impactAge=state.time%feedPeriod;
