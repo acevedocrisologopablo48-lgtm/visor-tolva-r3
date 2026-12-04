@@ -1,0 +1,23 @@
+# Visor de la tolva R3
+
+[Visor en GitHub Pages](https://acevedocrisologopablo48-lgtm.github.io/visor-tolva-r3/)
+
+El visor usa mallas exportadas de SolidWorks en metros. La cuba y el bastidor son fijos y las dos hojas conservan sus grupos móviles. Las aristas fueron extraídas de la geometría CAD.
+
+- **Ciclo en vacío.** Curva de mando de las hojas y verificación de carriles de 470 y 940 mm.
+- **Cinco trozos con compuerta abierta.** Reproducción web de las posiciones registradas durante el ensayo de gravedad y contacto en SolidWorks. Los puntos entre lecturas se interpolan.
+- **Descarga con la tolva llena.** Modelo volumétrico para comparar estrategias de cierre y sensibilidad de flujo.
+
+El ZIP descargable conserva el modelo nativo, los ensamblajes, sus componentes, las lecturas, el esquema de acceso y la memoria. Los estudios geométricos y de muestra dejan pendiente validar el cierre con carbón atrapado, el anclaje y la resistencia de las uniones locales.
+
+## Desarrollo
+
+Usar Node.js 22.12 o posterior.
+
+```sh
+npm ci
+npm run dev
+npm run build
+```
+
+La versión pública de GitHub Pages se sirve desde la rama `gh-pages`. La carpeta `dist` contiene la compilación estática.
