@@ -1,0 +1,1699 @@
+{
+  "method": "Rapier 3D, nuevos pasos dinámicos; sólidos CAD3 de contacto, partículas rígidas convexas, solo gravedad",
+  "config": {
+    "name": "r11-454",
+    "requested": 454,
+    "wallFriction": 0.45,
+    "grainFriction": 0.52,
+    "seed": 261205,
+    "duration": 48,
+    "hz": 80
+  },
+  "geometry": "Cuba y compuerta R6 sin cassette, geometría heredada íntegra en zona de material R11",
+  "topology": {
+    "fixed": [
+      "Guardamaterial soldado de rampa R6 izquierda",
+      "Guardamaterial soldado de rampa R6 derecha",
+      "Techo fijo del túnel hacia receptor cerrado",
+      "Umbral de desgaste fijo",
+      "Descarga frontal - corte de la pared",
+      "Guia interior de garganta R6 izquierda",
+      "Chapa corta inclinada de transferencia R5",
+      "Guia interior de garganta R6 derecha"
+    ],
+    "gate": [
+      "Travesaño inferior alto Cerrada",
+      "Travesaño de la hoja superior bajo Cerrada",
+      "Contraplaca inferior del cajón Cerrada",
+      "Hoja inferior Cerrada",
+      "Travesaño de la hoja superior alto Cerrada",
+      "Travesaño inferior bajo Cerrada",
+      "Borde biselado reemplazable Cerrada",
+      "Hoja superior Cerrada"
+    ],
+    "bucket": [
+      "Chapa conformada y laterales del cucharon R5"
+    ]
+  },
+  "particles": 454,
+  "rockVertices": 40,
+  "rockNominalSolidM3": 0.006229132583333332,
+  "sizeRepresentativeM": 0.254,
+  "sumMassKg": 3613.8819,
+  "nominalVolumeM3": 7.6466667,
+  "nominalDesignMassKg": 9180,
+  "initial": {
+    "hopper": {
+      "n": 454,
+      "kg": 3613.8819,
+      "solidM3": 2.869349
+    },
+    "channel": {
+      "n": 0,
+      "kg": 0,
+      "solidM3": 0
+    },
+    "bucketBelowStrike": {
+      "n": 0,
+      "kg": 0,
+      "solidM3": 0
+    },
+    "bucketHeap": {
+      "n": 0,
+      "kg": 0,
+      "solidM3": 0
+    },
+    "outside": {
+      "n": 0,
+      "kg": 0,
+      "solidM3": 0
+    }
+  },
+  "final": {
+    "t": 19,
+    "opening": 1,
+    "controlState": "bloqueado",
+    "crossedLip": 6,
+    "crossedThroat": 9,
+    "hopper": {
+      "n": 448,
+      "kg": 3565.2598,
+      "solidM3": 2.832558
+    },
+    "channel": {
+      "n": 0,
+      "kg": 0,
+      "solidM3": 0
+    },
+    "bucketBelowStrike": {
+      "n": 6,
+      "kg": 48.6222,
+      "solidM3": 0.036791
+    },
+    "bucketHeap": {
+      "n": 0,
+      "kg": 0,
+      "solidM3": 0
+    },
+    "outside": {
+      "n": 0,
+      "kg": 0,
+      "solidM3": 0
+    }
+  },
+  "times": [
+    {
+      "t": 0,
+      "opening": 0,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 0.5,
+      "opening": 0.046642,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 1,
+      "opening": 0.093284,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 1.5,
+      "opening": 0.139925,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 2,
+      "opening": 0.186567,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 2.5,
+      "opening": 0.233209,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 3,
+      "opening": 0.279851,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 3.5,
+      "opening": 0.326493,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 4,
+      "opening": 0.373134,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 4.5,
+      "opening": 0.419776,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 5,
+      "opening": 0.466418,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 0,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 5.5,
+      "opening": 0.51306,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 3,
+      "hopper": {
+        "n": 454,
+        "kg": 3613.8819,
+        "solidM3": 2.869349
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 6,
+      "opening": 0.559701,
+      "controlState": "abriendo",
+      "crossedLip": 0,
+      "crossedThroat": 4,
+      "hopper": {
+        "n": 452,
+        "kg": 3597.6844,
+        "solidM3": 2.857111
+      },
+      "channel": {
+        "n": 2,
+        "kg": 16.1976,
+        "solidM3": 0.012238
+      },
+      "bucketBelowStrike": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 6.5,
+      "opening": 0.606343,
+      "controlState": "abriendo",
+      "crossedLip": 2,
+      "crossedThroat": 6,
+      "hopper": {
+        "n": 451,
+        "kg": 3589.9818,
+        "solidM3": 2.851026
+      },
+      "channel": {
+        "n": 1,
+        "kg": 7.7026,
+        "solidM3": 0.006085
+      },
+      "bucketBelowStrike": {
+        "n": 1,
+        "kg": 8.0854,
+        "solidM3": 0.006125
+      },
+      "bucketHeap": {
+        "n": 1,
+        "kg": 8.1121,
+        "solidM3": 0.006113
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 7,
+      "opening": 0.652985,
+      "controlState": "abriendo",
+      "crossedLip": 3,
+      "crossedThroat": 8,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 3,
+        "kg": 24.7221,
+        "solidM3": 0.018468
+      },
+      "bucketBelowStrike": {
+        "n": 3,
+        "kg": 23.9001,
+        "solidM3": 0.018323
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 7.5,
+      "opening": 0.699627,
+      "controlState": "abriendo",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 8,
+      "opening": 0.746269,
+      "controlState": "abriendo",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 8.5,
+      "opening": 0.79291,
+      "controlState": "abriendo",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 9,
+      "opening": 0.839552,
+      "controlState": "abriendo",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 9.5,
+      "opening": 0.886194,
+      "controlState": "abriendo",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 10,
+      "opening": 0.932836,
+      "controlState": "abriendo",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 10.5,
+      "opening": 0.979478,
+      "controlState": "abriendo",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 11,
+      "opening": 1,
+      "controlState": "descarga gravitatoria",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 11.5,
+      "opening": 1,
+      "controlState": "descarga gravitatoria",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 12,
+      "opening": 1,
+      "controlState": "descarga gravitatoria",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 12.5,
+      "opening": 1,
+      "controlState": "descarga gravitatoria",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 13,
+      "opening": 1,
+      "controlState": "descarga gravitatoria",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 13.5,
+      "opening": 1,
+      "controlState": "descarga gravitatoria",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 14,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 14.5,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 15,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 15.5,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 16,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 16.5,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 17,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 17.5,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 18,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 18.5,
+      "opening": 1,
+      "controlState": "esperando",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    },
+    {
+      "t": 19,
+      "opening": 1,
+      "controlState": "bloqueado",
+      "crossedLip": 6,
+      "crossedThroat": 9,
+      "hopper": {
+        "n": 448,
+        "kg": 3565.2598,
+        "solidM3": 2.832558
+      },
+      "channel": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "bucketBelowStrike": {
+        "n": 6,
+        "kg": 48.6222,
+        "solidM3": 0.036791
+      },
+      "bucketHeap": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      },
+      "outside": {
+        "n": 0,
+        "kg": 0,
+        "solidM3": 0
+      }
+    }
+  ],
+  "aboveRim": 0,
+  "remanentRegions": [
+    {
+      "label": "fondo superior",
+      "zM": [
+        -2.04,
+        -1
+      ],
+      "n": 111,
+      "kg": 876.7662,
+      "movingN": 0
+    },
+    {
+      "label": "fondo medio",
+      "zM": [
+        -1,
+        -0.4
+      ],
+      "n": 174,
+      "kg": 1397.4575,
+      "movingN": 0
+    },
+    {
+      "label": "aproximación y garganta",
+      "zM": [
+        -0.4,
+        0.151
+      ],
+      "n": 163,
+      "kg": 1291.036,
+      "movingN": 0
+    },
+    {
+      "label": "rampa",
+      "zM": [
+        0.151,
+        0.581
+      ],
+      "n": 0,
+      "kg": 0,
+      "movingN": 0
+    }
+  ],
+  "firstAtLip": 6.4375,
+  "lastAtLip": 7.300000000000001,
+  "lastThroat": 7.2125,
+  "verification": {
+    "closingCommandAt": null,
+    "confirmedAt": null,
+    "contacts": [],
+    "retries": 0,
+    "finalOpenMm": 940,
+    "firstBlock": {
+      "t": 13.725,
+      "ids": [
+        187,
+        158,
+        149,
+        65,
+        175,
+        109,
+        207,
+        162,
+        136,
+        171,
+        85,
+        127,
+        105,
+        80,
+        75,
+        197,
+        97,
+        101,
+        24,
+        3,
+        56,
+        52,
+        9,
+        13,
+        38,
+        10,
+        11,
+        2,
+        7,
+        290,
+        250,
+        278,
+        263,
+        143,
+        114
+      ],
+      "reason": "Ocupación del barrido o de la caída tras 3 s sin nuevos pasos"
+    },
+    "closeLog": [
+      {
+        "t": 10.725,
+        "state": "descarga gravitatoria",
+        "opening": 1,
+        "ids": [],
+        "reason": ""
+      },
+      {
+        "t": 13.725,
+        "state": "esperando",
+        "opening": 1,
+        "ids": [
+          187,
+          158,
+          149,
+          65,
+          175,
+          109,
+          207,
+          162,
+          136,
+          171,
+          85,
+          127,
+          105,
+          80,
+          75,
+          197,
+          97,
+          101,
+          24,
+          3,
+          56,
+          52,
+          9,
+          13,
+          38,
+          10,
+          11,
+          2,
+          7,
+          290,
+          250,
+          278,
+          263,
+          143,
+          114
+        ],
+        "reason": "Ocupación del barrido o de la caída tras 3 s sin nuevos pasos"
+      },
+      {
+        "t": 18.725,
+        "state": "bloqueado",
+        "opening": 1,
+        "ids": [
+          187,
+          158,
+          149,
+          65,
+          175,
+          109,
+          207,
+          162,
+          136,
+          171,
+          85,
+          127,
+          105,
+          80,
+          75,
+          197,
+          97,
+          101,
+          24,
+          3,
+          56,
+          52,
+          9,
+          13,
+          38,
+          10,
+          11,
+          2,
+          7,
+          290,
+          250,
+          278,
+          263,
+          143,
+          114
+        ],
+        "reason": "Ocupación persistente; ambas hojas siguen abiertas."
+      }
+    ],
+    "terminalPhase": "bloqueado",
+    "timestepSeconds": 0.0125,
+    "frictionCombine": "Min",
+    "cohesion": "No",
+    "inputsUsed": "Lecho generado y asentado antes de abrir; sin caída de carga de 2,5 m"
+  },
+  "layout": {
+    "end": 0.58,
+    "yEnd": 0.17,
+    "noseZ": 0.4255,
+    "noseY": 0.045,
+    "bucketBack": 2.74,
+    "bucketStrikeCapacityM3": 5
+  },
+  "control": {
+    "blockage": {
+      "timeS": 18.725,
+      "ids": [
+        187,
+        158,
+        149,
+        65,
+        175,
+        109,
+        207,
+        162,
+        136,
+        171,
+        85,
+        127,
+        105,
+        80,
+        75,
+        197,
+        97,
+        101,
+        24,
+        3,
+        56,
+        52,
+        9,
+        13,
+        38,
+        10,
+        11,
+        2,
+        7,
+        290,
+        250,
+        278,
+        263,
+        143,
+        114
+      ],
+      "reason": "Ocupación persistente; ambas hojas siguen abiertas."
+    }
+  },
+  "drivenProof": {
+    "controlLog": [
+      {
+        "t": 10.725,
+        "state": "descarga gravitatoria",
+        "opening": 1,
+        "ids": [],
+        "reason": ""
+      },
+      {
+        "t": 13.725,
+        "state": "esperando",
+        "opening": 1,
+        "ids": [
+          187,
+          158,
+          149,
+          65,
+          175,
+          109,
+          207,
+          162,
+          136,
+          171,
+          85,
+          127,
+          105,
+          80,
+          75,
+          197,
+          97,
+          101,
+          24,
+          3,
+          56,
+          52,
+          9,
+          13,
+          38,
+          10,
+          11,
+          2,
+          7,
+          290,
+          250,
+          278,
+          263,
+          143,
+          114
+        ],
+        "reason": "Ocupación del barrido o de la caída tras 3 s sin nuevos pasos"
+      },
+      {
+        "t": 18.725,
+        "state": "bloqueado",
+        "opening": 1,
+        "ids": [
+          187,
+          158,
+          149,
+          65,
+          175,
+          109,
+          207,
+          162,
+          136,
+          171,
+          85,
+          127,
+          105,
+          80,
+          75,
+          197,
+          97,
+          101,
+          24,
+          3,
+          56,
+          52,
+          9,
+          13,
+          38,
+          10,
+          11,
+          2,
+          7,
+          290,
+          250,
+          278,
+          263,
+          143,
+          114
+        ],
+        "reason": "Ocupación persistente; ambas hojas siguen abiertas."
+      }
+    ],
+    "started": null,
+    "confirmedAt": null
+  },
+  "elapsedWallSeconds": 13.07
+}
