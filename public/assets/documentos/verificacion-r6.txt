@@ -1,0 +1,84 @@
+TOLVA DE CARBÓN R6
+Garganta, arrastre exploratorio y cierre con presencia de piedras
+
+MODELO NATIVO SOLIDWORKS
+
+Se conservan la entrada de 5.500 × 2.000 mm, la altura máxima de 2.000 mm,
+el fondo cerrado y la garganta frontal de 2.800 × 900 mm. La revisión incorpora
+dos guías de chapa de 10 mm que encauzan los costados y dos laterales de 12 mm
+sobre la rampa, del lado de la descarga. El cucharón de referencia sigue
+teniendo 3.300 mm de ancho y piso plano en Y=0.
+
+El CAD contiene 244 cuerpos. Las guías apoyan en la cuba con 0 mm de
+separación y los laterales apoyan sobre su chapa de rampa. Se verificó
+que las cuatro piezas nuevas no introduzcan solapes en ambas posiciones
+extremas. Su envolvente queda separada de las hojas durante las carreras
+continuas de 470 y 940 mm, con cotas conservadoras de 41 y 10 mm,
+respectivamente. Conservan el trayecto de aproximación frontal de R5.
+Quedan por verificar los cordones resistentes y las tolerancias reales.
+
+Una garganta de 1.100 mm con el dintel existente exigiría bajar el umbral
+de Y450 a Y250, ampliar la carrera inferior de 940 a 1.140 mm y modificar
+la transmisión, el apoyo del frente y los largueros. Con la relación
+2:1 se necesitarían 570 mm en la hoja superior, frente a 508 mm físicos
+del cilindro actual. La hoja
+superior invadiría el travesaño y las cremalleras rebasarían 2.000 mm.
+
+PASO DE MATERIAL. RAPIER3D
+
+Los trozos de referencia son rígidos, nominalmente de 254 mm y 7–9 kg.
+Fricción estimada de 0,52 entre piedras y 0,45 en paredes.
+
+Variante          Carga     En cuba    En rampa   Recibidas    Fuera
+R5 por gravedad     454         414          11          29        0
+R6 por gravedad     454         318          56          77        3
+R5 por gravedad     583         469          49          63        2
+R6 por gravedad     583         464          52          67        0
+Arrastre piloto     454         131           0         321        2
+Arrastre piloto     583         166           0         413        4
+
+R6 detectó retención a los 16,80 y 19,85 s. El arrastre piloto emplea
+paletas cinemáticas de 2.640 mm de ancho y 170 mm de alto, paso nominal
+de 340 mm y avance de 0,42 m/s. Usa una transferencia de prueba cuyo
+labio está en Z785/Y170. El caso mayor recibió 3.299,5 kg, con 4 piezas
+fuera. Es una prueba de viabilidad del arrastre, con accionamiento
+y retorno ideales. El STEP incluye una referencia dimensional de la
+rampa, las guías y una pose de las paletas. Es un archivo de trazado
+separado de la tolva R6. Quedan por integrar el retorno, el accionamiento, las protecciones
+y las tolerancias de cruce de las paletas con la compuerta y el cucharón.
+La carga nominal y el llenado a 5 m³ requieren un ensayo con el carbón
+y el cargador reales.
+
+En el ensayo integrado con guías de arrastre desde Z270, el cucharón
+recibió 423 de 583 piedras (3.382 kg) y 14 quedaron fuera. El arrastre
+paró a los 35,425 s. El cierre comenzó a los 37,8 s con 142 piedras en
+la cuba y 4 en la transferencia. Detectó contacto a los 45,6 s, retrocedió
+120 mm y se enclavó a los 48,6 s porque la zona de caída seguía ocupada.
+La hoja inferior quedó a 387 mm de su posición cerrada. La prueba
+integrada deja abierto el despeje de la descarga previo al cierre.
+
+CIERRE ANTE OBSTRUCCIÓN. RAPIER3D
+
+El modelo aproxima el bisel y reproduce localmente el último tramo
+del cierre, con una o dos piedras. En vacío confirma cierre a
+3,704 s. La piedra libre de 8 kg en el centro y la de 9 kg en el lateral
+derecho pasan y permiten cerrar en 5,800 y 5,638 s tras un reintento.
+Una piedra libre de 7 kg a la izquierda mantiene ocupada la zona
+de caída y provoca enclavamiento con 315 mm de apertura. En los casos
+de obstrucción persistente impuesta, quedan 283–293 mm de apertura.
+
+Se simula la parada y el retroceso de 120 mm al primer contacto. Si
+la zona de caída se verifica libre durante 0,20 s, tras esperar al
+menos 0,65 s se reintenta. El segundo obstáculo provoca un retroceso
+de 180 mm. Ante el tercero se retrocede 60 mm y se bloquea el ciclo.
+Si la zona sigue ocupada, se bloquea por tiempo. En todos los casos
+la cinta permanece inhibida. Los 135 escenarios adicionales de
+una piedra libre no mostraron recuperación exclusiva del segundo
+reintento. Los resultados no miden fuerza de impacto ni presión.
+
+Para implantar esta maniobra se necesitan detección de presión
+diferencial y avance por lado, confirmación independiente de ambas
+hojas y detección del fin de caída apta para polvo. La protección debe
+impedir la alimentación o el cambio de cucharón hasta confirmar
+los finales de carrera y el fin de caída. Ajustar el umbral de fuerza
+contra atascos en una prueba instrumentada, con alivio independiente.

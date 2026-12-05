@@ -24,12 +24,26 @@ export const R5_HIGH_LOAD = Object.freeze({
 
 export const isR5Study=(id)=>id===R5_STUDY.id||id===R5_HIGH_LOAD.id;
 
+export const R6_STUDY=Object.freeze({
+  id:'r6',
+  title:'R6 · garganta con guías · 454 trozos',
+  description:'La R6 dirige el carbón hacia el centro y limita la salida por los costados de la rampa. El ciclo conserva las carreras de ambas hojas.',
+});
+export const R6_HIGH_LOAD=Object.freeze({
+  id:'r6-583',
+  title:'R6 · garganta con guías · 583 trozos',
+  description:'Carga de 4.663 kg para comparar la retención con la revisión anterior. La tolva arranca con el lecho asentado y las hojas cerradas.',
+});
+export const isR6Granular=(id)=>id===R6_STUDY.id||id===R6_HIGH_LOAD.id;
+
 const baseUrl='./assets/documentos/';
 const files={
   granular:['trayectorias-ensayo-granular.json','resultado-ensayo-granular.json'],
   r4:['trayectorias-r4.json','resultado-granular-r4.json'],
   r5:['trayectorias-r5.json','resultado-granular-r5.json'],
   'r5-583':['trayectorias-r5-583.json','resultado-granular-r5-583.json'],
+  r6:['trayectorias-r6.json','resultado-granular-r6.json'],
+  'r6-583':['trayectorias-r6-583.json','resultado-granular-r6-583.json'],
 };
 export async function loadGranularStudy(id='granular') {
   const [pos,report]=await Promise.all(

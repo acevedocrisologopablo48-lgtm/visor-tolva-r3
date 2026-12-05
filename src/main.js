@@ -2,7 +2,8 @@ import './styles.css';
 import { createViewer } from './viewer.js';
 import { scenarios, sampleScenario } from './simulation.js';
 import { FULL_CYCLE_META, fullCycleSummary, sampleFullCycle } from './cycle.js';
-import { GRANULAR_STUDY, R4_STUDY, R5_STUDY, R5_HIGH_LOAD, isR5Study, loadGranularStudy } from './granular.js';
+import { GRANULAR_STUDY, R4_STUDY, R5_STUDY, R5_HIGH_LOAD, R6_STUDY, R6_HIGH_LOAD, isR5Study, isR6Granular, loadGranularStudy } from './granular.js';
+import { closingStudies, isClosingStudy, loadClosingStudy } from './closing.js';
 
 const byId = (id)=>document.getElementById(id);
 const ui = Object.fromEntries([
@@ -17,16 +18,17 @@ const integer=new Intl.NumberFormat('es-PE',{maximumFractionDigits:0});
 const fullId='full-cycle';
 const r4Id=R4_STUDY.id;
 const r5Id=R5_STUDY.id;
-const studies=[R5_STUDY,R5_HIGH_LOAD,R4_STUDY,FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
-const isGranular=(id)=>id==='granular'||id===r4Id||isR5Study(id);
-let choice=r5Id, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
+const studies=[R6_STUDY,R6_HIGH_LOAD,...closingStudies,R5_STUDY,R5_HIGH_LOAD,R4_STUDY,FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
+const isGranular=(id)=>id==='granular'||id===r4Id||isR5Study(id)||isR6Granular(id);
+const usesTrajectories=(id)=>isGranular(id)||isClosingStudy(id);
+let choice=R6_STUDY.id, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
 let stageButtons=[], cycleResult=null;
 const granularSamplers=new Map(), granularRequests=new Map(), granularUnavailable=new Set();
 
 for(const meta of studies) {
   const option=document.createElement('option');
   option.value=meta.id;
-  option.textContent=meta.id===r4Id||isR5Study(meta.id)?meta.title:meta.title+' · R3';
+  option.textContent=meta.id===r4Id||isR5Study(meta.id)||isR6Granular(meta.id)||isClosingStudy(meta.id)?meta.title:meta.title+' · R3';
   ui.scenario.append(option);
 }
 ui.scenario.value=choice;
@@ -38,6 +40,8 @@ const sourceNotes={
   [r4Id]:'Ensayo parcial de partículas rígidas, con gravedad y fricción estimada. La animación interpola las posiciones calculadas cada 0,5 s.',
   [r5Id]:'Fricción estimada. Al detectar el bloqueo, el control simulado inhibe la alimentación y mantiene la compuerta abierta.',
   [R5_HIGH_LOAD.id]:'Fricción estimada. Se interrumpe el ciclo por bloqueo con carbón en la cuba. El cierre bajo carga queda por verificar.',
+  [R6_STUDY.id]:'Rapier3D, carga parcial y fricción estimada. Los balances comparan el flujo sin atribuir fuerzas al actuador.',
+  [R6_HIGH_LOAD.id]:'Rapier3D, carga parcial y fricción estimada. Si se detiene el flujo, la lógica conserva la apertura e inhibe la alimentación.',
   sample:'Movimiento básico de SolidWorks. Se interpolan los centros medidos para reproducir la muestra en la web.',
   empty:'Recorrido de las hojas en SolidWorks. Valores intermedios del perfil de mando.',
   volume:'Modelo de volumen y caudal. Los trozos animados ilustran el flujo.',
@@ -51,6 +55,11 @@ const phaseLabels={
   loading:'Llenando con compuerta cerrada', 'feed-stopped':'Cinta detenida',
   retained:'Material retenido al final',
   blocked:'Flujo detenido · carbón retenido',
+  estabilizando:'Asentando la muestra', cerrando:'Cerrando',
+  verificando:'Confirmando posición', 'cerrado-confirmado':'Cierre confirmado',
+  revirtiendo:'Retroceso por obstrucción', esperando:'Comprobando zona de caída',
+  reintentando:'Reintentando el cierre', 'bloqueo-enclavado':'Bloqueo · cierre sin confirmar',
+  'revirtiendo-a-bloqueo':'Retroceso antes de enclavar',
 };
 function showTime(time){
   if(time<60)return timeFmt.format(time)+' s';
@@ -69,10 +78,15 @@ function updateCycleReview(summary){
   }));
 }
 function stats(state){
+  if(isClosingStudy(state.id))return [
+    ['Hoja superior',mm(state.upperMm)],['Hoja inferior',mm(state.lowerMm)],
+    ['Zona de caída',state.fallZoneClear?'Libre':'Ocupada'],
+    ['Alimentación',state.feedEnabled?'Habilitada':'Inhibida'],
+  ];
   if(isGranular(state.id)) return [
     ['Trozos en la cuba',integer.format(state.grainHopper)],
     ['En el canal',integer.format(state.grainChannel)],
-    ['En el cucharón',isR5Study(state.id)?integer.format(state.grainBucket)+' · '+integer.format(state.grainBucketKg)+' kg':integer.format(state.grainBucket)],
+    ['En el cucharón',isR5Study(state.id)||isR6Granular(state.id)?integer.format(state.grainBucket)+' · '+integer.format(state.grainBucketKg)+' kg':integer.format(state.grainBucket)],
     ['Fuera del conjunto',integer.format(state.grainOutside)],
   ];
   if(state.id===fullId) return [
@@ -100,7 +114,7 @@ const tele = Array.from({length:4},()=>{
 });
 function refresh() {
   const state=choice===fullId?sampleFullCycle(elapsed,cycleOptions()):
-    isGranular(choice)?granularSamplers.get(choice)(elapsed):sampleScenario(choice,elapsed,options());
+    usesTrajectories(choice)?granularSamplers.get(choice)(elapsed):sampleScenario(choice,elapsed,options());
   lastState=state;
   ui.seek.max=state.duration;
   ui.seek.value=state.time;
@@ -120,7 +134,7 @@ function refresh() {
   }
   if(viewer){
     viewer.update(state);
-    ui.viewerStatus.textContent=isR5Study(choice)?'R5 · cucharón a ras y descenso de 30°':choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
+    ui.viewerStatus.textContent=isR6Granular(choice)||isClosingStudy(choice)?'R6 · garganta con guías y compuerta deslizante':isR5Study(choice)?'R5 · cucharón a ras y descenso de 30°':choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
   }
   return state;
 }
@@ -153,14 +167,15 @@ function choose(){
   ui.volumeOptions.hidden=choice!=='volume';
   ui.cycleOptions.hidden=choice!==fullId;
   ui.cycleNavigation.hidden=choice!==fullId;
-  ui.sourceTag.textContent=isGranular(choice)?'ENSAYO GRANULAR':choice==='volume'||choice===fullId?'MODELO VOLUMÉTRICO':'SOLIDWORKS';
+  ui.sourceTag.textContent=isClosingStudy(choice)?'ENSAYO DE CIERRE':isGranular(choice)?'ENSAYO GRANULAR':choice==='volume'||choice===fullId?'MODELO VOLUMÉTRICO':'SOLIDWORKS';
   ui.scenarioDescription.textContent=meta.description;
-  ui.scenarioFootnote.textContent=sourceNotes[choice];
-  if(isGranular(choice)&&!granularSamplers.has(choice)){
+  ui.scenarioFootnote.textContent=isClosingStudy(choice)?'Señales ideales de contacto y posición en Rapier3D. La presión hidráulica y la respuesta de sensores en polvo quedan por medir.':sourceNotes[choice];
+  if(usesTrajectories(choice)&&!granularSamplers.has(choice)){
     const selected=choice;
     ui.phase.textContent=granularUnavailable.has(selected)?'Ensayo no disponible':'Cargando trayectorias';
     if(!granularRequests.has(selected)&&!granularUnavailable.has(selected)){
-      granularRequests.set(selected,loadGranularStudy(selected).then(sampler=>{
+      const load=isClosingStudy(selected)?loadClosingStudy:loadGranularStudy;
+      granularRequests.set(selected,load(selected).then(sampler=>{
         granularSamplers.set(selected,sampler);
         if(choice===selected)choose();
       }).catch(error=>{
@@ -239,7 +254,7 @@ try{
   viewer=await createViewer(ui.viewport);
   viewer.setEdges(ui.edges.checked);
   viewer.setCut(ui.cut.checked);
-  if(!isGranular(choice)||granularSamplers.has(choice))refresh();
+  if(!usesTrajectories(choice)||granularSamplers.has(choice))refresh();
   ui.viewportCard.dataset.ready='true';
 } catch(error){
   console.error(error);

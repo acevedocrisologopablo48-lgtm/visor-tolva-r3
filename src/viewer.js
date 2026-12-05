@@ -1,7 +1,8 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { isR5Study } from './granular.js';
+import { isR5Study, isR6Granular } from './granular.js';
+import { isClosingStudy } from './closing.js';
 
 const relativeAsset = (name) => new URL('assets/model/' + name, document.baseURI).href;
 const clamp = (x, min, max) => Math.min(max, Math.max(min,x));
@@ -111,7 +112,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','tolva-r5.glb','cucharon.glb','cucharon-r5.glb','carbon.glb'].map(n=>loader.loadAsync(relativeAsset(n))));
+    models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','tolva-r5.glb','tolva-r6.glb','cucharon.glb','cucharon-r5.glb','carbon.glb'].map(n=>loader.loadAsync(relativeAsset(n))));
   } catch(error) {
     renderer.setAnimationLoop(null);
     renderer.dispose();
@@ -160,12 +161,12 @@ export async function createViewer(parent) {
       clipMaterials.add(material);
     }
   }
-  const [tolva,tolvaR4,tolvaR5,cucharon,cucharonPlano,carbon]=models.map(model=>model.scene);
-  const hoppers=[tolva,tolvaR4,tolvaR5];
+  const [tolva,tolvaR4,tolvaR5,tolvaR6,cucharon,cucharonPlano,carbon]=models.map(model=>model.scene);
+  const hoppers=[tolva,tolvaR4,tolvaR5,tolvaR6];
   hoppers.forEach(model=>setup(model));
   [cucharon,cucharonPlano].forEach(model=>setup(model,.82));
   setup(carbon,.62);
-  tolva.visible=tolvaR4.visible=cucharon.visible=false;
+  tolva.visible=tolvaR4.visible=tolvaR5.visible=cucharon.visible=false;
   scene.add(...hoppers,cucharon,cucharonPlano);
   const bucketHome=cucharon.position.z;
   const gates=hoppers.map(model=>[model.getObjectByName('hoja_superior'),model.getObjectByName('hoja_inferior')]);
@@ -229,12 +230,12 @@ export async function createViewer(parent) {
   }
 
   function update(state) {
-    const revision=isR5Study(state.id)?2:state.id==='r4'?1:0;
+    const revision=isClosingStudy(state.id)||isR6Granular(state.id)?3:isR5Study(state.id)?2:state.id==='r4'?1:0;
     hoppers.forEach((model,i)=>{model.visible=i===revision;});
     gates[revision][0].position.y=resting[revision][0]+state.upperMm/1000;
     gates[revision][1].position.y=resting[revision][1]+state.lowerMm/1000;
-    cucharon.visible=revision!==2;
-    cucharonPlano.visible=revision===2;
+    cucharon.visible=revision<2;
+    cucharonPlano.visible=revision>=2;
     if(granularBed){
       granularBed.visible=Boolean(state.grainPositions);
       if(granularBed.visible){
@@ -254,7 +255,8 @@ export async function createViewer(parent) {
       target.visible=Boolean(rock);
       if(rock) {
         target.position.fromArray(rock.position);
-        target.rotation.set(.32*i+.5*state.time,.82*i+.25*state.time,.19*i);
+        if(rock.quaternion)target.quaternion.fromArray(rock.quaternion);
+        else target.rotation.set(.32*i+.5*state.time,.82*i+.25*state.time,.19*i);
       }
     }
     const h=clamp(state.fillHeightM ?? 0,0,1.55);

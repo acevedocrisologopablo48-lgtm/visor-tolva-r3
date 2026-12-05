@@ -10,6 +10,10 @@ El visor usa mallas exportadas de SolidWorks en metros. La cuba y el bastidor so
 
 Los archivos R5 contienen las piezas nativas de la tolva y del cucharón, la verificación de acceso y el esquema. El conjunto con ensamblajes y la memoria de referencia están en el ZIP histórico R3.
 
+## R6 · garganta y cierre ante obstrucción
+
+R6 conserva la compuerta de dos hojas y añade guías interiores y guardamateriales laterales unidos a la rampa. El visor abre en los ensayos de descarga por gravedad y permite reproducir varias secuencias de cierre. Las guías mejoran la descarga parcial y la retención persiste. La prueba exploratoria de arrastre motorizado está documentada en `public/assets/documentos/verificacion-r6.txt`, junto a los límites del modelo.
+
 ## R5 · rampa a 30,1° y cucharón a ras
 
 La transferencia baja 252 mm sobre una proyección de 435 mm. Se comprobó el acceso recto del cucharón de referencia de 3,30 m y 5 m³ geométricos en CAD. Las corridas de 454 y 583 trozos recibieron 231 kg y 501 kg respectivamente antes de detenerse el flujo. Ambas son de carga parcial, con fricción estimada y sin cierre sobre carbón atrapado.
