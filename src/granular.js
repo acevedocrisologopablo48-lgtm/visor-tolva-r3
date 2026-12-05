@@ -42,6 +42,12 @@ export const R7_STUDY=Object.freeze({
   description:'Lecho asentado con la compuerta cerrada. El cassette alimenta la garganta, la rastra despeja la salida y las hojas cierran cuando dejan de caer piedras.',
 });
 export const isR7Study=(id)=>id===R7_STUDY.id;
+export const R9_STUDY=Object.freeze({
+  id:'r9',
+  title:'R9 · contención y cierre · 454 piedras',
+  description:'La simulación muestra la llegada al cucharón, el material que queda en la tolva y la respuesta de la compuerta al terminar la purga.',
+});
+export const isR9Study=(id)=>id===R9_STUDY.id;
 
 const baseUrl='./assets/documentos/';
 const files={
@@ -52,6 +58,7 @@ const files={
   r6:['trayectorias-r6.json','resultado-granular-r6.json'],
   'r6-583':['trayectorias-r6-583.json','resultado-granular-r6-583.json'],
   r7:['trayectorias-r7.json','resultado-granular-r7.json'],
+  r9:['trayectorias-r9.json','resultado-granular-r9.json'],
 };
 export async function loadGranularStudy(id='granular') {
   const [pos,report]=await Promise.all(
@@ -62,7 +69,7 @@ export async function loadGranularStudy(id='granular') {
     })
   );
   const frames=pos.frames, count=report.particles, duration=report.final.t;
-  const r7=isR7Study(id), proof=report.drivenProof;
+  const assisted=isR7Study(id)||isR9Study(id), proof=report.drivenProof;
   const blockageTime=report.control?.blockage?.timeS ?? Infinity;
   if(frames.length<2||frames.some(frame=>frame.xyz.length!==count*3))throw new Error('Trayectorias incompletas.');
   const buffer=new Float32Array(count*3);
@@ -89,10 +96,14 @@ export async function loadGranularStudy(id='granular') {
     const progress=accounting.opening+(sampled.opening-accounting.opening)*alpha;
     const blocked=time>=blockageTime;
     let phase=time===0?'closed':blocked?'blocked':progress<.9999?'opening':time>=duration?'retained':'holding';
-    if(r7){
+    if(assisted){
+      const phaseEvent=proof.controlLog?.filter((event)=>event.t<=time).at(-1)?.state;
       if(time===0)phase='closed';
       else if(time<10.72)phase='opening';
       else if(proof.confirmedAt!=null&&time>=proof.confirmedAt)phase='cerrado-confirmado';
+      else if(phaseEvent==='blocked'||(time===duration&&proof.heldByClearance?.length))phase='bloqueo-enclavado';
+      else if(phaseEvent==='reverse')phase='revirtiendo';
+      else if(phaseEvent==='retryWait')phase='esperando';
       else if(proof.started!=null&&time>=proof.started)phase='closing';
       else if(time>=proof.stoppedFlightsAt)phase='esperando';
       else if(time>=43)phase='purging';

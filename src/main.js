@@ -2,7 +2,7 @@ import './styles.css';
 import { createViewer } from './viewer.js';
 import { scenarios, sampleScenario } from './simulation.js';
 import { FULL_CYCLE_META, fullCycleSummary, sampleFullCycle } from './cycle.js';
-import { GRANULAR_STUDY, R4_STUDY, R5_STUDY, R5_HIGH_LOAD, R6_STUDY, R6_HIGH_LOAD, R7_STUDY, isR5Study, isR6Granular, isR7Study, loadGranularStudy } from './granular.js';
+import { GRANULAR_STUDY, R4_STUDY, R5_STUDY, R5_HIGH_LOAD, R6_STUDY, R6_HIGH_LOAD, R7_STUDY, R9_STUDY, isR5Study, isR6Granular, isR7Study, isR9Study, loadGranularStudy } from './granular.js';
 import { closingStudies, isClosingStudy, loadClosingStudy } from './closing.js';
 
 const byId = (id)=>document.getElementById(id);
@@ -18,17 +18,17 @@ const integer=new Intl.NumberFormat('es-PE',{maximumFractionDigits:0});
 const fullId='full-cycle';
 const r4Id=R4_STUDY.id;
 const r5Id=R5_STUDY.id;
-const studies=[R7_STUDY,R6_STUDY,R6_HIGH_LOAD,...closingStudies,R5_STUDY,R5_HIGH_LOAD,R4_STUDY,FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
-const isGranular=(id)=>id==='granular'||id===r4Id||isR5Study(id)||isR6Granular(id)||isR7Study(id);
+const studies=[R9_STUDY,R7_STUDY,R6_STUDY,R6_HIGH_LOAD,...closingStudies,R5_STUDY,R5_HIGH_LOAD,R4_STUDY,FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
+const isGranular=(id)=>id==='granular'||id===r4Id||isR5Study(id)||isR6Granular(id)||isR7Study(id)||isR9Study(id);
 const usesTrajectories=(id)=>isGranular(id)||isClosingStudy(id);
-let choice=R7_STUDY.id, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
+let choice=R9_STUDY.id, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
 let stageButtons=[], cycleResult=null;
 const granularSamplers=new Map(), granularRequests=new Map(), granularUnavailable=new Set();
 
 for(const meta of studies) {
   const option=document.createElement('option');
   option.value=meta.id;
-  option.textContent=meta.id===r4Id||isR5Study(meta.id)||isR6Granular(meta.id)||isR7Study(meta.id)||isClosingStudy(meta.id)?meta.title:meta.title+' · R3';
+  option.textContent=isGranular(meta.id)&&meta.id!=='granular'||isClosingStudy(meta.id)?meta.title:meta.title+' · R3';
   ui.scenario.append(option);
 }
 ui.scenario.value=choice;
@@ -43,6 +43,7 @@ const sourceNotes={
   [R6_STUDY.id]:'Rapier3D, carga parcial y fricción estimada. Los balances comparan el flujo sin atribuir fuerzas al actuador.',
   [R6_HIGH_LOAD.id]:'Rapier3D, carga parcial y fricción estimada. Si se detiene el flujo, la lógica conserva la apertura e inhibe la alimentación.',
   [R7_STUDY.id]:'Ensayo parcial iniciado con lecho asentado. Rapier3D usa fricción estimada y cinemática prescrita del arrastre. El cierre se mide desde la primera orden de apertura.',
+  [R9_STUDY.id]:'Ensayo granular parcial con fricción estimada. El modelo lógico de 5 m³ se calcula por separado.',
   sample:'Movimiento básico de SolidWorks. Se interpolan los centros medidos para reproducir la muestra en la web.',
   empty:'Recorrido de las hojas en SolidWorks. Valores intermedios del perfil de mando.',
   volume:'Modelo de volumen y caudal. Los trozos animados ilustran el flujo.',
@@ -88,7 +89,7 @@ function stats(state){
   if(isGranular(state.id)) return [
     ['Trozos en la cuba',integer.format(state.grainHopper)],
     ['En el canal',integer.format(state.grainChannel)],
-    ['En el cucharón',isR5Study(state.id)||isR6Granular(state.id)||isR7Study(state.id)?integer.format(state.grainBucket)+' · '+integer.format(state.grainBucketKg)+' kg':integer.format(state.grainBucket)],
+    ['En el cucharón',state.id!=='granular'&&state.id!==r4Id?integer.format(state.grainBucket)+' · '+integer.format(state.grainBucketKg)+' kg':integer.format(state.grainBucket)],
     ['Fuera del conjunto',integer.format(state.grainOutside)],
   ];
   if(state.id===fullId) return [
@@ -137,7 +138,7 @@ function refresh() {
   }
   if(viewer){
     viewer.update(state);
-    ui.viewerStatus.textContent=isR7Study(choice)?'R7 · conjunto con cassette y rastra de purga':isR6Granular(choice)||isClosingStudy(choice)?'R6 · garganta con guías y compuerta deslizante':isR5Study(choice)?'R5 · cucharón a ras y descenso de 30°':choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
+    ui.viewerStatus.textContent=isR9Study(choice)?'R9 · refuerzos, cassette y contención':isR7Study(choice)?'R7 · conjunto con cassette y rastra de purga':isR6Granular(choice)||isClosingStudy(choice)?'R6 · garganta con guías y compuerta deslizante':isR5Study(choice)?'R5 · cucharón a ras y descenso de 30°':choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
   }
   return state;
 }

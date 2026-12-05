@@ -3,16 +3,16 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Visor 3D de la tolva de carbón R7 con cassette interior, purga y ensayos de cierre.">
+    <meta name="description" content="Visor 3D de la tolva de carbón R9 con refuerzo, contención lateral y ensayos de descarga.">
     <meta name="theme-color" content="#f2f5f8">
-    <title>Tolva R7 | Visor de ingeniería</title>
+    <title>Tolva R9 | Visor de ingeniería</title>
     <script type="module" src="/src/main.js"></script>
   </head>
   <body>
     <a class="skip" href="#visor">Ir al visor</a>
     <header class="site-header">
       <div class="shell top">
-        <a class="brand" href="#inicio" aria-label="Tolva R7, inicio"><span class="brand-icon" aria-hidden="true"></span>Tolva<span class="revision">R7</span></a>
+        <a class="brand" href="#inicio" aria-label="Tolva R9, inicio"><span class="brand-icon" aria-hidden="true"></span>Tolva<span class="revision">R9</span></a>
         <nav aria-label="Principal">
           <a href="#visor">Visor 3D</a>
           <a href="#documentacion">Planos y archivos</a>
@@ -24,9 +24,9 @@
     <main class="shell" id="inicio">
       <section class="intro" aria-labelledby="title">
         <div>
-          <p class="eyebrow"><span></span> DISEÑO MECÁNICO · REVISIÓN 7</p>
+          <p class="eyebrow"><span></span> DISEÑO MECÁNICO · REVISIÓN 9</p>
           <h1 id="title">Tolva de carbón</h1>
-          <p class="lead">Arrastre interior, purga de la transferencia y cierre con cucharón a ras del piso.</p>
+          <p class="lead">Bastidor reforzado y contención lateral para el cucharón a ras del piso.</p>
         </div>
         <dl class="dimensions" aria-label="Dimensiones principales">
           <div><dt>Boca superior</dt><dd>5,50 × 2,00 <small>m</small></dd></div>
@@ -95,23 +95,23 @@
         <div class="section-heading"><div><p class="eyebrow"><span></span> CONTROL DEL DISEÑO</p><h2 id="review-title">Verificación del ciclo</h2></div></div>
         <div class="review-grid">
           <article class="review-card">
-            <h3>Ensayo R7 con 454 piedras</h3>
+            <h3>Ensayo granular con 454 piedras</h3>
             <dl class="review-summary" aria-label="Material recibido y tiempo de detección del bloqueo">
-              <div><dt>Recibidas</dt><dd>304 · 2.438 kg</dd></div>
-              <div><dt>Retenidas en la cuba</dt><dd>135</dd></div>
-              <div><dt>Fuera del conjunto</dt><dd>15</dd></div>
-              <div><dt>Cierre cinemático</dt><dd>64,30 s</dd></div>
+              <div><dt>Recibidas</dt><dd>323 · 2.587 kg</dd></div>
+              <div><dt>Retenidas en la cuba</dt><dd>129</dd></div>
+              <div><dt>Fuera del conjunto</dt><dd>0</dd></div>
+              <div><dt>Resultado del cierre</dt><dd>Enclavado</dd></div>
             </dl>
-            <p class="review-finding">El cierre de este ensayo se confirmó sin contacto de las hojas con piedras. La carga nominal y el derrame todavía requieren validación.</p>
-            <div class="review-links"><a href="./assets/documentos/verificacion-r7.txt" target="_blank" rel="noopener">Comprobaciones R7</a><a href="./assets/documentos/ensayos-r7.zip" download>Datos y simuladores</a></div>
+            <p class="review-finding">Dos piedras quedaron fuera del alcance de la rastra central. El cierre se interrumpió ante la obstrucción.</p>
+            <div class="review-links"><a href="./assets/documentos/verificacion-r9.txt" target="_blank" rel="noopener">Comprobaciones R9</a><a href="./assets/documentos/tolva-r9-paquete.zip" download>Modelo, cálculos y ensayos</a></div>
           </article>
           <article class="review-card">
-            <h3>Cierre ante una piedra · ensayo local R6</h3>
-            <p>El control propuesto en R7 conserva la parada por obstrucción. El ensayo local muestra cuándo es posible reintentar y cuándo queda inhibida la alimentación.</p>
+            <h3>Dosificación simulada</h3>
+            <p>Modelo de control independiente. Anticipa el material en caída y reserva espacio para la purga antes de permitir el cierre.</p>
             <dl class="review-summary">
-              <div><dt>Vacío</dt><dd>3,70 s</dd></div>
-              <div><dt>Piedra al centro</dt><dd>5,80 s</dd></div>
-              <div><dt>Obstrucción persistente</dt><dd>Enclavada</dd></div>
+              <div><dt>Volumen nominal simulado</dt><dd>4,903 m³</dd></div>
+              <div><dt>Masa nominal simulada</dt><dd>3.800 kg</dd></div>
+              <div><dt>Casos de fallo</dt><dd>9 enclavados</dd></div>
             </dl>
             <h4>Tandas estimadas en R3</h4>
             <dl id="cycleSummary" class="review-summary" aria-label="Balance volumétrico estimado por tanda en R3"></dl>
@@ -120,15 +120,17 @@
       </section>
 
       <section id="documentacion" class="documentation" aria-labelledby="docs-title">
-        <div class="section-heading"><div><p class="eyebrow"><span></span> REVISIÓN Y MONTAJE</p><h2 id="docs-title">Planos y archivos</h2></div><a class="outline-button" href="./assets/documentos/tolva-r7-solidworks.zip" download>Descargar CAD R7 · ZIP</a></div>
+        <div class="section-heading"><div><p class="eyebrow"><span></span> REVISIÓN Y MONTAJE</p><h2 id="docs-title">Planos y archivos</h2></div><a class="outline-button" href="./assets/documentos/tolva-r9-paquete.zip" download>Descargar entrega R9 · ZIP</a></div>
         <div class="docs-grid">
           <article class="doc-card diagram">
             <a class="media" href="./assets/documentos/acceso-frontal-r5.png" target="_blank" rel="noopener"><img src="./assets/documentos/acceso-frontal-r5.png" alt="Planta y corte lateral del acceso del cucharón a ras del piso" loading="lazy"></a>
             <div><h3>Cucharón de referencia</h3><p>Perfil de base plana de 3,30 m. El croquis corresponde a R5 y muestra la postura de referencia sobre el piso.</p><a href="./assets/documentos/acceso-frontal-r5.png" target="_blank" rel="noopener">Ver croquis R5</a></div>
           </article>
           <article class="doc-card records">
-            <div><h3>Comprobaciones y revisiones anteriores</h3><p>El conjunto R7 incluye el cassette y la rastra. Las revisiones anteriores conservan geometría y resultados propios.</p></div>
+            <div><h3>Comprobaciones y revisiones anteriores</h3><p>Consulta los casos de control, el cálculo de refuerzo y las revisiones anteriores de la tolva.</p></div>
             <ul>
+              <li><a href="./assets/documentos/resultados-control-r9.json" download><span>Casos de dosificación, fallos y sensibilidad R9</span><small>JSON</small></a></li>
+              <li><a href="./assets/documentos/tolva-r7-solidworks.zip" download><span>CAD de la revisión anterior R7</span><small>ZIP</small></a></li>
               <li><a href="./assets/documentos/tolva-r6-solidworks.zip" download><span>CAD de la revisión anterior R6</span><small>ZIP</small></a></li>
               <li><a href="./assets/documentos/tolva-r5-solidworks.zip" download><span>CAD de la revisión anterior R5</span><small>ZIP</small></a></li>
               <li><a href="./assets/documentos/envolvente-cucharon-r5.csv" download><span>Holguras del cucharón plano R5</span><small>CSV</small></a></li>
@@ -145,7 +147,7 @@
           </article>
         </div>
       </section>
-      <footer class="footer"><span>Tolva de carbón · R7</span><a href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3">Repositorio en GitHub</a></footer>
+      <footer class="footer"><span>Tolva de carbón · R9</span><a href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3">Repositorio en GitHub</a></footer>
     </main>
   </body>
 </html>

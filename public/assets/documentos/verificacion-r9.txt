@@ -1,0 +1,114 @@
+TOLVA DE CARBÓN R9
+Integración mecánica, estructura y operación
+
+1. DISEÑO DIGITAL
+
+El conjunto nativo conserva la boca de 5.500 × 2.000 mm, la altura
+total de 2.000 mm y la descarga frontal de 2.800 × 900 mm. Mantiene
+la compuerta deslizante de dos hojas de 470 y 940 mm de carrera,
+el fondo cerrado con cassette y la recepción a ras del piso para el
+cucharón de referencia de 3.300 mm.
+
+El modelo añade dos cajones de acero 250 × 150 × 16 mm, cuatro
+asientos, travesaños de apoyo del lecho, placas y tornillería de
+montaje. La ruta prevista deriva los esfuerzos por fuera de los
+cortes del cassette hacia los apoyos principales. Se retiraron los
+dos guardamateriales anteriores y se montaron las canaletas y
+aletas de la prueba sin derrame en el subconjunto de contención.
+Los archivos de interferencias y encajes indican los resultados
+geométricos de la revisión. Los ejes, el acero y las soldaduras
+se referencian en las memorias. El CAD conserva el conjunto
+de referencia como posición de montaje.
+
+La envolvente de las hojas traducida en sus carreras no arrojó
+pares candidatos contra los módulos agregados. Para la aproximación
+recta del cucharón proxy, incluyendo ±25 mm de descentrado y
+20 mm de elevación, el margen conservador mínimo fue 32,5 mm
+junto a las canaletas y 93,0 mm bajo la rampa. El barrido se
+refiere a geometría rígida y no mide el giro o los dientes del
+cucharón comercial ni la trayectoria articulada de la rastra.
+
+2. CÁLCULOS ESTRUCTURALES E HIDRÁULICOS
+
+Los archivos de viga comparan un cálculo por elementos de viga
+con un resultado analítico. Se revisaron secciones remanentes
+de 14 mm, acero Fy de 345 MPa y una demanda vertical unilateral
+de 227 kN. El cálculo incluye 140 kN axiales, 45 kN laterales
+y 3 kN·m de torsión como envolvente ilustrativa del miembro.
+Con luz conservadora de 2.230 mm, la interacción H1 es 0,795.
+Con la luz modelada de 1.912 mm y la carga centrada, resulta
+0,684 y una flecha vertical de 1,97 mm bajo esa demanda.
+Son resultados lineales del miembro. La resistencia de los nudos,
+el impacto y la fatiga requieren el conjunto y las cargas reales.
+
+La memoria de acero R8 calcula los pernos y soldaduras: la
+variante unilateral requiere placa de 30 mm, cuatro pernos M24
+por unión, dos cordones E70 de 235 mm netos con cateto de 10 mm
+y verifica el deslizamiento con superficies clase B. Si el
+detalle de contacto no cumple esa hipótesis, se requiere
+comprobar el sistema de transferencia de cortante alternativo.
+El informe de reacciones R9 actualiza el peso respecto a R7.
+
+Para los anclajes, el sistema M24 postinstalado evaluado parte de
+152 mm de concreto efectivo. La losa aproximada de 150–200 mm
+puede hallarse a ambos lados de ese umbral. La memoria civil aporta
+las demandas y una alternativa de cimentación ligada. Continúa
+pendiente comprobar el concreto, la armadura, bordes, juntas, suelo
+y acciones de la instalación real.
+
+La demanda cuasiestática calculada de cierre es 21,9 kN en el
+caso intermedio y 74,4 kN en la envolvente de accionamiento. Son
+empujes totales equivalentes de los actuadores, sin fuerza de
+rotura sobre una piedra. La secuencia de mando conserva el paro
+y el retroceso por atasco. La presión de ajuste depende de las
+curvas de fuerza y avance que se deben medir.
+
+3. OPERACIÓN Y RESULTADOS
+
+El visor reproduce 454 piedras de 7–9 kg ya asentadas, con
+coeficientes de fricción de 0,52 piedra/piedra y 0,45 piedra/acero.
+La contención lateral dejó cero piedras fuera, recibió 323
+(2.586,64 kg), retuvo 129 en la cuba y 2 en los bolsillos de
+transferencia. La compuerta retrocedió y quedó enclavada. La
+carga del visor es parcial y ese resultado no acredita el cierre
+con el material detenido en los bolsillos. El archivo de ensayos
+incluye las variantes ensayadas y sus resultados.
+
+Se probaron bandejas inclinables, derivación inferior, captura
+en cajas desmontables, deflectores interiores y purga lateral
+seguida de otro barrido central. La última variante puso 326
+piedras en el cucharón y ninguna fuera en la semilla de
+referencia. La hoja llegó a su fin de carrera geométrico, pero se
+mantuvo inhibido el permiso de retirada por la piedra que seguía
+en la transferencia. En la segunda semilla, el detector volumétrico
+de barrido impidió la orden de cierre. Los movimientos de ese
+ensayo son hipótesis cinemáticas de sensibilidad y no corresponden
+a mecanismos incorporados al conjunto de referencia.
+
+El cálculo de control es independiente del modelo granular.
+Con 775 kg/m³, un cucharón de 5 m³ al enrase y una carga útil de
+referencia de 6.000 kg, la dosificación gruesa y fina dio 3.800 kg,
+4,903 m³ y cierre a 46,0 s. Los seis casos operativos respetaron
+ambos límites. Los nueve fallos principales inhibieron el cambio
+del cucharón. Se comprobó un barrido de 96 combinaciones de
+sensibilidad, con máximo de 4,975 m³. El cálculo supone señales
+ideales de zonas libres y no reemplaza el ensayo de material.
+
+4. ESTADO DE LIBERACIÓN
+
+La simulación estructural y el CAD permiten revisar la ruta de las
+cargas, las interferencias y la recepción. El ciclo completo sin
+derrame y con cierre se debe comprobar con una purga que libere la
+garganta. La autorización de fabricación queda sujeta al cálculo
+de nudos y anclajes con datos de sitio, y a ensayos con carbón, un
+cucharón identificado, caudal real y presión por cilindro.
+
+Referencias y ecuaciones están en las memorias incluidas. El
+Reglamento Nacional de Edificaciones se consulta en:
+https://www.gob.pe/institucion/vivienda/informes-publicaciones/2309793-reglamento-nacional-
+
+ANEXO DE MODELO
+
+Solapes registrados en las interfaces nuevas, sumando las dos posiciones: 0.
+El registro no reporta cruces positivos. La validación corresponde a las posiciones guardadas y a las comprobaciones indicadas.
+La actualización reproducible del peso y reacciones está en Reacciones y peso R9.txt.

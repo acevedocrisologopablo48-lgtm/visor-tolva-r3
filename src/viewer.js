@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { isR5Study, isR6Granular, isR7Study } from './granular.js';
+import { isR5Study, isR6Granular, isR7Study, isR9Study } from './granular.js';
 import { isClosingStudy } from './closing.js';
 
 const relativeAsset = (name) => new URL('assets/model/' + name, document.baseURI).href;
@@ -112,7 +112,9 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','tolva-r5.glb','tolva-r6.glb','tolva-r7.glb','equipo-r7.glb','cucharon.glb','cucharon-r5.glb','carbon.glb'].map(n=>loader.loadAsync(relativeAsset(n))));
+    models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','tolva-r5.glb','tolva-r6.glb','tolva-r7.glb','equipo-r7.glb',
+      'tolva-r9.glb','equipo-r9.glb','refuerzo-r9.glb','contencion-r9.glb','cucharon.glb','cucharon-r5.glb','carbon.glb']
+      .map(n=>loader.loadAsync(relativeAsset(n))));
   } catch(error) {
     renderer.setAnimationLoop(null);
     renderer.dispose();
@@ -161,16 +163,14 @@ export async function createViewer(parent) {
       clipMaterials.add(material);
     }
   }
-  const [tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7,equipoR7,cucharon,cucharonPlano,carbon]=models.map(model=>model.scene);
-  const hoppers=[tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7];
+  const [tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7,equipoR7,tolvaR9,equipoR9,refuerzoR9,contencionR9,cucharon,cucharonPlano,carbon]=models.map(model=>model.scene);
+  const hoppers=[tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7,tolvaR9];
   hoppers.forEach(model=>setup(model));
-  setup(equipoR7);
+  [equipoR7,equipoR9,refuerzoR9,contencionR9].forEach(model=>setup(model));
   [cucharon,cucharonPlano].forEach(model=>setup(model,.82));
   setup(carbon,.62);
-  tolva.visible=tolvaR4.visible=tolvaR5.visible=tolvaR6.visible=cucharon.visible=false;
-  scene.add(...hoppers,equipoR7,cucharon,cucharonPlano);
-  const parkedSlats=equipoR7.getObjectByName('listones_aparcados');
-  const parkedRake=equipoR7.getObjectByName('rastra_aparcada');
+  tolva.visible=tolvaR4.visible=tolvaR5.visible=tolvaR6.visible=tolvaR7.visible=equipoR7.visible=cucharon.visible=false;
+  scene.add(...hoppers,equipoR7,equipoR9,refuerzoR9,contencionR9,cucharon,cucharonPlano);
   const driveMotion=new THREE.Group();
   const flightShape=new THREE.BoxGeometry(2.64,.17,.072);
   const flightMaterial=new THREE.MeshStandardMaterial({color:0xaa7036,roughness:.54,metalness:.24});
@@ -181,11 +181,13 @@ export async function createViewer(parent) {
   });
   setup(driveMotion,.85);
   scene.add(driveMotion);
-  function moveDrive(time){
+  function moveDrive(time,equipment){
     const moving=time>=10.72&&time<51.975;
     driveMotion.visible=moving;
-    if(parkedSlats)parkedSlats.visible=!moving;
-    if(parkedRake)parkedRake.visible=!moving;
+    for(const name of ['listones_aparcados','rastra_aparcada']){
+      const part=equipment.getObjectByName(name);
+      if(part)part.visible=!moving;
+    }
     if(!moving)return;
     const floor=(z)=>z<0?.45-.775*z:z<.145?.45:.422-(z-.145)*.252/.640;
     for(let i=0;i<4;i++){
@@ -268,15 +270,16 @@ export async function createViewer(parent) {
   }
 
   function update(state) {
-    const revision=isR7Study(state.id)?4:(isClosingStudy(state.id)||isR6Granular(state.id))?3:isR5Study(state.id)?2:state.id==='r4'?1:0;
+    const revision=isR9Study(state.id)?5:isR7Study(state.id)?4:(isClosingStudy(state.id)||isR6Granular(state.id))?3:isR5Study(state.id)?2:state.id==='r4'?1:0;
     hoppers.forEach((model,i)=>{model.visible=i===revision;});
     gates[revision][0].position.y=resting[revision][0]+state.upperMm/1000;
     gates[revision][1].position.y=resting[revision][1]+state.lowerMm/1000;
     cucharon.visible=revision<2;
     cucharonPlano.visible=revision>=2;
     equipoR7.visible=revision===4;
+    equipoR9.visible=refuerzoR9.visible=contencionR9.visible=revision===5;
     driveMotion.visible=false;
-    if(equipoR7.visible)moveDrive(state.time);
+    if(revision>=4)moveDrive(state.time,revision===5?equipoR9:equipoR7);
     if(granularBed){
       granularBed.visible=Boolean(state.grainPositions);
       if(granularBed.visible){
