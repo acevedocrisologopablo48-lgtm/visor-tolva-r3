@@ -35,6 +35,12 @@ quedó inhibido. El ensayo exploratorio con aceleración externa equivalente,
 sin modelar un vibrador ni su acoplamiento, terminó con carbón retenido y
 cierre inhibido. Carece de base para dimensionar ese equipo.
 
+Se repitió la variante con una única cara de contacto en el empalme
+del fondo y las mismas cotas de flujo. A 10,72 s se recibieron 48 trozos
+(382,0 kg) y a 1 s se recibieron 106 (840,9 kg). El cierre quedó
+inhibido también en ambas corridas. La cantidad recibida depende del
+mallado; la retención y el resultado del cierre se repiten.
+
 GEOMETRÍA DE LA VARIANTE EXPERIMENTAL
 La cara de flujo del fondo se prolonga a 37,78° hasta Z151/Y333 mm. Desde
 ese punto la transición desciende a Z580/Y112 mm. Se extendieron el borde
