@@ -1,0 +1,81 @@
+TOLVA R7. INTEGRACIÓN CAD Y ENSAYO FUNCIONAL DE REFERENCIA
+
+ARQUITECTURA
+
+El conjunto nativo incluye una cuba modificada y un módulo con cassette
+interior de arrastre, retorno inferior cerrado, rampa frontal y rastra
+de purga independiente. Se mantienen los 2.000 mm de altura, la entrada
+de 5.500 × 2.000 mm, la garganta de 2.800 × 900 mm y las dos hojas que
+suben 470 y 940 mm. El cucharón es un proxy de 3.300 mm con base plana.
+
+El retorno inferior del tren largo R6 no cabía bajo el labio de salida.
+En R7 ambos ejes del cassette se desplazan al interior. Las cotas Y/Z
+de los ejes son 1.414/−1.360 y 684/−418 mm. La rama útil proyecta
+942 mm en Z y la rastra frontal atraviesa la garganta con las hojas
+abiertas. La rampa de transferencia baja de Y422 a Y170 entre Z145
+y Z785. La rastra se estaciona por delante de las hojas cuando acaba
+la purga. Las ruedas, cadenas, apoyos y reductores son geometría de
+referencia para selección y ajuste mecánico.
+
+Se verificaron 249 sólidos de la cuba y 63 del equipo. Las booleanas
+de interferencia entre ambas piezas en SolidWorks dieron cero solapes
+en las dos configuraciones extremas. El paquete incluye el registro
+de asientos recortados y el informe del barrido geométrico. Los
+encajes internos del cassette se ajustaron por separado con booleanas
+de sólidos. La simplificación de las cadenas y las uniones de
+transmisión sigue pendiente de comprobación dimensional y resistente.
+
+SECUENCIA Y PRUEBA
+
+El mando propuesto mantiene las hojas cerradas durante la carga
+individual, detiene la alimentación al pedir descarga y autoriza
+el cassette solo con abertura completa y cucharón presente.
+Después de detener el cassette, la rastra completa el despeje.
+La orden de cierre exige purga aparcada, fin de caída y recorrido de
+las dos hojas libre. La retirada del cucharón exige ambas hojas
+cerradas y fin de caída. La lógica conserva el corte de alimentación
+ante un fallo. El documento Secuencia R7.txt detalla el mando.
+
+La corrida de referencia de 454 piedras, con fricción estimada,
+parte con el lecho asentado. Usa partículas rígidas y actuadores
+cinemáticos, sin ensayo de presiones. Confirmó la posición cerrada
+a 64,30 s después de ordenar la apertura. Recibió 304 piedras
+(2.437,70 kg), conservó 135 en la cuba, dejó 0 en transferencia
+y contabilizó 15 fuera. No se registró contacto piedra-hoja al cerrar.
+La entrada por cinta, una piedra cada vez y con caída de 2,5 m, figura
+en la secuencia de mando. La corrida del visor parte del lecho
+asentado y no evalúa el impacto de cada piedra durante la carga.
+
+Las corridas exploratorias de 583 piedras y la variante con purga
+reperfilada mostraron piedras lanzadas fuera del dominio numérico.
+Esos resultados se adjuntan como diagnóstico y quedan excluidos de
+la validación de rendimiento. Los ensayos del tren largo demostraron
+el algoritmo de detección por poliedros. El empaquetado de su retorno
+no corresponde al conjunto R7.
+
+ESTADO DE VALIDACIÓN
+
+El diseño de conjunto y el cierre digital de referencia están
+documentados. La verificación de posiciones CAD es separada de
+la simulación granular. Faltan validar la estanqueidad del fondo
+en fabricación, los esfuerzos en los asientos y uniones, las
+holguras de transmisión en movimiento, la fuerza de cierre bajo
+esfuerzo real, el caudal, el derrame y los 5 m³ con el cucharón
+y el carbón del sitio. La losa de 15–20 cm es un dato aproximado.
+El material, tamaño de anclajes y límites de presión finales
+requieren pruebas y cálculo resistente del conjunto modificado.
+
+La envolvente de cálculo previa de 7,65 m³ y 1.200 kg/m³ daría 9,18 t
+de carbón al ras. Ni esa densidad aparente ni la capacidad operativa
+se han verificado con carbón del sitio. Una piedra de 7 a 9 kg que
+cae 2,5 m lleva aproximadamente 172 a 221 J antes del impacto,
+sin incluir rebote, amortiguación ni disipación por el lecho.
+
+Los dos cilindros de referencia WCT 4×20 son de doble efecto, con
+101,6 mm de diámetro interior, vástago de 50,8 mm y carrera de 508 mm.
+Por cada 10 bar efectivos, dos cilindros ideales en paralelo ejercen
+16,2 kN al extenderse y 12,2 kN al retraerse. Son empujes antes de
+la transmisión, rozamiento, pérdidas y desequilibrio entre lados.
+No son una consigna de presión ni la fuerza medida en la hoja.
+Ficha del fabricante:
+https://www.magisterhyd.com/product/4inch-bore-x-20inch-stroke-cross-tube-hydraulic-cylinder/

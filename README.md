@@ -10,6 +10,10 @@ El visor usa mallas exportadas de SolidWorks en metros. La cuba y el bastidor so
 
 Los archivos R5 contienen las piezas nativas de la tolva y del cucharón, la verificación de acceso y el esquema. El conjunto con ensamblajes y la memoria de referencia están en el ZIP histórico R3.
 
+## R7 · cassette interior y purga separada
+
+El conjunto R7 incorpora el arrastre y su retorno interior, la transferencia y el mecanismo de purga. El visor reproduce la corrida de 454 piedras, con cierre cinemático confirmado a 64,30 s. Los demás ensayos y los límites de validación están en `public/assets/documentos/verificacion-r7.txt`.
+
 ## R6 · garganta y cierre ante obstrucción
 
 R6 conserva la compuerta de dos hojas y añade guías interiores y guardamateriales laterales unidos a la rampa. El visor abre en los ensayos de descarga por gravedad y permite reproducir varias secuencias de cierre. Las guías mejoran la descarga parcial y la retención persiste. La prueba exploratoria de arrastre motorizado está documentada en `public/assets/documentos/verificacion-r6.txt`, junto a los límites del modelo.

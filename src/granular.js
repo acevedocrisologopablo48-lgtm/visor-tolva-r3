@@ -36,6 +36,13 @@ export const R6_HIGH_LOAD=Object.freeze({
 });
 export const isR6Granular=(id)=>id===R6_STUDY.id||id===R6_HIGH_LOAD.id;
 
+export const R7_STUDY=Object.freeze({
+  id:'r7',
+  title:'R7 · cassette interior y cierre · 454 piedras',
+  description:'Lecho asentado con la compuerta cerrada. El cassette alimenta la garganta, la rastra despeja la salida y las hojas cierran cuando dejan de caer piedras.',
+});
+export const isR7Study=(id)=>id===R7_STUDY.id;
+
 const baseUrl='./assets/documentos/';
 const files={
   granular:['trayectorias-ensayo-granular.json','resultado-ensayo-granular.json'],
@@ -44,6 +51,7 @@ const files={
   'r5-583':['trayectorias-r5-583.json','resultado-granular-r5-583.json'],
   r6:['trayectorias-r6.json','resultado-granular-r6.json'],
   'r6-583':['trayectorias-r6-583.json','resultado-granular-r6-583.json'],
+  r7:['trayectorias-r7.json','resultado-granular-r7.json'],
 };
 export async function loadGranularStudy(id='granular') {
   const [pos,report]=await Promise.all(
@@ -54,6 +62,7 @@ export async function loadGranularStudy(id='granular') {
     })
   );
   const frames=pos.frames, count=report.particles, duration=report.final.t;
+  const r7=isR7Study(id), proof=report.drivenProof;
   const blockageTime=report.control?.blockage?.timeS ?? Infinity;
   if(frames.length<2||frames.some(frame=>frame.xyz.length!==count*3))throw new Error('Trayectorias incompletas.');
   const buffer=new Float32Array(count*3);
@@ -79,7 +88,16 @@ export async function loadGranularStudy(id='granular') {
     const alpha=interval>0?Math.min(1,(time-accounting.t)/interval):0;
     const progress=accounting.opening+(sampled.opening-accounting.opening)*alpha;
     const blocked=time>=blockageTime;
-    const phase=time===0?'closed':blocked?'blocked':progress<.9999?'opening':time>=duration?'retained':'holding';
+    let phase=time===0?'closed':blocked?'blocked':progress<.9999?'opening':time>=duration?'retained':'holding';
+    if(r7){
+      if(time===0)phase='closed';
+      else if(time<10.72)phase='opening';
+      else if(proof.confirmedAt!=null&&time>=proof.confirmedAt)phase='cerrado-confirmado';
+      else if(proof.started!=null&&time>=proof.started)phase='closing';
+      else if(time>=proof.stoppedFlightsAt)phase='esperando';
+      else if(time>=43)phase='purging';
+      else phase='holding';
+    }
     return {
       id,time,duration,phase,
       upperMm:470*progress,lowerMm:940*progress,openingMm:Math.max(0,Math.min(900,940*progress-25)),
