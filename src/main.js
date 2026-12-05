@@ -116,6 +116,7 @@ function refresh() {
   const state=choice===fullId?sampleFullCycle(elapsed,cycleOptions()):
     usesTrajectories(choice)?granularSamplers.get(choice)(elapsed):sampleScenario(choice,elapsed,options());
   lastState=state;
+  ui.seek.step=isClosingStudy(state.id)?'0.001':'0.01';
   ui.seek.max=state.duration;
   ui.seek.value=state.time;
   ui.clock.textContent=showTime(state.time)+' / '+showTime(state.duration);
