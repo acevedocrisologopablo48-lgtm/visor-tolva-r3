@@ -139,6 +139,7 @@ h1{font-size:clamp(43px,5vw,64px)}
 .review-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .review-card{border:1px solid var(--line);border-radius:14px;padding:17px;background:white}
 .review-card h3{font-size:20px;margin:0 0 5px;letter-spacing:-.035em}
+.gravity-comparison{grid-column:1 / -1}
 .review-card p{margin:0 0 8px;color:var(--muted);font-size:14px}
 .review-card a{font-size:14px;font-weight:650}
 .review-links{display:flex;flex-wrap:wrap;gap:7px 13px}
