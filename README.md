@@ -4,7 +4,7 @@
 
 El visor usa mallas exportadas de SolidWorks en metros. La cuba y el bastidor son fijos y las dos hojas conservan sus grupos móviles. Las aristas fueron extraídas de la geometría CAD.
 
-La revisión R10 incorpora columnas de 150 × 150 × 8 mm y un refuerzo de 20 mm sobre la descarga. El visor muestra el CAD R10 y reproduce el ensayo granular R9 como referencia. El ZIP R10 contiene el conjunto SolidWorks, la lista de compra y los informes de verificación.
+La revisión R11 restituye el fondo continuo de 20 mm para descarga por gravedad. El visor ofrece un recorrido en vacío y el ensayo granular de la configuración R11. El ZIP R11 incluye el conjunto nativo, la lista de compra, los balances y los archivos de reproducción.
 
 - **Ciclo en vacío.** Curva de mando de las hojas y verificación de carriles de 470 y 940 mm.
 - **Cinco trozos con compuerta abierta.** Reproducción web de las posiciones registradas durante el ensayo de gravedad y contacto en SolidWorks. Los puntos entre lecturas se interpolan.

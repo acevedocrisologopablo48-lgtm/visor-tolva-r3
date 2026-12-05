@@ -1,0 +1,58 @@
+TOLVA DE CARBÓN R11
+Revisión de descarga por gravedad
+
+El conjunto SolidWorks contiene la tolva sin cassette, cadenas, paletas,
+motorreductor ni purga. La cuba recupera su fondo cerrado de 20 mm y los
+siete nervios completos. La compuerta de dos hojas conserva sus dos
+cilindros, la transmisión y los resguardos. Se mantuvieron las cuatro
+columnas 150 × 150 × 8 mm y la plancha frontal de refuerzo de 20 mm.
+
+Abrir SolidWorks/Tolva R11 - conjunto.SLDASM con las dos piezas en la
+misma carpeta. La posición del cucharón es una referencia de recepción.
+El conjunto mide 5.500 × 2.000 mm en la entrada y 2.000 mm de altura
+total. La abertura frontal es 2.800 × 900 mm y el fondo inclina 37,78°.
+La holgura en el punto inferior de la rampa es de 113 mm en la postura
+dibujada. El cálculo de gálibo de referencia deja aproximadamente 93 mm
+con la tolerancia de elevación de 20 mm. Las envolventes simplificadas
+del piñón y sus cremalleras se cruzan en cuatro pares por posición.
+La auditoría nativa no reportó otras intersecciones volumétricas.
+
+Modelo de peso con acero a 7.850 kg/m³, aprox. 7,55 t propias y 164,09 kN
+verticales con la envolvente teórica de 9,18 t de carbón. Es un cálculo
+de referencia. La sujeción a la losa y las uniones requieren definición
+de campo, materiales y tolerancias.
+
+ENSAYOS DE GRAVEDAD
+Rapier3D con partículas angulares nominales de 254 mm y 7–9 kg,
+fricción estimada y el lecho previamente asentado. Se simulan apertura,
+caída, detección de obstrucción y el permiso de cierre. El caso
+reproducido en el visor no impone movimiento al carbón ni incluye la
+caída de la cinta desde 2,5 m durante el asentamiento.
+
+Caso                              Cucharón           Resultado
+32 piezas / 250,4 kg              1 / 7,9 kg         Hojas abiertas, cierre inhibido
+454 piezas / 3.613,9 kg           6 / 48,6 kg         Hojas abiertas, cierre inhibido
+454 piezas / misma carga, µ.225  76 / 602,4 kg        Hojas abiertas, cierre inhibido
+454 piezas / umbral inclinado    61 / 483,1 kg        Hojas abiertas, cierre inhibido
+
+Caso principal, 448 piedras retenidas, ninguna en rampa ni fuera al
+final. El control detectó ocupación en la zona de barrido a los 18,725 s,
+con las hojas abiertas. El cambio de fricción y el umbral inclinado
+son sensibilidades, ambas con material retenido. El umbral inclinado
+no se trasladó al modelo nativo. La corrida exploratoria de 1.147 piezas
+rebasa la coronación durante el asentamiento y queda identificada como
+sobrecarga del modelo.
+
+La descarga gravitatoria y el llenado de 5 m³ quedan pendientes de
+validación. El cierre queda inhibido mientras haya piedras en el
+barrido. Las cifras hidráulicas de la hoja son para dimensionar el
+suministro y ensayar el mando. La fuerza admisible y el ajuste de
+alivio se confirman con ambas cámaras instrumentadas y la transmisión
+definida. El paquete es para revisión técnica previa a fabricación.
+
+REPRODUCCIÓN
+Los archivos bajo Ensayos contienen observaciones originales. El
+script se ejecuta en ese directorio con Node.js y la versión indicada
+en package.json. Ejemplo del caso principal:
+npm install --ignore-scripts
+node gravedad-r11.mjs r11-454 454 .45 .52 261205 48 80
