@@ -3,17 +3,17 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Visor 3D de la tolva de carbón R5 con transferencia a 30°, ensayos granulares y modelos nativos de SolidWorks.">
+    <meta name="description" content="Visor 3D de la tolva de carbón R6 con ensayos de garganta, cierre y archivos nativos de SolidWorks.">
     <meta name="theme-color" content="#f2f5f8">
-    <title>Tolva R5 | Visor de ingeniería</title>
-    <script type="module" crossorigin src="./assets/index-C3eE9jet.js"></script>
+    <title>Tolva R6 | Visor de ingeniería</title>
+    <script type="module" crossorigin src="./assets/index-D5ta3Rzi.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-MpA7M-QR.css">
   </head>
   <body>
     <a class="skip" href="#visor">Ir al visor</a>
     <header class="site-header">
       <div class="shell top">
-        <a class="brand" href="#inicio" aria-label="Tolva R5, inicio"><span class="brand-icon" aria-hidden="true"></span>Tolva<span class="revision">R5</span></a>
+        <a class="brand" href="#inicio" aria-label="Tolva R6, inicio"><span class="brand-icon" aria-hidden="true"></span>Tolva<span class="revision">R6</span></a>
         <nav aria-label="Principal">
           <a href="#visor">Visor 3D</a>
           <a href="#documentacion">Planos y archivos</a>
@@ -25,9 +25,9 @@
     <main class="shell" id="inicio">
       <section class="intro" aria-labelledby="title">
         <div>
-          <p class="eyebrow"><span></span> DISEÑO MECÁNICO · REVISIÓN 5</p>
+          <p class="eyebrow"><span></span> DISEÑO MECÁNICO · REVISIÓN 6</p>
           <h1 id="title">Tolva de carbón</h1>
-          <p class="lead">Rampa de 30,1° para un cucharón de base plana de 3,30 m, apoyado al piso.</p>
+          <p class="lead">Garganta con guías, cucharón a ras del piso y ensayo de cierre ante obstrucciones.</p>
         </div>
         <dl class="dimensions" aria-label="Dimensiones principales">
           <div><dt>Boca superior</dt><dd>5,50 × 2,00 <small>m</small></dd></div>
@@ -96,34 +96,41 @@
         <div class="section-heading"><div><p class="eyebrow"><span></span> CONTROL DEL DISEÑO</p><h2 id="review-title">Verificación del ciclo</h2></div></div>
         <div class="review-grid">
           <article class="review-card">
-            <h3>Resultados de descarga R5</h3>
+            <h3>Descarga R6 con guías fijas</h3>
             <dl class="review-summary" aria-label="Material recibido y tiempo de detección del bloqueo">
-              <div><dt>454 trozos · recibidos</dt><dd>29 · 231 kg</dd></div>
-              <div><dt>Bloqueo detectado</dt><dd>13,85 s</dd></div>
-              <div><dt>583 trozos · recibidos</dt><dd>63 · 501 kg</dd></div>
-              <div><dt>Bloqueo detectado</dt><dd>20,90 s</dd></div>
+              <div><dt>454 trozos · recibidos</dt><dd>77 · 617 kg</dd></div>
+              <div><dt>Bloqueo detectado</dt><dd>16,80 s</dd></div>
+              <div><dt>583 trozos · recibidos</dt><dd>67 · 536 kg</dd></div>
+              <div><dt>Bloqueo detectado</dt><dd>19,85 s</dd></div>
             </dl>
-            <p class="review-finding"><strong>Ciclo interrumpido por retención.</strong> El ensayo de 454 trozos mejora las 22 piezas de R4 y elimina el derrame de ese caso. Ambas cargas fueron parciales y la garganta se bloqueó en las dos.</p>
-            <div class="review-links"><a href="./assets/documentos/verificacion-r5.txt" target="_blank" rel="noopener">Verificación R5</a><a href="./assets/documentos/ensayo-r5.zip" download>Datos y simulador granular</a></div>
+            <p class="review-finding"><strong>El flujo por gravedad sigue deteniéndose.</strong> El ensayo integrado de arrastre recibió 423 de 583 piedras y el cierre se enclavó por una obstrucción persistente.</p>
+            <div class="review-links"><a href="./assets/documentos/verificacion-r6.txt" target="_blank" rel="noopener">Comprobaciones R6</a><a href="./assets/documentos/ensayos-r6.zip" download>Datos y simuladores</a></div>
           </article>
           <article class="review-card">
-            <h3>Tandas de descarga · referencia R3</h3>
-            <p>El balance volumétrico histórico ilustra la orden de cierre anticipada y conserva el cucharón en posición hasta que termina la caída. Presupone que el flujo continúa durante la descarga.</p>
+            <h3>Cierre ante una piedra</h3>
+            <p>El modelo retrocede al detectar contacto y solo reintenta si se despeja la zona de caída. Un bloqueo persistente conserva la alimentación inhibida y no confirma el cierre.</p>
+            <dl class="review-summary">
+              <div><dt>Vacío</dt><dd>3,70 s</dd></div>
+              <div><dt>Piedra al centro</dt><dd>5,80 s</dd></div>
+              <div><dt>Obstrucción persistente</dt><dd>Enclavada</dd></div>
+            </dl>
+            <h4>Tandas estimadas en R3</h4>
             <dl id="cycleSummary" class="review-summary" aria-label="Balance volumétrico estimado por tanda en R3"></dl>
           </article>
         </div>
       </section>
 
       <section id="documentacion" class="documentation" aria-labelledby="docs-title">
-        <div class="section-heading"><div><p class="eyebrow"><span></span> REVISIÓN Y MONTAJE</p><h2 id="docs-title">Planos y archivos</h2></div><a class="outline-button" href="./assets/documentos/tolva-r5-solidworks.zip" download>Descargar CAD R5 · ZIP</a></div>
+        <div class="section-heading"><div><p class="eyebrow"><span></span> REVISIÓN Y MONTAJE</p><h2 id="docs-title">Planos y archivos</h2></div><a class="outline-button" href="./assets/documentos/tolva-r6-solidworks.zip" download>Descargar CAD R6 · ZIP</a></div>
         <div class="docs-grid">
           <article class="doc-card diagram">
             <a class="media" href="./assets/documentos/acceso-frontal-r5.png" target="_blank" rel="noopener"><img src="./assets/documentos/acceso-frontal-r5.png" alt="Planta y corte lateral del acceso del cucharón a ras del piso" loading="lazy"></a>
-            <div><h3>Acceso frontal R5</h3><p>La rampa baja 252 mm. En la trayectoria recta comprobada, la holgura conservadora bajo el labio es de 93 mm con el cucharón de referencia.</p><a href="./assets/documentos/acceso-frontal-r5.png" target="_blank" rel="noopener">Ver esquema de acceso</a></div>
+            <div><h3>Acceso frontal de referencia</h3><p>R6 conserva el perfil de R5 y el cucharón de 3,30 m a ras del piso. Las nuevas guías de la rampa quedan sobre su chapa y entre los costados del cucharón.</p><a href="./assets/documentos/acceso-frontal-r5.png" target="_blank" rel="noopener">Ver esquema de acceso</a></div>
           </article>
           <article class="doc-card records">
-            <div><h3>Comprobaciones y revisiones anteriores</h3><p>R5 incluye la verificación de acceso y las dos corridas de descarga. Los estudios originales siguen disponibles.</p></div>
+            <div><h3>Comprobaciones y revisiones anteriores</h3><p>Los resultados R6 muestran la retención y la secuencia de cierre. Los estudios originales siguen disponibles.</p></div>
             <ul>
+              <li><a href="./assets/documentos/tolva-r5-solidworks.zip" download><span>CAD de la revisión anterior R5</span><small>ZIP</small></a></li>
               <li><a href="./assets/documentos/envolvente-cucharon-r5.csv" download><span>Holguras del cucharón plano R5</span><small>CSV</small></a></li>
               <li><a href="./assets/documentos/tolva-r4-solidworks.zip" download><span>CAD de la revisión anterior R4</span><small>ZIP</small></a></li>
               <li><a href="./assets/documentos/verificacion-r3.txt" target="_blank" rel="noopener"><span>Verificación geométrica R3</span><small>TXT</small></a></li>
@@ -138,7 +145,7 @@
           </article>
         </div>
       </section>
-      <footer class="footer"><span>Tolva de carbón · R5</span><a href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3">Repositorio en GitHub</a></footer>
+      <footer class="footer"><span>Tolva de carbón · R6</span><a href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3">Repositorio en GitHub</a></footer>
     </main>
   </body>
 </html>
