@@ -10,35 +10,69 @@ export const R4_STUDY = Object.freeze({
   description:'Cucharón frontal de 3,30 m y transferencia corta. La prueba muestra el paso de los trozos y la retención que sigue en la garganta.',
 });
 
+export const R5_STUDY = Object.freeze({
+  id:'r5',
+  title:'R5 · nueva rampa · 454 trozos',
+  description:'Carga parcial de 3.635 kg asentada con la compuerta cerrada. Las piedras que cruzan la rampa caen al cucharón plano de 3,30 m.',
+});
+
+export const R5_HIGH_LOAD = Object.freeze({
+  id:'r5-583',
+  title:'R5 · carga mayor · 583 trozos',
+  description:'Carga parcial de 4.663 kg. Permite comparar el llenado y la retención con el ensayo de 454 trozos.',
+});
+
+export const isR5Study=(id)=>id===R5_STUDY.id||id===R5_HIGH_LOAD.id;
+
 const baseUrl='./assets/documentos/';
+const files={
+  granular:['trayectorias-ensayo-granular.json','resultado-ensayo-granular.json'],
+  r4:['trayectorias-r4.json','resultado-granular-r4.json'],
+  r5:['trayectorias-r5.json','resultado-granular-r5.json'],
+  'r5-583':['trayectorias-r5-583.json','resultado-granular-r5-583.json'],
+};
 export async function loadGranularStudy(id='granular') {
-  const r4=id===R4_STUDY.id;
   const [pos,report]=await Promise.all(
-    (r4?['trayectorias-r4.json','resultado-granular-r4.json']:
-      ['trayectorias-ensayo-granular.json','resultado-ensayo-granular.json']).map(async file=>{
+    files[id].map(async file=>{
       const response=await fetch(baseUrl+file);
       if(!response.ok)throw new Error('No se pudo leer '+file);
       return response.json();
     })
   );
   const frames=pos.frames, count=report.particles, duration=report.final.t;
+  const blockageTime=report.control?.blockage?.timeS ?? Infinity;
   if(frames.length<2||frames.some(frame=>frame.xyz.length!==count*3))throw new Error('Trayectorias incompletas.');
   const buffer=new Float32Array(count*3);
+  function previousSample(samples,time) {
+    let lo=0, hi=samples.length;
+    while(lo+1<hi){
+      const middle=(lo+hi)>>1;
+      if(samples[middle].t<=time+1e-8)lo=middle;
+      else hi=middle;
+    }
+    return lo;
+  }
   return function sampleGranular(t) {
     const time=Math.max(0,Math.min(duration,t));
-    let i=Math.floor(time/pos.frameDt);
-    i=Math.min(i,frames.length-2);
+    const i=Math.min(previousSample(frames,time),frames.length-2);
     const [a,b]=[frames[i],frames[i+1]];
     const factor=Math.max(0,Math.min(1,(time-a.t)/(b.t-a.t)));
     for(let k=0;k<buffer.length;k++)buffer[k]=(a.xyz[k]+(b.xyz[k]-a.xyz[k])*factor)/1000;
-    const accounting=report.times[Math.min(report.times.length-1,Math.floor(time+1e-8))];
-    const progress=Math.min(time/10.72,1);
+    const frameIndex=previousSample(report.times,time);
+    const accounting=report.times[frameIndex];
+    const sampled=report.times[Math.min(report.times.length-1,frameIndex+1)];
+    const interval=sampled.t-accounting.t;
+    const alpha=interval>0?Math.min(1,(time-accounting.t)/interval):0;
+    const progress=accounting.opening+(sampled.opening-accounting.opening)*alpha;
+    const blocked=time>=blockageTime;
+    const phase=time===0?'closed':blocked?'blocked':progress<.9999?'opening':time>=duration?'retained':'holding';
     return {
-      id,time,duration,phase:time===0?'closed':time<10.72?'opening':time>=duration?'retained':'holding',
+      id,time,duration,phase,
       upperMm:470*progress,lowerMm:940*progress,openingMm:Math.max(0,Math.min(900,940*progress-25)),
       stones:[],grainPositions:buffer,
       grainTotal:count,grainHopper:accounting.hopper.n,grainChannel:accounting.channel.n,
       grainBucket:accounting.bucketBelowStrike.n+accounting.bucketHeap.n,grainOutside:accounting.outside.n,
+      grainBucketKg:accounting.bucketBelowStrike.kg+accounting.bucketHeap.kg,
     };
   };
 }

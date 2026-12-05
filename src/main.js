@@ -2,7 +2,7 @@ import './styles.css';
 import { createViewer } from './viewer.js';
 import { scenarios, sampleScenario } from './simulation.js';
 import { FULL_CYCLE_META, fullCycleSummary, sampleFullCycle } from './cycle.js';
-import { GRANULAR_STUDY, R4_STUDY, loadGranularStudy } from './granular.js';
+import { GRANULAR_STUDY, R4_STUDY, R5_STUDY, R5_HIGH_LOAD, isR5Study, loadGranularStudy } from './granular.js';
 
 const byId = (id)=>document.getElementById(id);
 const ui = Object.fromEntries([
@@ -16,16 +16,17 @@ const timeFmt=new Intl.NumberFormat('es-PE',{maximumFractionDigits:1,minimumFrac
 const integer=new Intl.NumberFormat('es-PE',{maximumFractionDigits:0});
 const fullId='full-cycle';
 const r4Id=R4_STUDY.id;
-const studies=[R4_STUDY,FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
-const isGranular=(id)=>id==='granular'||id===r4Id;
-let choice=r4Id, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
+const r5Id=R5_STUDY.id;
+const studies=[R5_STUDY,R5_HIGH_LOAD,R4_STUDY,FULL_CYCLE_META,GRANULAR_STUDY,...scenarios];
+const isGranular=(id)=>id==='granular'||id===r4Id||isR5Study(id);
+let choice=r5Id, elapsed=0, last=0, playing=false, viewer=null, frameRequest=0, lastState=null;
 let stageButtons=[], cycleResult=null;
 const granularSamplers=new Map(), granularRequests=new Map(), granularUnavailable=new Set();
 
 for(const meta of studies) {
   const option=document.createElement('option');
   option.value=meta.id;
-  option.textContent=meta.id===r4Id?meta.title:meta.title+' · R3';
+  option.textContent=meta.id===r4Id||isR5Study(meta.id)?meta.title:meta.title+' · R3';
   ui.scenario.append(option);
 }
 ui.scenario.value=choice;
@@ -35,6 +36,8 @@ const sourceNotes={
   [fullId]:'Balance volumétrico estimado. El ensayo granular mostró retención. Para operar, quedan por comprobar el caudal y el cierre bajo carga.',
   granular:'Rapier3D, 35 s de descarga, contactos sin calibrar. El visor interpola posiciones cada 0,5 s. Cuatro centros quedaron sobre la boca después del asentamiento inicial.',
   [r4Id]:'Ensayo parcial de partículas rígidas, con gravedad y fricción estimada. La animación interpola las posiciones calculadas cada 0,5 s.',
+  [r5Id]:'Fricción estimada. Al detectar el bloqueo, el control simulado inhibe la alimentación y mantiene la compuerta abierta.',
+  [R5_HIGH_LOAD.id]:'Fricción estimada. Se interrumpe el ciclo por bloqueo con carbón en la cuba. El cierre bajo carga queda por verificar.',
   sample:'Movimiento básico de SolidWorks. Se interpolan los centros medidos para reproducir la muestra en la web.',
   empty:'Recorrido de las hojas en SolidWorks. Valores intermedios del perfil de mando.',
   volume:'Modelo de volumen y caudal. Los trozos animados ilustran el flujo.',
@@ -47,6 +50,7 @@ const phaseLabels={
   closed:'Cerrada', open:'Apertura completa', ready:'Preparada',
   loading:'Llenando con compuerta cerrada', 'feed-stopped':'Cinta detenida',
   retained:'Material retenido al final',
+  blocked:'Flujo detenido · carbón retenido',
 };
 function showTime(time){
   if(time<60)return timeFmt.format(time)+' s';
@@ -68,7 +72,7 @@ function stats(state){
   if(isGranular(state.id)) return [
     ['Trozos en la cuba',integer.format(state.grainHopper)],
     ['En el canal',integer.format(state.grainChannel)],
-    ['En el cucharón',integer.format(state.grainBucket)],
+    ['En el cucharón',isR5Study(state.id)?integer.format(state.grainBucket)+' · '+integer.format(state.grainBucketKg)+' kg':integer.format(state.grainBucket)],
     ['Fuera del conjunto',integer.format(state.grainOutside)],
   ];
   if(state.id===fullId) return [
@@ -116,7 +120,7 @@ function refresh() {
   }
   if(viewer){
     viewer.update(state);
-    ui.viewerStatus.textContent=choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
+    ui.viewerStatus.textContent=isR5Study(choice)?'R5 · cucharón a ras y descenso de 30°':choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
   }
   return state;
 }

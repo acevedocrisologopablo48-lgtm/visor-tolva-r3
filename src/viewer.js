@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { isR5Study } from './granular.js';
 
 const relativeAsset = (name) => new URL('assets/model/' + name, document.baseURI).href;
 const clamp = (x, min, max) => Math.min(max, Math.max(min,x));
@@ -110,7 +111,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','cucharon.glb','carbon.glb'].map(n=>loader.loadAsync(relativeAsset(n))));
+    models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','tolva-r5.glb','cucharon.glb','cucharon-r5.glb','carbon.glb'].map(n=>loader.loadAsync(relativeAsset(n))));
   } catch(error) {
     renderer.setAnimationLoop(null);
     renderer.dispose();
@@ -159,27 +160,23 @@ export async function createViewer(parent) {
       clipMaterials.add(material);
     }
   }
-  const [tolva,tolvaR4,cucharon,carbon]=models.map(model=>model.scene);
-  setup(tolva);
-  setup(tolvaR4);
-  setup(cucharon,.82);
+  const [tolva,tolvaR4,tolvaR5,cucharon,cucharonPlano,carbon]=models.map(model=>model.scene);
+  const hoppers=[tolva,tolvaR4,tolvaR5];
+  hoppers.forEach(model=>setup(model));
+  [cucharon,cucharonPlano].forEach(model=>setup(model,.82));
   setup(carbon,.62);
-  tolva.visible=false;
-  scene.add(tolva,tolvaR4,cucharon);
+  tolva.visible=tolvaR4.visible=cucharon.visible=false;
+  scene.add(...hoppers,cucharon,cucharonPlano);
   const bucketHome=cucharon.position.z;
-  const upper=tolva.getObjectByName('hoja_superior');
-  const lower=tolva.getObjectByName('hoja_inferior');
-  const upperR4=tolvaR4.getObjectByName('hoja_superior');
-  const lowerR4=tolvaR4.getObjectByName('hoja_inferior');
-  if(!upper||!lower||!upperR4||!lowerR4) {
+  const gates=hoppers.map(model=>[model.getObjectByName('hoja_superior'),model.getObjectByName('hoja_inferior')]);
+  if(gates.some(pair=>pair.some(gate=>!gate))) {
     renderer.setAnimationLoop(null);
     renderer.dispose();
     observer.disconnect();
     renderer.domElement.remove();
-    throw new Error('Faltan grupos móviles del modelo R3');
+    throw new Error('Faltan grupos móviles del modelo CAD');
   }
-  const upperY=upper.position.y,lowerY=lower.position.y;
-  const upperR4Y=upperR4.position.y,lowerR4Y=lowerR4.position.y;
+  const resting=gates.map(pair=>pair.map(gate=>gate.position.y));
   const stones=Array.from({length:5},()=>{
     const stone=carbon.clone(true);
     scene.add(stone);
@@ -232,13 +229,12 @@ export async function createViewer(parent) {
   }
 
   function update(state) {
-    const r4=state.id==='r4';
-    tolva.visible=!r4;
-    tolvaR4.visible=r4;
-    upper.position.y=upperY+state.upperMm/1000;
-    lower.position.y=lowerY+state.lowerMm/1000;
-    upperR4.position.y=upperR4Y+state.upperMm/1000;
-    lowerR4.position.y=lowerR4Y+state.lowerMm/1000;
+    const revision=isR5Study(state.id)?2:state.id==='r4'?1:0;
+    hoppers.forEach((model,i)=>{model.visible=i===revision;});
+    gates[revision][0].position.y=resting[revision][0]+state.upperMm/1000;
+    gates[revision][1].position.y=resting[revision][1]+state.lowerMm/1000;
+    cucharon.visible=revision!==2;
+    cucharonPlano.visible=revision===2;
     if(granularBed){
       granularBed.visible=Boolean(state.grainPositions);
       if(granularBed.visible){
@@ -267,7 +263,7 @@ export async function createViewer(parent) {
     const transfer=state.changeProgress;
     const movingBucket=full&&transfer!=null;
     const movement=movingBucket?Math.sin(Math.PI*clamp(transfer,0,1))*3:0;
-    cucharon.position.z=bucketHome+movement-(r4 ? .220 : 0);
+    cucharon.position.z=bucketHome+movement-(revision===1 ? .220 : 0);
     const feedPeriod=state.feedCadenceS ?? 1;
     const fallTime=Math.sqrt(5/9.81);
     const impactAge=state.time%feedPeriod;

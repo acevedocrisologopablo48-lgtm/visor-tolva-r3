@@ -1,0 +1,77 @@
+TOLVA DE CARBÓN R5
+Descarga inclinada y recepción con cucharón a ras del piso
+
+GEOMETRÍA EN SOLIDWORKS
+
+La entrada mide 5.500 × 2.000 mm. La abertura frontal es de 2.800 × 900 mm.
+La altura total es de 2.000 mm. El fondo permanece cerrado y la descarga
+se hace por la cara larga, con dos hojas de movimiento vertical.
+
+La chapa de transferencia mide 2.795 mm de ancho y tiene 435 mm de
+proyección horizontal. Su cara superior baja de 422 a 170 mm sobre
+el piso, una caída de 252 mm a 30,084°. En R4 bajaba 57 mm a 7,47°.
+En el modelo la chapa tiene 12 mm de espesor vertical, equivalentes
+a 10,38 mm medidos perpendicularmente a la cara. Verificar el montaje
+con el espesor comercial seleccionado si modifica esas caras.
+
+La chapa apoya en el soporte bajo el umbral. El modelo conserva 239 de
+los 240 cuerpos de R4, con la misma geometría. Las hojas recorren 470
+y 940 mm. Las envolventes continuas de las hojas quedan separadas de
+la nueva chapa. El bisel cerrado tiene una separación geométrica
+mínima de 5,60 mm. La revisión diferencial cubre el cambio en la
+transferencia. El dentado simplificado y los detalles resistentes
+de soldaduras, pernos y anclajes se mantienen como en la revisión anterior.
+
+El cucharón de referencia tiene 3.300 mm exteriores, fondo plano con Y=0
+y 5,000 m³ geométricos hasta el enrase. Su nariz se mete 154,5 mm bajo
+el labio de la rampa, que se encuentra 125 mm por encima de su cara
+superior. El barrido recto del cucharón, con ±25 mm de descentrado y
+hasta 20 mm de elevación, se verificó con las hojas cerradas y abiertas.
+La cota inferior conservadora bajo la chapa es de 92,98 mm. Este cálculo
+corresponde al proxy sin dientes y al paso recto de aproximación y retirada.
+
+ENSAYOS GRANULARES
+
+Motor Rapier3D 0.21.0. Trozos rígidos nominales de 254 mm y 7–9 kg.
+Fricción supuesta de 0,52 entre trozos y 0,45 en las paredes, paso de
+0,0125 s. El lecho de carga parcial se asienta 4 s con la compuerta
+cerrada. Las hojas abren en 10,72 s. Tras la orden de apertura se
+calculan 35 s. Las posiciones del visor se interpolan cada 0,5 s.
+
+Caso          Trozos   Carga kg   Cuba   Transferencia   Cucharón   Fuera
+R4 comparable    454      3.635    414              15         22       3
+R5 comparable    454      3.635    414              11         29       0
+R5 carga mayor   583      4.663    469              49         63       2
+
+Se recibieron 230,82 y 500,52 kg en R5. A los 13,85 y 20,90 s, el
+control simulado detectó 3 s sin paso por el labio con apertura total
+y carbón remanente. Inhibió el siguiente lote y conservó las hojas
+abiertas. En pruebas de sensibilidad, las aletas laterales y una
+transición interior continua de 300 mm elevaron la recepción a 63–67
+de 454 piezas, con 5–10 piezas fuera. El flujo también se detuvo en
+esas pruebas. Las variantes corresponden al ensayo granular.
+
+También se ensayaron dos pisos interiores continuos a 42,0° y 42,8°
+con umbrales rebajados a 200 y 145 mm. Llegaron 40 y 17 de 454 trozos
+respectivamente. Los dos casos volvieron a bloquearse a los 13,75 s.
+Dejaban apenas 18 mm de separación vertical con el cucharón rígido
+en posición. Se conservaron como pruebas de diagnóstico.
+
+ALCANCE DEL LLENADO CONTROLADO
+
+La cuba de referencia conserva unos 7,65 m³ geométricos al ras. La
+estimación histórica de 9,18 t presupone 1.200 kg/m³ a granel, densidad
+sin verificación con este carbón. Las dos corridas R5 son parciales.
+La simulación reproduce la retención y no demuestra llenado de 5 m³,
+cierre con bloques en la garganta ni capacidad real del cargador.
+
+Para fijar una consigna de cierre cuando exista flujo estable, el
+balance debe sumar el material recibido, el que queda en vuelo y el
+que seguirá pasando durante el cierre. Su límite lo fija el menor
+valor entre el volumen útil y la carga admisible del cucharón. El
+cambio de cucharón requiere confirmar las hojas cerradas y el fin de
+la caída. Actualmente el caso R5 termina con alarma simulada de flujo.
+
+Quedan por validar la fluidez con carbón representativo, la geometría
+y el acceso del cucharón real, la fuerza y la respuesta ante atascos,
+la resistencia a impacto y las uniones resistentes sobre la losa real.

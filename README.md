@@ -1,4 +1,4 @@
-# Visor de la tolva R3
+# Visor de la tolva de carbón
 
 [Visor en GitHub Pages](https://acevedocrisologopablo48-lgtm.github.io/visor-tolva-r3/)
 
@@ -8,7 +8,13 @@ El visor usa mallas exportadas de SolidWorks en metros. La cuba y el bastidor so
 - **Cinco trozos con compuerta abierta.** Reproducción web de las posiciones registradas durante el ensayo de gravedad y contacto en SolidWorks. Los puntos entre lecturas se interpolan.
 - **Descarga con la tolva llena.** Modelo volumétrico para comparar estrategias de cierre y sensibilidad de flujo.
 
-El ZIP descargable conserva el modelo nativo, los ensamblajes, sus componentes, las lecturas, el esquema de acceso y la memoria. Los estudios geométricos y de muestra dejan pendiente validar el cierre con carbón atrapado, el anclaje y la resistencia de las uniones locales.
+Los archivos R5 contienen las piezas nativas de la tolva y del cucharón, la verificación de acceso y el esquema. El conjunto con ensamblajes y la memoria de referencia están en el ZIP histórico R3.
+
+## R5 · rampa a 30,1° y cucharón a ras
+
+La transferencia baja 252 mm sobre una proyección de 435 mm. Se comprobó el acceso recto del cucharón de referencia de 3,30 m y 5 m³ geométricos en CAD. Las corridas de 454 y 583 trozos recibieron 231 kg y 501 kg respectivamente antes de detenerse el flujo. Ambas son de carga parcial, con fricción estimada y sin cierre sobre carbón atrapado.
+
+El visor abre en la primera corrida R5. Los resultados, supuestos y límites están en `public/assets/documentos/verificacion-r5.txt`. El archivo `ensayo-r5.zip` incluye el script y los datos para reproducir las pruebas.
 
 ## Desarrollo
 
@@ -31,5 +37,5 @@ con balance volumétrico, y la prueba granular muestra por separado la retenció
 ## R4 · transferencia corta
 
 El R4 retira el piso plano del túnel y sus empalmes. El cucharón de referencia mide 3,30 m y avanza 220 mm respecto a R3.
-El escenario R4 carga la geometría nueva y las trayectorias del ensayo parcial. Los demás estudios conservan la geometría R3.
+El escenario R4 conserva su geometría y las trayectorias de ese ensayo parcial.
 Las comprobaciones y sus límites se explican en `public/assets/documentos/verificacion-r4.txt`.
