@@ -43,7 +43,7 @@ const sourceNotes={
   [R6_STUDY.id]:'Rapier3D, carga parcial y fricción estimada. Los balances comparan el flujo sin atribuir fuerzas al actuador.',
   [R6_HIGH_LOAD.id]:'Rapier3D, carga parcial y fricción estimada. Si se detiene el flujo, la lógica conserva la apertura e inhibe la alimentación.',
   [R7_STUDY.id]:'Ensayo parcial iniciado con lecho asentado. Rapier3D usa fricción estimada y cinemática prescrita del arrastre. El cierre se mide desde la primera orden de apertura.',
-  [R9_STUDY.id]:'Ensayo granular parcial con fricción estimada. El modelo lógico de 5 m³ se calcula por separado.',
+  [R9_STUDY.id]:'Trayectorias del ensayo R9 sobre la geometría R10. Fricción estimada y carga parcial. La dosificación de 5 m³ tiene su propio cálculo.',
   sample:'Movimiento básico de SolidWorks. Se interpolan los centros medidos para reproducir la muestra en la web.',
   empty:'Recorrido de las hojas en SolidWorks. Valores intermedios del perfil de mando.',
   volume:'Modelo de volumen y caudal. Los trozos animados ilustran el flujo.',
@@ -138,7 +138,7 @@ function refresh() {
   }
   if(viewer){
     viewer.update(state);
-    ui.viewerStatus.textContent=isR9Study(choice)?'R9 · refuerzos, cassette y contención':isR7Study(choice)?'R7 · conjunto con cassette y rastra de purga':isR6Granular(choice)||isClosingStudy(choice)?'R6 · garganta con guías y compuerta deslizante':isR5Study(choice)?'R5 · cucharón a ras y descenso de 30°':choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
+    ui.viewerStatus.textContent=isR9Study(choice)?'Geometría SolidWorks R10 · ensayo R9':isR7Study(choice)?'R7 · conjunto con cassette y rastra de purga':isR6Granular(choice)||isClosingStudy(choice)?'R6 · garganta con guías y compuerta deslizante':isR5Study(choice)?'R5 · cucharón a ras y descenso de 30°':choice===r4Id?'R4 · transferencia frontal corta':'R3 · geometría CAD de referencia';
   }
   return state;
 }

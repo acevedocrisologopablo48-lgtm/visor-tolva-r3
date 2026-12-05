@@ -1,0 +1,65 @@
+TOLVA R10 | ESTANDARIZACIÓN Y VERIFICACIÓN
+5 de diciembre de 2026
+
+Abrir SolidWorks/Tolva R10 - conjunto.SLDASM con las demás piezas en
+la misma carpeta. El cucharón de referencia se incluye por separado.
+Usar la hoja Compra para cotizar y las hojas Cortes, Planchas y Cambios
+para revisar cantidades, medidas y aplicación por partida.
+
+CAMBIOS EN SOLIDWORKS
+Las cuatro columnas quedan en 150 × 150 × 8 mm. Se aumentó hacia
+dentro el espesor de ambas columnas traseras de 6 a 8 mm. Se conservaron
+los planos exteriores, las alturas de asiento y las bases.
+Cortes de columna en mm: 1860 y 1732 por pareja delantera y trasera.
+Plan de corte con mermas: barra 1 lleva 1860+1732+1732, barra 2 lleva
+1860. Saldos de 614 y 4106 mm considerando preparación, sierra y despunte.
+
+La plancha fija sobre la descarga subió de 18 a 20 mm. Mide 2854 × 100.
+La cara de unión a Z=12 mm permanece en su sitio. La cara frontal
+pasa a Z=32 mm. La separación nominal con el plano de la hoja superior
+es de 9 mm. El barrido por envolventes de los grupos móviles no atraviesa
+el volumen de los 2 mm añadidos. Los cuerpos editados quedan fuera del
+gálibo del cucharón de referencia verificado en R9.
+
+El registro de SolidWorks reporta cero interferencias nuevas en las
+posiciones abierta y cerrada. La auditoría usa cuerpos sólidos y alcanza
+las parejas afectadas. Las hojas conservan t14 y t16, y el retorno bajo
+el cassette conserva el travesaño de 22 mm. Las caras de flujo se
+mantienen. Estos controles son de geometría de la maqueta y su
+ensamble. La unión soldada, radios y tolerancias del tubo recibido,
+material real y anclajes requieren validación antes de fabricar.
+
+PESO
+Incremento nominal en acero a 7850 kg/m³, 29,59 kg en las dos
+columnas y 4,48 kg en la plancha. Total 34,07 kg (0,334 kN).
+Carga total llena estimada 202,37 kN con las hipótesis R9. El peso real
+depende de los componentes comprados. La hidráulica conserva las
+cinemáticas, caudales y estimaciones del cálculo R9.
+
+CONSOLIDACIÓN EN EL PLANCHISTA
+12 mm: una plancha A572 Gr 50 de 2400 × 12000 para frente, costados,
+contención, rampa y cartelas. El archivo de anidado lista 50 envolventes
+rectangulares con margen y separación, como referencia para cotizar.
+La rampa sale de stock t12. Ajustar el espesor normal terminado al perfil
+CAD, manteniendo la cara superior y los encajes. Coordinar transporte
+con corte en planchista.
+20 mm: un retal certificado de 2700 × 5600 cortado de formato ancho.
+Fondo en una pieza. Aprovechar el hueco de la artesa para extraer la
+faja, cuatro terminales y ocho cartelas. Cortar primero esas piezas
+interiores, conservando el contorno del fondo.
+32 mm: un retal A572 Gr 50 de 750 × 1500 para bridas y guías. En ejes de
+plancha desde una esquina, situar las seis tiras de 40 × 1430 con inicio
+X=10+52i e Y=10, i=0…5. Para las ocho bridas de 205 × 232 usar dos
+columnas X=318 y 535, con inicio Y=10+244i, i=0…3. Mecanizar bridas a
+30 mm y dos guías de cada sección 28×26, 30×20 y 30×27 mm. Mantener
+planitud, superficies de ajuste y acabado. Verificar costo del mecanizado.
+El grupo de bases y las piezas de desgaste conservan espesores propios.
+Los archivos de anidado orientan el pedido. Usar el modelo y el detalle
+de taller para extraer los perfiles de corte.
+
+COMPRA
+Solicitar para las columnas ASTM A500 Gr C o alternativa certificada
+Fy ≥ 345 MPa aprobada. El catálogo local confirma dimensiones, mientras
+que el grado y la disponibilidad se confirman en la cotización.
+Mantener certificados y trazabilidad en recortes, en especial planchas
+A572 Gr 50 para los cajones de refuerzo y uniones.

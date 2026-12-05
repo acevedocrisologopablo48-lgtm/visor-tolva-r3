@@ -113,7 +113,7 @@ export async function createViewer(parent) {
   let models;
   try {
     models = await Promise.all(['tolva-r3.glb','tolva-r4.glb','tolva-r5.glb','tolva-r6.glb','tolva-r7.glb','equipo-r7.glb',
-      'tolva-r9.glb','equipo-r9.glb','refuerzo-r9.glb','contencion-r9.glb','cucharon.glb','cucharon-r5.glb','carbon.glb']
+      'tolva-r10.glb','equipo-r9.glb','refuerzo-r9.glb','contencion-r9.glb','cucharon.glb','cucharon-r5.glb','carbon.glb']
       .map(n=>loader.loadAsync(relativeAsset(n))));
   } catch(error) {
     renderer.setAnimationLoop(null);
@@ -163,8 +163,8 @@ export async function createViewer(parent) {
       clipMaterials.add(material);
     }
   }
-  const [tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7,equipoR7,tolvaR9,equipoR9,refuerzoR9,contencionR9,cucharon,cucharonPlano,carbon]=models.map(model=>model.scene);
-  const hoppers=[tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7,tolvaR9];
+  const [tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7,equipoR7,tolvaR10,equipoR9,refuerzoR9,contencionR9,cucharon,cucharonPlano,carbon]=models.map(model=>model.scene);
+  const hoppers=[tolva,tolvaR4,tolvaR5,tolvaR6,tolvaR7,tolvaR10];
   hoppers.forEach(model=>setup(model));
   [equipoR7,equipoR9,refuerzoR9,contencionR9].forEach(model=>setup(model));
   [cucharon,cucharonPlano].forEach(model=>setup(model,.82));
