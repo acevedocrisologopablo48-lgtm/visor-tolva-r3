@@ -1,0 +1,112 @@
+R12 | VALIDACIÓN DE LA DESCARGA Y LA COMPUERTA
+Continuación de la tolva simplificada R11. Revisión para decisión técnica.
+
+Se conserva la configuración sin cassette, motor de arrastre, cadenas ni
+purga. La R11 queda como modelo geométrico de referencia. Se aislaron el
+efecto de la garganta, el tiempo de apertura y una reducción de fricción
+antes de trasladar una modificación al conjunto nativo.
+
+DESCARGA POR GRAVEDAD
+La comparación se hizo en Rapier3D con piezas angulares de 7–9 kg y 254 mm
+nominales, lechos preasentados y fricciones estimadas. Los resultados de
+distinta geometría pueden arrancar con distinta posición de contactos
+aunque tengan la misma semilla y masa. Las pruebas de 454 trozos arrancan
+con aproximadamente 3.614 kg. Una piedra cuenta como recibida si su
+centro termina dentro de la sección de recepción del cucharón. El volumen
+al enrase y la resistencia de cada pieza son independientes de esa cuenta.
+
+Caso de 454 trozos                      Recibidos     Fuera     Cierre
+R11, 10,72 s de apertura                 6 /   48,6 kg   0       Inhibido
+Perfil continuo, 10,72 s               45 /  359,0 kg   1       Inhibido
+Pendiente hasta el filo, 10,72 s        64 /  508,7 kg   0       Inhibido
+Pendiente hasta el filo, 1 s            94 /  749,3 kg   3       Inhibido
+Puente, menor fricción, 2 s            125 /  995,5 kg   2       Inhibido
+
+Fuera designa el exterior de los volúmenes de contabilización. En la
+variante con pendiente y apertura en 1 s, una piedra quedó en el piso
+y dos sobre la acumulación junto al borde.
+
+Entre las alternativas pasivas con fricción de referencia y caudal compatible
+con la central existente, prolongar la pendiente del fondo hasta el plano
+del filo ofrece el mejor resultado de esta serie. Aun así, 344 trozos quedaron
+en la cuba, 46 en rampa y 85 intersectaron los volúmenes de verificación de
+cierre o caída. El lote pequeño de 32 trozos entregó 21 y el cierre también
+quedó inhibido. El ensayo exploratorio con aceleración externa equivalente,
+sin modelar un vibrador ni su acoplamiento, terminó con carbón retenido y
+cierre inhibido. Carece de base para dimensionar ese equipo.
+
+GEOMETRÍA DE LA VARIANTE EXPERIMENTAL
+La cara de flujo del fondo se prolonga a 37,78° hasta Z151/Y333 mm. Desde
+ese punto la transición desciende a Z580/Y112 mm. Se extendieron el borde
+inferior y la contraplaca de la hoja en la malla experimental. Su labio
+deja 55 mm al piso interior del cucharón dibujado y 35 mm con elevación
+de 20 mm. En el barrido digital de 1.881 poses, la separación mínima
+perpendicular entre rampa y bisel fue de 0,790 mm con la compuerta
+cerrada. Ese margen resulta escaso frente a tolerancias reales.
+El soporte antiguo del umbral y las guardas laterales deben
+rediseñarse si se adopta esta geometría. Las holguras del cargador real
+incluyen sus uñas y trayectoria. El comportamiento observado impide
+seleccionar esta geometría para fabricación.
+
+La apertura en 1–2 s es comparativa. Para dos cámaras anulares de
+6.080,5 mm² y carrera de 470 mm se necesitarían unos 343/171 L/min de
+entrada y 457/229 L/min de retorno. La central de referencia entrega
+45 L/min y regula apertura a 32 L/min. Mantener apertura normal y
+bloqueo por ocupación o falta de avance. El cierre se permite solo
+con el barrido y la zona de caída despejados. Nunca elevar la presión
+para empujar una piedra atascada.
+
+ENGRANE DE LA COMPUERTA
+La carrera del carro es de 470 mm y la de la hoja inferior es de 940 mm.
+Con módulo 8 y piñón recto de 20 dientes, el radio primitivo es de 80 mm,
+el exterior es de 88 mm y el paso es de 25,133 mm. Dos líneas primitivas
+opuestas separadas 160 mm mantienen la relación 2:1. El giro nominal
+del piñón es de 336,61°. El cálculo del perfil ideal de 20° y juego
+tangencial de 0,20 mm recorrió 1.881 posiciones con pasos de 0,25 mm.
+El mayor cruce de área fue inferior a 0,002 mm² y la relación de contacto
+nominal es 1,769. Quedan 50 mm desde el centro a los extremos nominales
+de los tramos de 570 mm. El cálculo ideal no verifica dientes de catálogo
+reales, radios del pie, alineación, rigidez bajo carga ni desgaste.
+
+Referencia comercial para cotizar: cremallera recta HPR ATLANTA m8,
+79 mm de ancho, referencia 28 80 105 (taladrada) o equivalente compatible.
+Piñón recto Z20 candidato 24 98 820 con agujero de partida, a coordinar
+con fabricante para Ø82 terminado y su unión con el eje. El cubo debe
+orientarse hacia el interior en espejo para liberar el buje exterior.
+El espacio del CAD R11 se verificó mediante envolventes. Con la cara
+dentada en X1536–1616 del lado derecho y simétrica en el izquierdo, el
+cubo interior queda a unos 2 mm de la pestaña, la cara a 10 mm del buje y
+el ancho de malla geométrico es 77,5 mm. Para fabricación deben verificarse
+montaje desmontable, tolerancias y fijación con las piezas reales.
+
+El apoyo de la cremallera móvil en R11 tiene solo 140 mm útiles de
+respaldo y el punto de carga puede quedar 239 mm fuera de la oreja.
+Hace falta resolver un respaldo continuo que transfiera las cargas al
+cajón inferior sin invadir el barrido. Para un cribado unilateral de
+94,3 kN en el carro y con contactos equilibrados, se obtienen 47,15 kN
+tangenciales por malla, 17,16 kN radiales y 3,77 kN·m primitivos. Con
+derivación de par al otro lado no se debe presumir equilibrio local.
+La capacidad publicada de 121,5 kN del HPR es el valor tabulado antes
+de los factores. Con factores ilustrativos de catálogo 1,5 × 1,2 ×
+1,05 × 1,5 queda en 42,86 kN, inferior al cribado. La compra del juego
+y el tarado requieren aprobación de los factores reales, los respaldos
+y la fuerza por lado medida.
+
+DECISIÓN
+Queda cerrado el diagnóstico digital y la comparación de alternativas
+incluidas. La R11 sigue como referencia, con el cierre inhibido ante
+obstrucción. Los ensayos no acreditan llenado controlado de 5 m³ ni
+justifican emitir planos de fabricación con descarga solo por gravedad.
+Para liberar esa función hace falta caracterizar carbón real (tamaño,
+humedad, fricción sobre el fondo y compactación por caída), dimensionar
+una salida según ese resultado y demostrar el llenado y el cierre en
+carga con el cucharón y el mando instrumentados. Si la salida apta
+excede lo que permiten la carrera y altura actuales, queda una decisión
+de alcance entre modificar la garganta/accionamiento o admitir asistencia
+externa de descarga, sin reintroducir el cassette interno.
+
+REFERENCIAS
+Flujo y atascos: https://jenike.com/solutions/solve-or-prevent-poor-flow/
+ATLANTA, capacidad: https://www.atlantadrives.com/pdf/atlanta.pdf#page=140
+ATLANTA, cremallera: https://www.atlantadrives.com/pdf/atlanta.pdf#page=117
+ATLANTA, factores: https://www.atlantadrives.com/pdf/atlanta.pdf#page=145
