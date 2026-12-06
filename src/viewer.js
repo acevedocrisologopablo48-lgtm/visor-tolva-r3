@@ -8,10 +8,10 @@ const colors = { ink: 0x132b3d, coal: 0x34383b };
 const fade = new THREE.Plane(new THREE.Vector3(-1,0,0), 0.035);
 
 const poses = {
-  iso: {direction:[7.3,4.6,8.5], target:[0,.8,.33], distance:9.7},
-  front: {direction:[0,.65,9.0], target:[0,.92,.45], distance:9.3},
-  side: {direction:[9,1.7,0], target:[0,.82,.32], distance:9.7},
-  outlet: {direction:[4.3,7.0,4.8], target:[0,.83,.28], distance:9.7},
+  iso: {direction:[7.3,5.2,8.5], target:[0,1.77,.30], distance:11.8},
+  front: {direction:[0,.75,9.0], target:[0,1.77,.38], distance:11.5},
+  side: {direction:[9,1.7,0], target:[0,1.72,.48], distance:11.9},
+  outlet: {direction:[3.4,8.0,6.3], target:[0,1.77,.27], distance:11.9},
 };
 
 export async function createViewer(parent) {
@@ -98,7 +98,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r11.glb','cucharon-r5.glb','carbon.glb']
+    models = await Promise.all(['tolva-r20.glb','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);
@@ -127,7 +127,7 @@ export async function createViewer(parent) {
         node.castShadow=true;
         node.receiveShadow=true;
         (Array.isArray(node.material)?node.material:[node.material]).forEach(surfaceMaterial);
-        if(!hasBuiltEdges && node.geometry) generated.push(node);
+        if(!hasBuiltEdges && node.geometry && node.userData.outlines!==false) generated.push(node);
       }
       if(node.isLineSegments || node.userData.cadEdges){
         if(node.material){
@@ -151,25 +151,45 @@ export async function createViewer(parent) {
   const [hopper,bucket,coal]=models.map(model=>model.scene);
   setup(hopper);
   setup(bucket,.82);
-  scene.add(hopper,bucket);
-  const gates=['hoja_superior','hoja_inferior'].map(name=>hopper.getObjectByName(name));
+  const bucketMesh=bucket.getObjectByProperty('isMesh',true);
+  const pivot=new THREE.Vector3(0,.045,1.40);
+  bucketMesh.position.sub(pivot);
+  const receiver=new THREE.Group();
+  receiver.add(bucket);
+  scene.add(hopper,receiver);
+  const gates=hopper.children.filter(mesh=>mesh.userData.role==='moving');
+  const transmission=hopper.children.filter(mesh=>mesh.userData.role==='rotating');
   const stone=coal.getObjectByProperty('isMesh',true);
-  if(gates.some(gate=>!gate)||!stone) {
+  if(gates.length===0||transmission.length===0||!stone) {
     renderer.setAnimationLoop(null);
     renderer.dispose();
     observer.disconnect();
     renderer.domElement.remove();
     throw new Error('Faltan geometrías para reproducir el ciclo');
   }
-  const resting=gates.map(gate=>gate.position.y);
   const material=new THREE.MeshStandardMaterial({color:colors.coal,roughness:.89,metalness:.05,side:THREE.DoubleSide});
   clipMaterials.add(material);
   let bed=null;
   const pebble=new THREE.Object3D();
+  const bucketVertices=bucketMesh.geometry.getAttribute('position');
+
+  function moveBucket(degrees, advanceM) {
+    const angle=THREE.MathUtils.degToRad(degrees);
+    const sine=Math.sin(angle),cosine=Math.cos(angle);
+    let lowest=Infinity;
+    for(let i=0;i<bucketVertices.count;i++) {
+      const depth=cosine*(bucketVertices.getY(i)-pivot.y)-sine*(bucketVertices.getZ(i)-pivot.z);
+      lowest=Math.min(lowest,depth);
+    }
+    receiver.rotation.x=angle;
+    receiver.position.set(0,-lowest,pivot.z+advanceM);
+  }
 
   function update(state) {
-    gates[0].position.y=resting[0]+state.upperMm/1000;
-    gates[1].position.y=resting[1]+state.lowerMm/1000;
+    const travel=state.travelMm/1000;
+    gates.forEach(gate=>{gate.position.y=travel;});
+    transmission.forEach(group=>{group.rotation.x=travel/.080;});
+    moveBucket(state.angle,state.advanceM);
     if(!state.grains){
       if(bed)bed.visible=false;
       return;

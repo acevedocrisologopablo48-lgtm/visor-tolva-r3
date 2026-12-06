@@ -150,3 +150,11 @@ h1{font-size:clamp(43px,5vw,64px)}
 .review-summary dd{font-weight:720;font-size:16px;color:#1e455e;margin-top:3px}
 @media (max-width:800px){.review-grid{grid-template-columns:1fr}}
 @media (max-width:490px){.review-summary{grid-template-columns:1fr 1fr}}
+
+.brand img{display:block;width:144px;height:39px;object-fit:contain;object-position:left center}
+.intro h1{margin-bottom:0}
+.controls .opening-gauge{margin:16px auto 15px}
+.controls .footnote{margin-top:0}
+.document-links{display:flex;flex-wrap:wrap;gap:8px}
+.documents{margin-bottom:35px}
+@media (max-width:490px){.brand img{width:107px;height:32px}.document-links .outline-button{min-height:37px;font-size:13px}}
