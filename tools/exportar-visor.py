@@ -146,18 +146,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("expediente", type=Path)
     args = parser.parse_args()
-    cad = args.expediente / "CAD"
+    current = (args.expediente / "R21_Native.tsv").is_file()
+    cad = args.expediente if current else args.expediente / "CAD"
+    reference = args.expediente.parent / "tolva-r20-apto" / "CAD" if current else cad
     target = Path(__file__).resolve().parents[1] / "public" / "assets" / "model"
     model = File()
-    modules = (cad / "R20_Native.tsv").read_text(encoding="utf-8-sig").splitlines()
+    revision = "R21" if current else "R20"
+    modules = (cad / (revision + "_Native.tsv")).read_text(encoding="utf-8-sig").splitlines()
     for row in modules:
         module, _, _, role, *_ = row.split("\t")
         position = int(module.split("_")[1])
-        vertices, triangles = tessellate(cad / "STEP_modulos" / f"{module}.step", 1.25)
+        path = cad / "STEP_modulos" / f"{module}.step"
+        if current and not path.exists():
+            path = reference / "STEP_modulos" / ("R20" + module[3:] + ".step")
+        vertices, triangles = tessellate(path, 1.25)
         model.add((role, f"Módulo {position:02d}"), vertices, triangles,
                   COLOR_BY_MODULE.get(position, "herraje"), position not in SKIP_OUTLINES)
         print(f"Módulo {position:02d}: {len(triangles)} triángulos", flush=True)
-    model.write(target / "tolva-r20.glb")
+    model.write(target / f"tolva-{revision.lower()}.glb")
+    if current:
+        return
     for deg in (0, 18):
         bucket = File()
         vertices, triangles = tessellate(cad / "Auditoria_cucharon" / f"Cucharon_R20_{deg:02d}grados.step", .8)

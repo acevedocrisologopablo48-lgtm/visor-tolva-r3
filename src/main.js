@@ -47,7 +47,7 @@ function update() {
     ? [['Ancho del cucharón', seconds.format(BUCKET_WIDTH_M) + ' m'], ['Holgura', '≥' + BUCKET_SWEEP_MM + ' mm']]
     : state.grains
       ? [['Carga de la tanda', kg(state.initialKg)], ['En el cucharón', kg(state.bucketKg)]]
-      : [['Carrera total', numbers.format(STROKE_MM) + ' mm'], ['Presión de alivio', '32 bar']];
+      : [['Carrera total', numbers.format(STROKE_MM) + ' mm'], ['Presión de alivio', '30 bar']];
   readings.forEach(([label, value], i) => {
     readouts[i].label.textContent = label;
     readouts[i].value.textContent = value;

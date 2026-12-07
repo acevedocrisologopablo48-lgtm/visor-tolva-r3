@@ -98,7 +98,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r20.glb','cucharon-r20-00.glb','carbon.glb']
+    models = await Promise.all(['tolva-r21.glb','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);
