@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2f5f8">
     <title>Tolva de carbón | SESUVECA</title>
-    <script type="module" crossorigin src="./assets/index-Jt_2F74h.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-BaJ4GhII.css">
+    <script type="module" crossorigin src="./assets/index-DCW-ciPt.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CD-wVDWw.css">
   </head>
   <body>
     <a class="skip" href="#visor">Ir al visor</a>
@@ -40,6 +40,17 @@
             <button type="button" data-camera="front" aria-pressed="false">Frontal</button>
             <button type="button" data-camera="side" aria-pressed="false">Lateral</button>
             <button type="button" data-camera="outlet" aria-pressed="false">Interior</button>
+          </div>
+          <div class="assembly-options" role="group" aria-label="Ver el montaje">
+            <div class="assembly-buttons">
+              <button id="explode" type="button" aria-pressed="false" aria-controls="explodePanel" disabled>Explosionada</button>
+              <button id="hideGuards" type="button" aria-pressed="false" disabled>Sin guardas</button>
+            </div>
+            <div id="explodePanel" class="explode-panel" hidden>
+              <label for="separation">Separación</label>
+              <output id="separationValue" for="separation">75 %</output>
+              <input id="separation" type="range" min="0" max="100" step="1" value="75" aria-valuetext="75 %">
+            </div>
           </div>
           <div class="viewer-options">
             <label class="edge-control"><input id="edges" type="checkbox" checked> Aristas</label>
@@ -103,7 +114,7 @@
           <a class="outline-button" href="./assets/documentos/planos-r21.pdf">Planos · PDF</a>
           <a class="outline-button" href="./assets/documentos/materiales-r21.xlsx" download>Lista de compra · Excel</a>
           <a class="outline-button" href="./assets/documentos/resultados-r21.txt">Cálculos y uniones · TXT</a>
-          <a class="outline-button" href="./assets/model/tolva-r21.glb" download>Modelo 3D · GLB</a>
+          <a class="outline-button" href="./assets/model/tolva-r21.glb?v=despiece" download>Modelo 3D · GLB</a>
           <a class="outline-button" href="./assets/documentos/balance-descarga.csv" download>Balance de descarga R17 · CSV</a>
         </div>
       </section>
