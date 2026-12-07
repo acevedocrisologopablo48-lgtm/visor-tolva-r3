@@ -9,6 +9,7 @@ const ui = Object.fromEntries([
 ].map(id => [id, document.getElementById(id)]));
 const numbers = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
 const seconds = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const metres = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
 const lots = new Map();
 const readouts = Array.from({length: 2}, () => {
@@ -44,10 +45,10 @@ function update() {
   ui.openingValue.textContent = numbers.format(meter) + (approach ? '°' : ' mm');
   const kg = weight => numbers.format(weight) + ' kg';
   const readings = approach
-    ? [['Ancho del cucharón', seconds.format(BUCKET_WIDTH_M) + ' m'], ['Holgura', '≥' + BUCKET_SWEEP_MM + ' mm']]
+    ? [['Ancho del cucharón', metres.format(BUCKET_WIDTH_M) + ' m'], ['Holgura', '≥' + BUCKET_SWEEP_MM + ' mm']]
     : state.grains
       ? [['Carga de la tanda', kg(state.initialKg)], ['En el cucharón', kg(state.bucketKg)]]
-      : [['Carrera total', numbers.format(STROKE_MM) + ' mm'], ['Presión de alivio', '30 bar']];
+      : [['Presión de alivio', '30 bar'], ['Pico admisible', '36 bar']];
   readings.forEach(([label, value], i) => {
     readouts[i].label.textContent = label;
     readouts[i].value.textContent = value;
@@ -76,9 +77,8 @@ async function choose() {
   const active = selection;
   sampler = null;
   elapsed = 0;
-  ui.scenarioFootnote.hidden = active === 'empty';
   ui.scenarioFootnote.textContent = active === 'approach' ? 'El giro empieza en la posición de recepción.'
-    : active === 'empty' ? '' : 'Ensayo R17 · fricción carbón–chapa μ = 0,30.';
+    : active === 'empty' ? 'Animación ilustrativa de la carrera en vacío.' : 'Simulación granular R17 · fricción carbón–chapa μ = 0,30.';
   if (active === 'empty') sampler = emptySample;
   else if (active === 'approach') sampler = approachSample;
   else {

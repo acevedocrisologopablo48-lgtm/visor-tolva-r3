@@ -156,5 +156,15 @@ h1{font-size:clamp(43px,5vw,64px)}
 .controls .opening-gauge{margin:16px auto 15px}
 .controls .footnote{margin-top:0}
 .document-links{display:flex;flex-wrap:wrap;gap:8px}
+.project-specs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0}
+.project-specs>div{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.project-specs dt{font-size:13px;color:var(--muted)}
+.project-specs dd{margin:4px 0 0}
+.project-specs strong,.project-specs span{display:block}
+.project-specs strong{font-size:19px;color:#1e455e}
+.project-specs span,.commissioning{font-size:13px;color:var(--muted)}
+.project-specs span{margin-top:4px}
+.commissioning{margin:10px 0 0}
 .documents{margin-bottom:35px}
+@media (max-width:900px){.project-specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:490px){.brand img{width:107px;height:32px}.document-links .outline-button{min-height:37px;font-size:13px}}

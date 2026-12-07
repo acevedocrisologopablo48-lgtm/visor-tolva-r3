@@ -2,9 +2,10 @@
 
 [Abrir visor](https://acevedocrisologopablo48-lgtm.github.io/visor-tolva-r3/)
 
-- Modelo R21 exportado de los STEP del conjunto SolidWorks. Planos y materiales en la descarga del visor.
-- Compuerta en vacío y acceso del cucharón de 3,30 m.
-- Reproducción de las dos tandas ensayadas en R17 con μ = 0,30.
+- Modelo SolidWorks R21, con ficha de capacidad, hidráulica y verificaciones de montaje.
+- Recorrido de la compuerta en vacío y acceso del cucharón de 3,30 m.
+- Reproducción de las dos tandas de la simulación granular R17 con μ = 0,30.
+- Paquete SolidWorks y accesos directos a planos PDF, lista de compra y cálculos de uniones.
 
 ```sh
 npm ci
