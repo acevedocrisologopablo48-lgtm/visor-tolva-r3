@@ -165,6 +165,14 @@ h1{font-size:clamp(43px,5vw,64px)}
 .project-specs span,.commissioning{font-size:13px;color:var(--muted)}
 .project-specs span{margin-top:4px}
 .commissioning{margin:10px 0 0}
+.assembly-options{position:absolute;z-index:2;left:21px;top:66px;max-width:calc(100% - 42px);background:#f7fbffeb;border:1px solid #b9cee0;border-radius:8px;box-shadow:0 3px 12px #173e5d0b}
+.assembly-buttons{display:flex;gap:3px;padding:3px}
+.assembly-buttons button{padding:5px 8px;border:0;border-radius:5px;background:transparent;color:#234463;font-size:13px;font-weight:650}
+.assembly-buttons button:enabled:hover,.assembly-buttons button[aria-pressed=true]{background:#dcebf9;color:#103b5e}
+.assembly-buttons button:disabled{opacity:.55;cursor:default}
+.explode-panel{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:7px 11px 8px;border-top:1px solid #d4e1ec;font-size:12px}
+.explode-panel output{font-variant-numeric:tabular-nums}
+.explode-panel input{grid-column:1/-1;display:block;width:100%;margin:0;accent-color:var(--accent)}
 .documents{margin-bottom:35px}
 @media (max-width:900px){.project-specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:490px){.brand img{width:107px;height:32px}.document-links .outline-button{min-height:37px;font-size:13px}}
+@media (max-width:490px){.brand img{width:107px;height:32px}.document-links .outline-button{min-height:37px;font-size:13px}.assembly-options{top:53px;left:11px}.assembly-buttons button{padding:4px 7px;font-size:12px}}

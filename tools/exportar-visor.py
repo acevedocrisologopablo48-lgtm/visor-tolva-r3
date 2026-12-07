@@ -1,16 +1,19 @@
-"""Malla GLB de los STEP R20. Uso: python tools/exportar-visor.py ../outputs/tolva-r20-apto"""
+"""Malla GLB de los STEP. Uso: python tools/exportar-visor.py ../outputs/tolva-r21-uniones"""
 
 import argparse
+from collections import defaultdict
 import json
 import struct
 from pathlib import Path
 
 import numpy as np
 from OCP.BRep import BRep_Tool
+from OCP.BRepBndLib import BRepBndLib
 from OCP.BRepMesh import BRepMesh_IncrementalMesh
+from OCP.Bnd import Bnd_Box
 from OCP.IFSelect import IFSelect_RetDone
 from OCP.STEPControl import STEPControl_Reader
-from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED
+from OCP.TopAbs import TopAbs_FACE, TopAbs_REVERSED, TopAbs_SOLID
 from OCP.TopExp import TopExp_Explorer
 from OCP.TopLoc import TopLoc_Location
 from OCP.TopoDS import TopoDS
@@ -35,21 +38,21 @@ COLOR_BY_MODULE = {
 }
 SKIP_OUTLINES = {7, 8, 12, 13, 28, 29, 30, 31, 32, 33, 34, 35}
 SHAFT_PIVOT = np.array([0, 2.6352, .770], dtype=np.float32)
+SPLIT_MODULES = {2, 4, 5, 7, 8, 9, 12, 13, 16, 17, 18, 27, 28, 36}
 
 
-def tessellate(path, tolerance):
+def read_step(path):
     reader = STEPControl_Reader()
     if reader.ReadFile(str(path)) != IFSelect_RetDone:
         raise ValueError(f"No se pudo leer {path.name}")
     reader.TransferRoots()
-    shape = reader.OneShape()
-    BRepMesh_IncrementalMesh(shape, tolerance, False, .42, True)
+    return reader.OneShape()
+
+
+def geometry(shapes):
     points, indices = [], []
     count = 0
-    explorer = TopExp_Explorer(shape, TopAbs_FACE)
-    while explorer.More():
-        face = TopoDS.Face(explorer.Current())
-        explorer.Next()
+    for face in faces(shapes):
         origin = TopLoc_Location()
         mesh = BRep_Tool.Triangulation_s(face, origin)
         if mesh is None:
@@ -64,6 +67,39 @@ def tessellate(path, tolerance):
         points.append(np.asarray(nodes, dtype=np.float32) / 1000)
         count += len(nodes)
     return np.concatenate(points), np.concatenate(indices)
+
+
+def faces(shapes):
+    for shape in shapes:
+        explorer = TopExp_Explorer(shape, TopAbs_FACE)
+        while explorer.More():
+            yield TopoDS.Face(explorer.Current())
+            explorer.Next()
+
+
+def meshes(path, tolerance, module=None, tank_bounds=()):
+    shape = read_step(path)
+    BRepMesh_IncrementalMesh(shape, tolerance, False, .42, True)
+    if module not in SPLIT_MODULES:
+        yield None, 0, *geometry([shape])
+        return
+
+    groups = defaultdict(list)
+    explorer = TopExp_Explorer(shape, TopAbs_SOLID)
+    while explorer.More():
+        solid = explorer.Current()
+        explorer.Next()
+        box = Bnd_Box()
+        BRepBndLib.AddOptimal_s(solid, box, False, False)
+        low, high = box.CornerMin().Coord(), box.CornerMax().Coord()
+        if module == 2:
+            tank = any(max(abs(a - b) for a, b in zip((*low, *high), bounds)) < .05 for bounds in tank_bounds)
+            groups["cuba" if tank else "bastidor", 0].append(solid)
+        else:
+            side = 1 if low[0] > 0 else -1 if high[0] < 0 else 0
+            groups[None, side].append(solid)
+    for (section, side), bodies in sorted(groups.items()):
+        yield section, side, *geometry(bodies)
 
 
 def vertex_normals(vertices, triangles):
@@ -105,8 +141,7 @@ class File:
         accesses.append(accessor)
         return len(accesses) - 1
 
-    def add(self, name, vertices, triangles, finish, outlines=True):
-        role, skip = name
+    def add(self, name, role, vertices, triangles, finish, outlines=True, **extras):
         if role == "rotating":
             vertices -= SHAFT_PIVOT
         if finish not in self.materials:
@@ -121,7 +156,7 @@ class File:
         primitive = dict(attributes=attributes, indices=self.accessor(triangles.ravel(), 34963),
                          material=self.materials[finish], mode=4)
         self.doc["meshes"].append(dict(primitives=[primitive]))
-        node = dict(name=skip, mesh=len(self.doc["meshes"]) - 1, extras=dict(role=role, outlines=outlines))
+        node = dict(name=name, mesh=len(self.doc["meshes"]) - 1, extras=dict(role=role, outlines=outlines, **extras))
         if role == "rotating":
             node["translation"] = SHAFT_PIVOT.tolist()
         self.doc["nodes"].append(node)
@@ -152,6 +187,10 @@ def main():
     target = Path(__file__).resolve().parents[1] / "public" / "assets" / "model"
     model = File()
     revision = "R21" if current else "R20"
+    tank_bounds = []
+    if current:
+        parts = json.loads((cad / "Ingenieria" / "piezas.json").read_text(encoding="utf-8-sig"))
+        tank_bounds = [part["bounds"] for part in parts.values() if part.get("group") == "Cuba"]
     modules = (cad / (revision + "_Native.tsv")).read_text(encoding="utf-8-sig").splitlines()
     for row in modules:
         module, _, _, role, *_ = row.split("\t")
@@ -159,17 +198,20 @@ def main():
         path = cad / "STEP_modulos" / f"{module}.step"
         if current and not path.exists():
             path = reference / "STEP_modulos" / ("R20" + module[3:] + ".step")
-        vertices, triangles = tessellate(path, 1.25)
-        model.add((role, f"Módulo {position:02d}"), vertices, triangles,
-                  COLOR_BY_MODULE.get(position, "herraje"), position not in SKIP_OUTLINES)
-        print(f"Módulo {position:02d}: {len(triangles)} triángulos", flush=True)
+        for section, side, vertices, triangles in meshes(path, 1.25, position if current else None, tank_bounds):
+            suffix = section or {-1: "izquierdo", 0: "", 1: "derecho"}[side]
+            name = f"Módulo {position:02d} {suffix}".rstrip()
+            finish = section or COLOR_BY_MODULE.get(position, "herraje")
+            model.add(name, role, vertices, triangles, finish, position not in SKIP_OUTLINES,
+                      module=position, section=section, side=side)
+            print(f"{name}: {len(triangles)} triángulos", flush=True)
     model.write(target / f"tolva-{revision.lower()}.glb")
     if current:
         return
     for deg in (0, 18):
         bucket = File()
-        vertices, triangles = tessellate(cad / "Auditoria_cucharon" / f"Cucharon_R20_{deg:02d}grados.step", .8)
-        bucket.add(("fixed", "Cucharón"), vertices, triangles, "cucharón")
+        _, _, vertices, triangles = next(meshes(cad / "Auditoria_cucharon" / f"Cucharon_R20_{deg:02d}grados.step", .8))
+        bucket.add("Cucharón", "fixed", vertices, triangles, "cucharón")
         bucket.write(target / f"cucharon-r20-{deg:02d}.glb")
 
 

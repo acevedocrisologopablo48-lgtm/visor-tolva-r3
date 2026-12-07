@@ -6,6 +6,7 @@ const ui = Object.fromEntries([
   'viewport', 'viewportCard', 'viewerStatus', 'viewportFallback', 'edges', 'cut', 'fullscreen', 'copyLink',
   'scenario', 'phase', 'clock', 'seek', 'play', 'reset', 'telemetry', 'scenarioFootnote',
   'openingGauge', 'openingValue', 'meterLabel',
+  'explode', 'hideGuards', 'explodePanel', 'separation', 'separationValue',
 ].map(id => [id, document.getElementById(id)]));
 const numbers = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
 const seconds = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
@@ -23,6 +24,7 @@ const readouts = Array.from({length: 2}, () => {
 
 let viewer, sampler, lastState;
 let selection = 'empty', elapsed = 0, previousTime = 0, playback = 0;
+let exploded = false, guardsHidden = false, restoreCut = false;
 ui.scenario.value = selection;
 
 function update() {
@@ -63,6 +65,11 @@ function stop() {
   ui.play.textContent = '▶ Reproducir';
 }
 
+function syncPlaybackControls() {
+  ui.scenario.disabled = exploded;
+  ui.play.disabled = ui.seek.disabled = ui.reset.disabled = exploded || !sampler;
+}
+
 function step(now) {
   elapsed += Math.min((now - previousTime) / 1000, .15);
   previousTime = now;
@@ -76,13 +83,13 @@ async function choose() {
   selection = ui.scenario.value;
   const active = selection;
   sampler = null;
+  syncPlaybackControls();
   elapsed = 0;
   ui.scenarioFootnote.textContent = active === 'approach' ? 'El giro empieza en la posición de recepción.'
     : active === 'empty' ? 'Animación ilustrativa de la carrera en vacío.' : 'Simulación granular R17 · fricción carbón–chapa μ = 0,30.';
   if (active === 'empty') sampler = emptySample;
   else if (active === 'approach') sampler = approachSample;
   else {
-    ui.play.disabled = ui.seek.disabled = ui.reset.disabled = true;
     ui.phase.textContent = 'Cargando tanda';
     try {
       const id = Number(active.split('-')[1]);
@@ -97,7 +104,7 @@ async function choose() {
       return;
     }
   }
-  ui.play.disabled = ui.seek.disabled = ui.reset.disabled = false;
+  syncPlaybackControls();
   update();
 }
 
@@ -134,6 +141,41 @@ ui.cut.addEventListener('change', () => {
   viewer?.setCut(ui.cut.checked);
   if (ui.cut.checked) highlight('side');
 });
+function setSeparation() {
+  const amount = Number(ui.separation.value);
+  const label = amount + ' %';
+  ui.separationValue.value = label;
+  ui.separation.setAttribute('aria-valuetext', label);
+  viewer.setExplosion(exploded, amount/100);
+}
+
+ui.explode.addEventListener('click', () => {
+  exploded = !exploded;
+  stop();
+  ui.explode.setAttribute('aria-pressed', String(exploded));
+  ui.explodePanel.hidden = !exploded;
+  ui.cut.disabled = exploded;
+  if (exploded) {
+    restoreCut = ui.cut.checked;
+    ui.cut.checked = false;
+    viewer.setCut(false);
+  }
+  setSeparation();
+  if (!exploded && restoreCut) {
+    ui.cut.checked = true;
+    viewer.setCut(true);
+    highlight('side');
+  }
+  syncPlaybackControls();
+  ui.viewerStatus.textContent = exploded ? 'Maniobra en pausa' : '';
+  if (!exploded) update();
+});
+ui.separation.addEventListener('input', setSeparation);
+ui.hideGuards.addEventListener('click', () => {
+  guardsHidden = !guardsHidden;
+  ui.hideGuards.setAttribute('aria-pressed', String(guardsHidden));
+  viewer.setGuards(!guardsHidden);
+});
 ui.fullscreen.addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -158,6 +200,7 @@ try {
   viewer = await createViewer(ui.viewport);
   viewer.setEdges(ui.edges.checked);
   viewer.setCut(ui.cut.checked);
+  ui.explode.disabled = ui.hideGuards.disabled = false;
   ui.viewportCard.dataset.ready = 'true';
   ui.viewerStatus.textContent = '';
   update();

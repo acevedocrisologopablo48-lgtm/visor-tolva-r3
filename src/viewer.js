@@ -1,11 +1,52 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { STROKE_MM } from './maniobras.js';
 
 const relativeAsset = (name) => new URL('assets/model/' + name, document.baseURI).href;
 const clamp = (x, min, max) => Math.min(max, Math.max(min,x));
 const colors = { ink: 0x132b3d, coal: 0x34383b };
 const fade = new THREE.Plane(new THREE.Vector3(-1,0,0), 0.035);
+const worldUp = new THREE.Vector3(0,1,0);
+const linerOffset = [0,2.05,-.52];
+const anchorOffset = [0,-.46,0];
+// Desplazamientos en metros que mantienen cerca la tornillería de su conjunto.
+const assemblyOffsets = {
+  1:[0,-.32,-.37], 2:[0,-.33,-.37], 3:linerOffset, 4:[.63,.23,.15], 5:[1.05,.14,-.27],
+  6:[0,-.10,1.95], 7:[1,.29,.34], 8:[.92,.48,1.36], 9:[.73,.44,.87],
+  10:[1.37,1.2,.12], 11:[-1.37,1.2,.12], 12:[1.73,-.11,1.04], 13:[1.69,.96,1.25],
+  14:[1.94,1.29,.12], 15:[-1.94,1.29,.12], 16:[.50,1.24,.12],
+  17:[1.22,.03,.60], 18:[1.34,.61,1.17], 19:[2.36,1.21,.12], 20:[-2.36,1.21,.12],
+  21:[1.01,.58,.76], 22:[-1.01,.58,.76], 23:[1.82,-.10,.79], 24:[-1.82,-.10,.79],
+  25:[1.82,.73,.79], 26:[-1.82,.73,.79], 27:[2.58,.40,.81], 28:[2.76,.49,.98],
+  29:linerOffset, 30:anchorOffset, 31:anchorOffset, 32:linerOffset, 33:linerOffset,
+  34:linerOffset, 35:anchorOffset, 36:[1.21,.42,-.32],
+};
+
+function separationVector({module, section, side}) {
+  if (module === 2 && section === 'cuba') return new THREE.Vector3(0,.96,-.35);
+  if (module === 27 && side === 0) return new THREE.Vector3(-1.05,1.55,3.45);
+  const [x,y,z] = assemblyOffsets[module] ?? [0,0,0];
+  return new THREE.Vector3(x*(side || 1),y,z);
+}
+
+function fitDistance(box, target, direction, camera) {
+  const vertical = Math.tan(THREE.MathUtils.degToRad(camera.fov/2));
+  const horizontal = vertical*camera.aspect;
+  const right = new THREE.Vector3().crossVectors(worldUp,direction).normalize();
+  const up = new THREE.Vector3().crossVectors(direction,right);
+  let distance=0;
+  for (const x of [box.min.x,box.max.x]) {
+    for (const y of [box.min.y,box.max.y]) {
+      for (const z of [box.min.z,box.max.z]) {
+        const delta = new THREE.Vector3(x,y,z).sub(target);
+        const padding = Math.max(Math.abs(delta.dot(right))/horizontal, Math.abs(delta.dot(up))/vertical);
+        distance=Math.max(distance, delta.dot(direction)+1.13*padding);
+      }
+    }
+  }
+  return distance;
+}
 
 const poses = {
   iso: {direction:[7.3,5.2,8.5], target:[0,1.77,.30], distance:11.8},
@@ -61,21 +102,25 @@ export async function createViewer(parent) {
   grid.material.opacity=.30;
   scene.add(grid);
 
-  let preset = 'iso', cut = false;
+  let preset = 'iso', exploded = false;
+  const explodedBounds = new THREE.Box3();
   let moving = null;
   function adjust(reset = false) {
     const w=Math.max(parent.clientWidth,1),h=Math.max(parent.clientHeight,1);
     camera.aspect=w/h;
     camera.updateProjectionMatrix();
     renderer.setSize(w,h,false);
-    if(reset) setCamera(preset,true);
+    if(reset || exploded) setCamera(preset,true);
   }
   function setCamera(name, immediate = false) {
     const cfg=poses[name] || poses.iso;
     preset=name;
-    const target=new THREE.Vector3(...cfg.target);
+    const direction = new THREE.Vector3(...cfg.direction).normalize();
+    const target=exploded ? explodedBounds.getCenter(new THREE.Vector3()) : new THREE.Vector3(...cfg.target);
     const aspectFactor=camera.aspect<1.16 ? Math.min(1.65,1.16/camera.aspect) : 1;
-    const end=new THREE.Vector3(...cfg.direction).normalize().multiplyScalar(cfg.distance*aspectFactor).add(target);
+    const distance=exploded ? fitDistance(explodedBounds,target,direction,camera) : cfg.distance*aspectFactor;
+    controls.maxDistance=Math.max(25,distance*1.3);
+    const end=direction.multiplyScalar(distance).add(target);
     if(immediate){ camera.position.copy(end);controls.target.copy(target);controls.update();moving=null;return;}
     moving={from:camera.position.clone(),fromTarget:controls.target.clone(),end,target,begin:performance.now()};
   }
@@ -98,7 +143,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r21.glb','cucharon-r20-00.glb','carbon.glb']
+    models = await Promise.all(['tolva-r21.glb?v=despiece','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);
@@ -159,6 +204,17 @@ export async function createViewer(parent) {
   scene.add(hopper,receiver);
   const gates=hopper.children.filter(mesh=>mesh.userData.role==='moving');
   const transmission=hopper.children.filter(mesh=>mesh.userData.role==='rotating');
+  const parts = [...hopper.children].map(mesh=>{
+    const offset = separationVector(mesh.userData);
+    const bounds = new THREE.Box3().setFromObject(mesh);
+    if (mesh.userData.role==='moving') bounds.max.y+=STROKE_MM/1000;
+    if (mesh.userData.role==='rotating') bounds.expandByScalar(.055);
+    explodedBounds.union(bounds).union(bounds.clone().translate(offset));
+    const carrier = new THREE.Group();
+    hopper.add(carrier);
+    carrier.add(mesh);
+    return {carrier, offset, guard:[27,28].includes(mesh.userData.module)};
+  });
   const stone=coal.getObjectByProperty('isMesh',true);
   if(gates.length===0||transmission.length===0||!stone) {
     renderer.setAnimationLoop(null);
@@ -190,7 +246,7 @@ export async function createViewer(parent) {
     gates.forEach(gate=>{gate.position.y=travel;});
     transmission.forEach(group=>{group.rotation.x=travel/.080;});
     moveBucket(state.angle,state.advanceM);
-    if(!state.grains){
+    if(!state.grains || exploded){
       if(bed)bed.visible=false;
       return;
     }
@@ -216,14 +272,27 @@ export async function createViewer(parent) {
   }
 
   function setEdges(visible) { for(const lines of edgeLines)lines.visible=visible; }
-  function setCut(enabled) {
-    cut=enabled;
+  function setCut(enabled, focus = true) {
     for(const material of clipMaterials) {
-      material.clippingPlanes = cut ? [fade] : null;
+      material.clippingPlanes = enabled ? [fade] : null;
       material.needsUpdate=true;
     }
-    if (cut) setCamera('side');
+    if (enabled && focus) setCamera('side');
   }
 
-  return {update,setCamera,setCut,setEdges,resize:adjust};
+  function setExplosion(enabled, amount) {
+    for (const {carrier,offset} of parts) carrier.position.copy(offset).multiplyScalar(enabled ? amount : 0);
+    if (enabled === exploded) return;
+    exploded=enabled;
+    receiver.visible=!enabled;
+    shadowFloor.visible=!enabled;
+    if (enabled && bed) bed.visible=false;
+    setCamera(preset);
+  }
+
+  function setGuards(visible) {
+    for (const {carrier,guard} of parts) if (guard) carrier.visible=visible;
+  }
+
+  return {update,setCamera,setCut,setEdges,setExplosion,setGuards,resize:adjust};
 }
