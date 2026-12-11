@@ -141,9 +141,12 @@ class File:
         accesses.append(accessor)
         return len(accesses) - 1
 
-    def add(self, name, role, vertices, triangles, finish, outlines=True, **extras):
-        if role == "rotating":
-            vertices -= SHAFT_PIVOT
+    def add(self, name, role, vertices, triangles, finish, outlines=True, pivot=None, **extras):
+        if pivot is None and role == "rotating":
+            pivot = SHAFT_PIVOT
+        if pivot is not None:
+            pivot = np.asarray(pivot, dtype=np.float32)
+            vertices -= pivot
         if finish not in self.materials:
             self.materials[finish] = len(self.doc["materials"])
             self.doc["materials"].append(dict(
@@ -157,8 +160,8 @@ class File:
                          material=self.materials[finish], mode=4)
         self.doc["meshes"].append(dict(primitives=[primitive]))
         node = dict(name=name, mesh=len(self.doc["meshes"]) - 1, extras=dict(role=role, outlines=outlines, **extras))
-        if role == "rotating":
-            node["translation"] = SHAFT_PIVOT.tolist()
+        if pivot is not None:
+            node["translation"] = pivot.tolist()
         self.doc["nodes"].append(node)
         self.doc["scenes"][0]["nodes"].append(len(self.doc["nodes"]) - 1)
 

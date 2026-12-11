@@ -1,16 +1,56 @@
 export const STROKE_MM = 1019;
 export const BUCKET_WIDTH_M = 3.3;
 export const BUCKET_SWEEP_MM = 50;
+const DRIVE_RPM = 1750 / 324;
+const SPEED_MM_S = DRIVE_RPM * 2 * Math.PI * 80 / 60;
+const RAMP = 1.5;
+const LEG = STROKE_MM / SPEED_MM_S + RAMP;
 const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
 const fraction = (time, start, duration) => clamp((time - start) / duration, 0, 1);
 
+function rampMotion(requestedTime) {
+  const time = clamp(requestedTime, 0, LEG);
+  if (time < RAMP) return [SPEED_MM_S * time ** 2 / (2 * RAMP), time / RAMP];
+  if (time > LEG - RAMP) {
+    const remaining = LEG - time;
+    return [STROKE_MM - SPEED_MM_S * remaining ** 2 / (2 * RAMP), remaining / RAMP];
+  }
+  return [SPEED_MM_S * (time - RAMP / 2), 1];
+}
+
 export function emptySample(requestedTime) {
-  const duration = 52;
+  const closeStart = 1 + LEG + 3;
+  const duration = closeStart + LEG + 1;
   const time = clamp(requestedTime, 0, duration);
-  const opening = fraction(time, 1, 23.24) - fraction(time, 27.4, 23.60);
-  const phase = time <= 1 || time >= 51 ? 'Cerrada'
-    : time < 24.24 ? 'Abriendo' : time <= 27.4 ? 'Abierta' : 'Cerrando';
-  return {time, duration, phase, travelMm: opening * STROKE_MM, angle: 0, advanceM: 0};
+  const closing = time > closeStart;
+  const [travel, speed] = rampMotion(time - (closing ? closeStart : 1));
+  const phase = time <= 1 || time >= closeStart + LEG ? 'Cerrada'
+    : time < 1 + LEG ? 'Abriendo' : closing ? 'Cerrando' : 'Abierta';
+  return {time, duration, phase, travelMm: closing ? STROKE_MM - travel : travel,
+    motorRpm: 1750 * speed, speedMmS: SPEED_MM_S * speed, angle: 0, advanceM: 0};
+}
+
+export async function loadCoalStart() {
+  const response = await fetch(new URL('assets/documentos/arranque-r22.json', document.baseURI));
+  if (!response.ok) throw new Error('Arranque con carbón no disponible');
+  const test = await response.json();
+  const frames = test.frames;
+  const grains = frames ? new Float32Array(frames[0].xyz.length) : undefined;
+  const duration = test.travelMm / SPEED_MM_S + RAMP / 2;
+  return Object.assign(requestedTime => {
+    const time = clamp(requestedTime, 0, duration);
+    const [travelMm] = rampMotion(time);
+    if (frames) {
+      const i = frameBefore(frames, time);
+      const from = frames[i], to = frames[i + 1];
+      const mix = fraction(time, from.time, to.time - from.time);
+      for (let j = 0; j < grains.length; j++) {
+        grains[j] = (from.xyz[j] + (to.xyz[j] - from.xyz[j]) * mix) / 1000;
+      }
+    }
+    return {time, duration, phase: time === 0 ? 'Cerrada' : time === duration ? 'Fin del ensayo' : 'Arranque',
+      travelMm, angle: 0, advanceM: 0, coalStart: test, grains};
+  }, {footnote: test.note});
 }
 
 export function approachSample(requestedTime) {

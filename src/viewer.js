@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { STROKE_MM } from './maniobras.js';
+import { createChain, driveRatios } from './transmision.js';
 
 const relativeAsset = (name) => new URL('assets/model/' + name, document.baseURI).href;
 const clamp = (x, min, max) => Math.min(max, Math.max(min,x));
@@ -21,6 +22,8 @@ const assemblyOffsets = {
   25:[1.82,.73,.79], 26:[-1.82,.73,.79], 27:[2.58,.40,.81], 28:[2.76,.49,.98],
   29:linerOffset, 30:anchorOffset, 31:anchorOffset, 32:linerOffset, 33:linerOffset,
   34:linerOffset, 35:anchorOffset, 36:[1.21,.42,-.32],
+  37:[.47,.42,0], 38:[.52,.65,.40], 39:[.79,-.12,.75], 40:[.65,-.36,-.35],
+  41:[.28,-.28,-.28], 42:[1.42,.11,.90], 43:[.84,.38,1.36],
 };
 
 function separationVector({module, section, side}) {
@@ -53,6 +56,7 @@ const poses = {
   front: {direction:[0,.75,9.0], target:[0,1.77,.38], distance:11.5},
   side: {direction:[9,1.7,0], target:[0,1.72,.48], distance:11.9},
   outlet: {direction:[3.4,8.0,6.3], target:[0,1.77,.27], distance:11.9},
+  drive: {direction:[8,2.1,4.0], target:[2.67,1.83,.70], distance:5.1},
 };
 
 export async function createViewer(parent) {
@@ -143,7 +147,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r21.glb?v=despiece','cucharon-r20-00.glb','carbon.glb']
+    models = await Promise.all(['tolva-r22.glb','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);
@@ -194,6 +198,13 @@ export async function createViewer(parent) {
     }
   }
   const [hopper,bucket,coal]=models.map(model=>model.scene);
+  const driven=hopper.children.filter(mesh=>mesh.userData.role==='driven');
+  const marks=new THREE.MeshStandardMaterial({color:0xffb646,roughness:.5});
+  for(const mesh of driven.filter(node=>node.userData.drive.startsWith('polea-'))) {
+    const mark=new THREE.Mesh(new THREE.BoxGeometry(.004,.024,.009),marks);
+    mark.position.set(3.193,mesh.userData.drive==='polea-motor'?.049:.080,0);
+    mesh.add(mark);
+  }
   setup(hopper);
   setup(bucket,.82);
   const bucketMesh=bucket.getObjectByProperty('isMesh',true);
@@ -204,6 +215,10 @@ export async function createViewer(parent) {
   scene.add(hopper,receiver);
   const gates=hopper.children.filter(mesh=>mesh.userData.role==='moving');
   const transmission=hopper.children.filter(mesh=>mesh.userData.role==='rotating');
+  const chain=createChain();
+  chain.materials.forEach(material=>clipMaterials.add(material));
+  hopper.add(chain.group);
+  chain.group.userData.module=38;
   const parts = [...hopper.children].map(mesh=>{
     const offset = separationVector(mesh.userData);
     const bounds = new THREE.Box3().setFromObject(mesh);
@@ -213,7 +228,7 @@ export async function createViewer(parent) {
     const carrier = new THREE.Group();
     hopper.add(carrier);
     carrier.add(mesh);
-    return {carrier, offset, guard:[27,28].includes(mesh.userData.module)};
+    return {carrier, offset, guard:[27,28,42,43].includes(mesh.userData.module)};
   });
   const stone=coal.getObjectByProperty('isMesh',true);
   if(gates.length===0||transmission.length===0||!stone) {
@@ -243,8 +258,11 @@ export async function createViewer(parent) {
 
   function update(state) {
     const travel=state.travelMm/1000;
+    const theta=travel/.080;
     gates.forEach(gate=>{gate.position.y=travel;});
-    transmission.forEach(group=>{group.rotation.x=travel/.080;});
+    transmission.forEach(group=>{group.rotation.x=theta;});
+    driven.forEach(node=>{node.rotation.x=theta*driveRatios[node.userData.drive];});
+    chain.update(theta);
     moveBucket(state.angle,state.advanceM);
     if(!state.grains || exploded){
       if(bed)bed.visible=false;

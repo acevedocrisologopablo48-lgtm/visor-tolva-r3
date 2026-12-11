@@ -33,12 +33,13 @@
       <section id="visor" class="console" aria-label="Visor y simulación">
         <div class="viewport-card" id="viewportCard">
           <div id="viewport" aria-label="Modelo tridimensional de la tolva y el cucharón" role="region" tabindex="0"></div>
-          <div class="viewer-title"><span class="live-dot"></span><div><strong>Vista 3D · R21</strong><small id="viewerStatus" role="status">Cargando modelo</small></div></div>
+          <div class="viewer-title"><span class="live-dot"></span><div><strong>Vista 3D · R22</strong><small id="viewerStatus" role="status">Cargando modelo</small></div></div>
           <div class="viewer-controls" role="group" aria-label="Vistas del modelo">
             <button type="button" data-camera="iso" aria-pressed="true">Isométrica</button>
             <button type="button" data-camera="front" aria-pressed="false">Frontal</button>
             <button type="button" data-camera="side" aria-pressed="false">Lateral</button>
             <button type="button" data-camera="outlet" aria-pressed="false">Interior</button>
+            <button type="button" data-camera="drive" aria-pressed="false">Transmisión</button>
           </div>
           <div class="assembly-options" role="group" aria-label="Ver el montaje">
             <div class="assembly-buttons">
@@ -58,7 +59,7 @@
           </div>
           <div class="viewer-hint">Arrastra para girar · desplaza para acercar</div>
           <div id="viewportFallback" class="viewport-fallback" hidden>
-            <img src="./assets/model/tolva-r21.png" alt="Tolva de carbón con el cucharón de recepción">
+            <img src="./assets/model/tolva-r22.webp" alt="Tolva R22 con transmisión mecánica y cucharón">
           </div>
         </div>
 
@@ -67,6 +68,7 @@
           <label for="scenario">Maniobra</label>
           <select id="scenario">
             <option value="empty">Compuerta en vacío</option>
+            <option value="start-coal">Arranque con carbón</option>
             <option value="approach">Acceso del cucharón</option>
             <option value="lot-1">Carbón · tanda 1</option>
             <option value="lot-2">Carbón · tanda 2</option>
@@ -84,36 +86,34 @@
       </section>
 
       <section class="documentation project-data" aria-labelledby="project-data-title">
-        <div class="section-heading"><h2 id="project-data-title">Datos y verificaciones R21</h2></div>
+        <div class="section-heading"><h2 id="project-data-title">Datos de la R22</h2></div>
         <dl class="project-specs">
           <div>
             <dt>Carga de cálculo</dt>
-            <dd><strong>6.000 kg</strong><span>Tara del modelo 8.161 kg · factor de seguridad global 2,06</span></dd>
+            <dd><strong>6.000 kg</strong><span>Carga de cálculo para 5 m³</span></dd>
           </div>
           <div>
-            <dt>Compuerta hidráulica</dt>
-            <dd><strong>1.019 mm de carrera</strong><span>Boca lateral 2,80 × 1,00 m · alivio 30 bar · pico admisible 36 bar</span></dd>
+            <dt>Compuerta vertical</dt>
+            <dd><strong>1.019 mm de carrera</strong><span>24,0 s por sentido · boca lateral 2,80 × 1,00 m</span></dd>
           </div>
           <div>
-            <dt>Montaje en SolidWorks</dt>
-            <dd><strong>0 interferencias</strong><span>Compuerta cerrada, a media carrera y abierta</span></dd>
+            <dt>Accionamiento mecánico</dt>
+            <dd><strong>Motor de 2,2 kW</strong><span>Poleas, cadena #80 dúplex y dos cremalleras</span></dd>
           </div>
           <div>
             <dt>Acceso del cucharón</dt>
             <dd><strong>50 mm de despeje mínimo</strong><span>Cucharón de 3,30 m · aproximación plana y giro de 0° a 18°</span></dd>
           </div>
         </dl>
-        <p class="commissioning">La puesta en servicio requiere comprobar la cimentación, el par del eje y la apertura y cierre con carbón.</p>
+        <p class="commissioning">Pendiente de montaje y prueba en campo del anticaída, cimentación y arranque con carga nominal.</p>
       </section>
 
       <section id="documentos" class="documentation documents" aria-labelledby="docs-title">
         <div class="section-heading"><h2 id="docs-title">Archivos</h2></div>
         <div class="document-links">
-          <a class="outline-button" href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3/releases/download/r21/Tolva-R21.zip">SolidWorks y archivos R21 · ZIP</a>
-          <a class="outline-button" href="./assets/documentos/planos-r21.pdf">Planos · PDF</a>
-          <a class="outline-button" href="./assets/documentos/materiales-r21.xlsx" download>Lista de compra · Excel</a>
-          <a class="outline-button" href="./assets/documentos/resultados-r21.txt">Cálculos y uniones · TXT</a>
-          <a class="outline-button" href="./assets/model/tolva-r21.glb?v=despiece" download>Modelo 3D · GLB</a>
+          <a class="outline-button" href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3/releases/download/r22/Tolva-R22.zip">SolidWorks R22 · ZIP</a>
+          <a class="outline-button" href="./assets/documentos/verificaciones-r22.txt">Verificaciones R22 · TXT</a>
+          <a class="outline-button" href="./assets/model/tolva-r22.glb" download>Modelo 3D · GLB</a>
           <a class="outline-button" href="./assets/documentos/balance-descarga.csv" download>Balance de descarga R17 · CSV</a>
         </div>
       </section>

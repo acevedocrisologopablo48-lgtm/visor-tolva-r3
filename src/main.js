@@ -1,6 +1,6 @@
 import './styles.css';
 import { createViewer } from './viewer.js';
-import { approachSample, BUCKET_SWEEP_MM, BUCKET_WIDTH_M, emptySample, loadLot, STROKE_MM } from './maniobras.js';
+import { approachSample, BUCKET_SWEEP_MM, BUCKET_WIDTH_M, emptySample, loadCoalStart, loadLot, STROKE_MM } from './maniobras.js';
 
 const ui = Object.fromEntries([
   'viewport', 'viewportCard', 'viewerStatus', 'viewportFallback', 'edges', 'cut', 'fullscreen', 'copyLink',
@@ -13,6 +13,7 @@ const seconds = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 1, maximu
 const metres = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
 const lots = new Map();
+let coalStart;
 const readouts = Array.from({length: 2}, () => {
   const block = document.createElement('div');
   const label = document.createElement('dt');
@@ -48,9 +49,11 @@ function update() {
   const kg = weight => numbers.format(weight) + ' kg';
   const readings = approach
     ? [['Ancho del cucharón', metres.format(BUCKET_WIDTH_M) + ' m'], ['Holgura', '≥' + BUCKET_SWEEP_MM + ' mm']]
-    : state.grains
-      ? [['Carga de la tanda', kg(state.initialKg)], ['En el cucharón', kg(state.bucketKg)]]
-      : [['Presión de alivio', '30 bar'], ['Pico admisible', '36 bar']];
+    : state.coalStart
+      ? [['Carga simulada', kg(state.coalStart.massKg)], ['Pico de par estimado', metres.format(state.coalStart.peakTorqueKnM) + ' kN·m']]
+      : state.grains
+        ? [['Carga de la tanda', kg(state.initialKg)], ['En el cucharón', kg(state.bucketKg)]]
+        : [['Velocidad del motor', numbers.format(state.motorRpm) + ' rpm'], ['Velocidad de la hoja', seconds.format(state.speedMmS) + ' mm/s']];
   readings.forEach(([label, value], i) => {
     readouts[i].label.textContent = label;
     readouts[i].value.textContent = value;
@@ -86,20 +89,24 @@ async function choose() {
   syncPlaybackControls();
   elapsed = 0;
   ui.scenarioFootnote.textContent = active === 'approach' ? 'El giro empieza en la posición de recepción.'
-    : active === 'empty' ? 'Animación ilustrativa de la carrera en vacío.' : 'Simulación granular R17 · fricción carbón–chapa μ = 0,30.';
+    : active === 'empty' ? 'Carrera en vacío con rampas de 1,5 s.' : 'Descarga granular R17 · reproducción del ensayo original.';
   if (active === 'empty') sampler = emptySample;
   else if (active === 'approach') sampler = approachSample;
   else {
-    ui.phase.textContent = 'Cargando tanda';
+    const startup = active === 'start-coal';
+    const id = Number(active.split('-')[1]);
+    ui.phase.textContent = 'Cargando ensayo';
     try {
-      const id = Number(active.split('-')[1]);
-      if (!lots.has(id)) lots.set(id, loadLot(id));
-      const lot = await lots.get(id);
+      if (startup) coalStart ??= loadCoalStart();
+      else if (!lots.has(id)) lots.set(id, loadLot(id));
+      const result = await (startup ? coalStart : lots.get(id));
       if (active !== selection) return;
-      sampler = lot;
+      sampler = result;
+      if (startup) ui.scenarioFootnote.textContent = result.footnote;
     } catch (error) {
-      lots.delete(Number(active.split('-')[1]));
-      if (active === selection) ui.phase.textContent = 'Tanda no disponible';
+      if (startup) coalStart = undefined;
+      else lots.delete(id);
+      if (active === selection) ui.phase.textContent = 'Ensayo no disponible';
       console.error(error);
       return;
     }
@@ -133,6 +140,11 @@ function highlight(name) {
   cameras.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.camera === name)));
 }
 cameras.forEach(button => button.addEventListener('click', () => {
+  if (button.dataset.camera === 'drive' && viewer) {
+    setGuardsHidden(true);
+    ui.cut.checked = false;
+    viewer.setCut(false);
+  }
   viewer?.setCamera(button.dataset.camera);
   highlight(button.dataset.camera);
 }));
@@ -171,11 +183,12 @@ ui.explode.addEventListener('click', () => {
   if (!exploded) update();
 });
 ui.separation.addEventListener('input', setSeparation);
-ui.hideGuards.addEventListener('click', () => {
-  guardsHidden = !guardsHidden;
+function setGuardsHidden(hidden) {
+  guardsHidden = hidden;
   ui.hideGuards.setAttribute('aria-pressed', String(guardsHidden));
   viewer.setGuards(!guardsHidden);
-});
+}
+ui.hideGuards.addEventListener('click', () => setGuardsHidden(!guardsHidden));
 ui.fullscreen.addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
