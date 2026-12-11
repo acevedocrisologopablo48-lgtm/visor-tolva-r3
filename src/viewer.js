@@ -27,6 +27,7 @@ const assemblyOffsets = {
   44:[.68,.57,.24], 45:[.68,.31,.74], 46:[1.1,.2,.79],
   47:[.50,.18,.42], 48:[.03,-.17,0], 49:[0,-.75,0],
   50:[1.10,.28,.79], 51:[0,-.75,0],
+  52:[1.03,.23,.22], 53:[.60,.30,-.30],
 };
 
 function separationVector({module, section, side}) {
@@ -204,9 +205,9 @@ export async function createViewer(parent) {
   const [hopper,bucket,coal]=models.map(model=>model.scene);
   const driven=hopper.children.filter(mesh=>mesh.userData.role==='driven');
   const marks=new THREE.MeshStandardMaterial({color:0xffb646,roughness:.5});
-  for(const mesh of driven.filter(node=>node.userData.drive.startsWith('polea-'))) {
+  for(const mesh of driven.filter(node=>node.userData.drive==='salida-motorreductor')) {
     const mark=new THREE.Mesh(new THREE.BoxGeometry(.004,.024,.009),marks);
-    mark.position.set(3.193,mesh.userData.drive==='polea-motor'?.049:.080,0);
+    mark.position.set(2.997,.104,0);
     mesh.add(mark);
   }
   setup(hopper);

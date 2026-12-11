@@ -36,7 +36,7 @@ def base_modules(model, cad, r21, r20):
         print(name, flush=True)
 
 
-def mechanical_modules(model, mechanical):
+def mechanical_modules(model, mechanical, integrated=False):
     upper = (0, mechanical.y_upper / 1000, mechanical.centerline / 1000)
     lower = (0, mechanical.y_lower / 1000, mechanical.centerline / 1000)
     motor = (0, mechanical.y_motor / 1000, mechanical.centerline / 1000)
@@ -62,6 +62,22 @@ def mechanical_modules(model, mechanical):
         ("Guardas de acoples", 42, "fixed", None, None, "resguardo", {"R22-33", "R22-34"}),
         ("Guarda derecha", 43, "fixed", None, None, "resguardo", {"R22-03"}),
     ]
+    if integrated:
+        by_function = {name:{p.code for p in mechanical.items if p.function==name} for name in (
+            "chaveta I","chaveta S","eje compuerta","acople salida","motorreductor","fijo","guarda","fijaciones")}
+        catalog = [entry for entry in catalog if entry[1]==43]
+        catalog += [
+            ("Eje de compuerta y acople",37,"rotating","eje",upper,"transmision",by_function["eje compuerta"]),
+            ("Eje conducido y rueda Z45",38,"rotating","rueda-conducida",upper,"rueda",
+             {"R22-07S","R22-09S"}|by_function["chaveta S"]),
+            ("Eje motriz y piñón Z19",38,"driven","pinon-motriz",lower,"rueda",
+             {"R22-07I","R22-09I"}|by_function["chaveta I"]),
+            ("Motorreductor SEW K87",39,"fixed",None,None,"motor",by_function["motorreductor"]),
+            ("Limitador y eje de salida",52,"driven","salida-motorreductor",lower,"rueda",by_function["acople salida"]),
+            ("Chumaceras",40,"fixed",None,None,"transmision",by_function["fijo"]),
+            ("Guardas desmontables",42,"fixed",None,None,"resguardo",by_function["guarda"]),
+            ("Fijaciones",53,"fixed",None,None,"herrajes",by_function["fijaciones"]),
+        ]
     tower = {part.code for part in mechanical.items if part.function == "soporte"}
     catalog.append(("Torre del accionamiento", 41, "fixed", None, None, "bastidor", tower))
     by_code = {part.code: part.shape for part in mechanical.items}
@@ -83,14 +99,21 @@ def main():
     args = parser.parse_args()
     source = args.expediente.resolve()
     origin = source.parent / "tolva-r22-mecanica"
-    sys.path.insert(0, str(origin / "Fuentes" if source.name=="tolva-r22-cierre" else source / "Fuentes"))
+    integrated = source.name=="tolva-r22-motorreductor"
+    closure = source.name=="tolva-r22-cierre" or integrated
+    sys.path.insert(0, str(origin / "Fuentes" if closure else source / "Fuentes"))
     import maqueta_accionamiento as mechanical
+    if integrated:
+        sys.path.insert(0,str(source/"Ingenieria"))
+        from integrar_motorreductor import geometry as drive_geometry
+        drive_geometry()
 
-    base_exporter.COLORS.update(rueda="#687b8a", correa="#303840", motor="#275875", reductor="#657a89")
+    base_exporter.COLORS.update(rueda="#687b8a", correa="#303840", motor="#275875",
+                                reductor="#657a89", herrajes="#9aa5ad")
     model = base_exporter.File()
     base_modules(model, source / "CAD", source.parent / "tolva-r21-uniones", source.parent / "tolva-r20-apto/CAD")
-    mechanical_modules(model, mechanical)
-    if source.name=="tolva-r22-cierre":
+    mechanical_modules(model, mechanical, integrated)
+    if closure:
         from integrar_cierre import collect, MODULES
 
         additions,_ = collect()

@@ -9,8 +9,7 @@ const depth = .770;
 
 export const driveRatios = {
   'pinon-motriz':45/19,
-  'polea-reductor':45/19*90,
-  'polea-motor':45/19*90*190/125,
+  'salida-motorreductor':45/19,
 };
 
 export function chainPath() {

@@ -2,6 +2,7 @@ export const STROKE_MM = 1019;
 export const BUCKET_WIDTH_M = 3.3;
 export const BUCKET_SWEEP_MM = 50;
 const DRIVE_RPM = 1750 / 324;
+const MOTOR_RPM = DRIVE_RPM * 45 / 19 * 126.91;
 const SPEED_MM_S = DRIVE_RPM * 2 * Math.PI * 80 / 60;
 const RAMP = 1.5;
 const LEG = STROKE_MM / SPEED_MM_S + RAMP;
@@ -27,7 +28,7 @@ export function emptySample(requestedTime) {
   const phase = time <= 1 || time >= closeStart + LEG ? 'Cerrada'
     : time < 1 + LEG ? 'Abriendo' : closing ? 'Cerrando' : 'Abierta';
   return {time, duration, phase, travelMm: closing ? STROKE_MM - travel : travel,
-    motorRpm: 1750 * speed, speedMmS: SPEED_MM_S * speed, angle: 0, advanceM: 0};
+    motorRpm: MOTOR_RPM * speed, speedMmS: SPEED_MM_S * speed, angle: 0, advanceM: 0};
 }
 
 export async function loadCoalStart(nominal = false) {
