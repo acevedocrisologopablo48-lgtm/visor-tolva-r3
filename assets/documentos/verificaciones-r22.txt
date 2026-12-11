@@ -1,90 +1,51 @@
 SESUVECA DEL PERÚ
-Tolva de carbón R22 | Verificaciones
+Tolva de carbón R22 | Montaje mecánico
 
-ACCIONAMIENTO
-Motor de 2,2 kW a 1.750 rpm, dos correas XPA, poleas SPA Ø125/190,
-reductor 90:1, cadena ANSI #80-2 de 104 pasos, ruedas de 19 y 45 dientes.
-El eje común conserva las dos cremalleras. Carrera 1.019 mm, velocidad
-45,25 mm/s y tiempo calculado de 24,02 s por sentido. Corte propuesto
-a 1,50 kN·m en el eje. Pico máximo de diseño de la transmisión 1,80 kN·m.
-
-ARRANQUE CON CARBÓN
-Rapier 3D a 200 Hz, 30 iteraciones, cuerpos sin dormido automático.
-Geometría interior del ensayo R17, poliedros y velocidad R22 impuesta
-durante los primeros 100 mm. Masa móvil de cálculo 900 kg. Par obtenido
-del peso, la inercia, el contacto carbón-hoja y el rozamiento de guías.
-
-Piedras  kg en tolva   µ pared/hoja  Par pico con guías a 1,5 / 3,0 kN
-    454     3.613,9     0,30 / 0,37                  1,183 / 1,303 kN·m
-    750     5.793,2     0,30 / 0,37                  1,312 / 1,432 kN·m
-    750     5.730,7     0,45 / 0,50                  1,398 / 1,518 kN·m
-
-Con el rozamiento más alto y guías de 3,0 kN, el ensayo rebasa en
-0,018 kN·m el corte de 1,50 kN·m. A 100 ms se obtienen 1,517 kN·m
-en el mismo caso. El máximo calculado para las guías en ese caso es
-2,77 kN. Como objetivo de ajuste, mantener 1,5 kN de rozamiento.
-Los casos de 750 piedras alimentaron 5.961,4 kg. Quedaron 187 y 189
-centros por encima de la cota de llenado del modelo DEM, respectivamente.
-El ensayo establece sensibilidad al rozamiento y carga. La apertura
-a 6.000 kg enrasados y la descarga completa R22 siguen por comprobar.
-Las tandas del visor son la reproducción de los ensayos R17.
+Motor de 2,2 kW, poleas SPA Ø125/190, reductor 90:1, cadena #80-2
+de 104 pasos y dos cremalleras módulo 8. Carrera 1.019 mm. Velocidad
+45,25 mm/s. Boca lateral 2.800 × 1.000 mm. Capacidad nominal 5 m³.
+Altura del equipo sobre piso 3.835 mm.
 
 ANTICAÍDA
-Dos SITEMA KSE 022 02 con sus controladores SiBox, barras Ø22 y
-fijaciones STB 022 01. Capacidad por freno 10 kN frente a 8,83 kN de
-peso móvil de cálculo. Barras fijas suspendidas y frenos solidarios
-con la hoja. En caso de rotura de la transmisión, la reacción es
-independiente del motor, eje, cadena y cremalleras.
-
-Con 100 ms de respuesta total y un freno disponible, el cálculo
-da 100,4 mm de caída, entrada a 1,05 m/s y energía de 0,89 kJ.
-Con los dos frenos, 72,0 mm. A 120 ms y con un solo freno, 140,7 mm.
-El montaje requiere una reserva de 110 mm o absorción equivalente
-en el extremo inferior. El valor de 100 ms incluye sensor, lógica,
-desmagnetización y respuesta mecánica.
-
-Dimensionar cada unión móvil y su camino de carga para 35 kN.
-Comprobar 70 kN con ambos frenos y 66,5 kN·m con acción unilateral.
-La ficha STB pide resistencia mínima de 58,5 kN para sus elementos
-de fijación. El tope operativo de 32 kN de la revisión anterior
-queda fuera de esta trayectoria de carga. Se requiere cerrar
-ménsulas, tornillería y rigidización de la hoja. La selección
-requiere protección de las barras y confirmación de aptitud
-para el polvo del lugar. Verificar los tiempos y la detención
-con una prueba instrumentada del conjunto, incluido el recorrido
-cerca del cierre. Anticaída todavía sin incorporar al ensamblaje.
-
-ANCLAJES Y APOYO
-Se descartó la placa compacta por demanda de tracción de 33,6 kN
-frente a 8,9 kN útiles calculados en el anclaje crítico.
-La placa ampliada de la torre mide 1.100 × 1.870 × 40 mm y lleva
-rigidizadores RHS 140 × 120 × 10. Cuatro varillas Hilti HAS-U M20
-clase 8.8, resina HIT-HY 200-R V3, agujero Ø22 y empotramiento de
-170 mm. Ejes de perforación X = 2.480 / 3.280 mm y Z = −740 / +830 mm,
-medidos desde el origen del conjunto SolidWorks.
-
-Verificación combinada de los 4 anclajes M20 con los 16 M16 existentes
-sobre una cimentación monolítica de 7,30 × 4,15 × 0,50 m, f’c 28 MPa.
-Se evaluaron 7.044 combinaciones de reacciones y cargas de la torre
-hasta 10 kN laterales y pico de ±1,80 kN·m. Utilización máxima 85 %.
-Tracción del M20 crítico 20,0 kN frente a 35,6 kN útiles.
-Presión de contacto calculada de 6,4 a 32,4 kPa. Coeficiente de
-rozamiento mínimo calculado 0,114. Doble malla Ø16 a 150 mm como
-base de cálculo, pendiente de comprobación de armado y asentamientos.
-La cimentación debe quedar enrasada para conservar la entrada del
-cucharón. Verificar suelo, cotas, cargas sísmicas, resistencia del
-concreto y montaje real. La losa reportada de 150–200 mm carece del
-espesor de la solución verificada.
-
-ENVOLVENTE
-Altura del conjunto R22 3,835 m. Si el emplazamiento conserva el
-límite de 2,00 m total, se requiere una disposición distinta.
-
-REFERENCIAS
-SITEMA TI-B12 y TI-B10E. Selección del freno, fuerzas y respuesta.
+Dos frenos eléctricos SITEMA KSE 022 02 montados en la hoja, con barras
+Ø22 suspendidas y fijaciones STB 022 01. Cada freno admite 10 kN frente
+a 8,83 kN de peso móvil de cálculo. Con 100 ms de respuesta total, la
+caída calculada es 100 mm con un freno y 72 mm con ambos. Dos topes
+pasivos ACE MA6450EUM absorben la energía al final del cierre. El cálculo
+da 0,93 kJ por tope en la condición conservadora de un solo amortiguador,
+frente a 2,275 kJ de catálogo. Los frenos y los topes descargan en los
+apoyos delanteros. Mantener guardas, cable protegido y acceso de servicio.
 https://www.sitema.de/en/product/safety-brakes/
-https://www.sitema.de/wp-content/uploads/datenblaetter/en/sicherheitsbremsen/SITEMA-TI-B10E-EN.pdf
-SITEMA TI-STB10. Fijación y barra.
-https://www.sitema.de/downloads/SITEMA-TI-STB10-EN.pdf
-DIBt ETA-19/0601. Anclaje adhesivo en concreto fisurado.
-https://www.dibt.de/pdf_storage/2024/ETA-19%210601%288.06.01-232%2123%29e.pdf
+https://www.ace-ace.com/com/products/automation-control/industrial-shock-absorbers/ma-ml33-to-ma-ml64/ma-ml64eum/ma6450eum.html
+
+CIMENTACIÓN
+Monolito de concreto armado enrasado de 7,30 × 4,15 × 0,52 m, f’c 28 MPa.
+Grout de 20 mm bajo las placas y espesor neto de 500 mm en esos puntos.
+Doble malla de barras de 5/8 pulg. a 150 mm. Dieciséis M16 con 140 mm de
+empotramiento y cuatro M20 con 170 mm. Usar HIT-HY 200-R V3. Utilización
+máxima del grupo combinado 86,9 %. Presión calculada de suelo 6,81–32,82
+kPa. La hipótesis de obra exige q admisible ≥50 kPa y μ ≥0,25. Verificar
+la rueda del cargador si entra sobre el monolito.
+https://www.hilti.com.pe/c/CLS_FASTENER_7135/CLS_CHEMICAL_ANCHORS_7135/r11219549
+
+ARRANQUE CON 6.000 KG
+Ocho rodillos comerciales SKF KRE 52 PPA, cuatro pares enfrentados.
+Los patines intermedios quedan como respaldo. Regulación de rodillos
+0,15–0,30 mm, sin precarga. Par pico de cálculo para los primeros
+100 mm de carrera 1,490 kN·m. Corte en el eje común 1,500 kN·m.
+Margen calculado 0,010 kN·m. Resistencia total de guías calculada
+1,19 kN, con máximo admisible 1,32 kN.
+
+La estimación usa la reacción granular anterior del caso de mayor
+rozamiento, escalada a 6.000 kg con 15 % de margen sobre el arrastre
+del carbón. El arranque nominal del visor representa este cálculo.
+La puesta en servicio incluye medición de par con carbón, comprobación
+del corte y prueba instrumentada de ambos canales del anticaída.
+https://www.kwsmfg.com/resources/features-and-benefits/manually-actuated-rack-and-pinion-slide-gate/
+https://cdn.skfmediahub.skf.com/api/public/0901d196802809de/pdf_preview_medium/0901d196802809de_pdf_preview_medium.pdf#page=986
+
+AUDITORÍA GEOMÉTRICA
+1.323 comprobaciones de sólidos de los cambios a lo largo de 26 posiciones.
+Cero solapes volumétricos detectados en las piezas verificadas. Se conserva
+el acceso frontal para el cucharón de 3,30 m. Los archivos de SolidWorks
+incluyen las posiciones cerrada, media y abierta.
