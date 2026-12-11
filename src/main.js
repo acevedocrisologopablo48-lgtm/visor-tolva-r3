@@ -6,14 +6,14 @@ const ui = Object.fromEntries([
   'viewport', 'viewportCard', 'viewerStatus', 'viewportFallback', 'edges', 'cut', 'fullscreen', 'copyLink',
   'scenario', 'phase', 'clock', 'seek', 'play', 'reset', 'telemetry', 'scenarioFootnote',
   'openingGauge', 'openingValue', 'meterLabel',
-  'explode', 'hideGuards', 'explodePanel', 'separation', 'separationValue',
+  'explode', 'hideGuards', 'foundation', 'explodePanel', 'separation', 'separationValue',
 ].map(id => [id, document.getElementById(id)]));
 const numbers = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
 const seconds = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
 const metres = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
 const lots = new Map();
-let coalStart;
+const starts = new Map();
 const readouts = Array.from({length: 2}, () => {
   const block = document.createElement('div');
   const label = document.createElement('dt');
@@ -50,7 +50,8 @@ function update() {
   const readings = approach
     ? [['Ancho del cucharón', metres.format(BUCKET_WIDTH_M) + ' m'], ['Holgura', '≥' + BUCKET_SWEEP_MM + ' mm']]
     : state.coalStart
-      ? [['Carga simulada', kg(state.coalStart.massKg)], ['Pico de par estimado', metres.format(state.coalStart.peakTorqueKnM) + ' kN·m']]
+      ? [[state.coalStart.loadLabel ?? 'Carga simulada', kg(state.coalStart.massKg)],
+        ['Pico de par estimado', metres.format(state.coalStart.peakTorqueKnM) + ' kN·m']]
       : state.grains
         ? [['Carga de la tanda', kg(state.initialKg)], ['En el cucharón', kg(state.bucketKg)]]
         : [['Velocidad del motor', numbers.format(state.motorRpm) + ' rpm'], ['Velocidad de la hoja', seconds.format(state.speedMmS) + ' mm/s']];
@@ -93,18 +94,19 @@ async function choose() {
   if (active === 'empty') sampler = emptySample;
   else if (active === 'approach') sampler = approachSample;
   else {
-    const startup = active === 'start-coal';
+    const startup = active.startsWith('start-');
     const id = Number(active.split('-')[1]);
     ui.phase.textContent = 'Cargando ensayo';
     try {
-      if (startup) coalStart ??= loadCoalStart();
-      else if (!lots.has(id)) lots.set(id, loadLot(id));
-      const result = await (startup ? coalStart : lots.get(id));
+      if (startup) {
+        if (!starts.has(active)) starts.set(active, loadCoalStart(active === 'start-rated'));
+      } else if (!lots.has(id)) lots.set(id, loadLot(id));
+      const result = await (startup ? starts.get(active) : lots.get(id));
       if (active !== selection) return;
       sampler = result;
       if (startup) ui.scenarioFootnote.textContent = result.footnote;
     } catch (error) {
-      if (startup) coalStart = undefined;
+      if (startup) starts.delete(active);
       else lots.delete(id);
       if (active === selection) ui.phase.textContent = 'Ensayo no disponible';
       console.error(error);
@@ -140,7 +142,7 @@ function highlight(name) {
   cameras.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.camera === name)));
 }
 cameras.forEach(button => button.addEventListener('click', () => {
-  if (button.dataset.camera === 'drive' && viewer) {
+  if (['drive','brakes'].includes(button.dataset.camera) && viewer) {
     setGuardsHidden(true);
     ui.cut.checked = false;
     viewer.setCut(false);
@@ -189,6 +191,11 @@ function setGuardsHidden(hidden) {
   viewer.setGuards(!guardsHidden);
 }
 ui.hideGuards.addEventListener('click', () => setGuardsHidden(!guardsHidden));
+ui.foundation.addEventListener('click', () => {
+  const shown = ui.foundation.getAttribute('aria-pressed') !== 'true';
+  ui.foundation.setAttribute('aria-pressed',String(shown));
+  viewer.setFoundation(shown);
+});
 ui.fullscreen.addEventListener('click', async () => {
   try {
     if (document.fullscreenElement) await document.exitFullscreen();
@@ -213,7 +220,7 @@ try {
   viewer = await createViewer(ui.viewport);
   viewer.setEdges(ui.edges.checked);
   viewer.setCut(ui.cut.checked);
-  ui.explode.disabled = ui.hideGuards.disabled = false;
+  ui.explode.disabled = ui.hideGuards.disabled = ui.foundation.disabled = false;
   ui.viewportCard.dataset.ready = 'true';
   ui.viewerStatus.textContent = '';
   update();

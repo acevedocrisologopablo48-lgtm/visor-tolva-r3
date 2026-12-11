@@ -30,8 +30,9 @@ export function emptySample(requestedTime) {
     motorRpm: 1750 * speed, speedMmS: SPEED_MM_S * speed, angle: 0, advanceM: 0};
 }
 
-export async function loadCoalStart() {
-  const response = await fetch(new URL('assets/documentos/arranque-r22.json', document.baseURI));
+export async function loadCoalStart(nominal = false) {
+  const name = nominal ? 'arranque-nominal-r22.json' : 'arranque-r22.json';
+  const response = await fetch(new URL('assets/documentos/' + name, document.baseURI));
   if (!response.ok) throw new Error('Arranque con carbón no disponible');
   const test = await response.json();
   const frames = test.frames;
@@ -48,7 +49,7 @@ export async function loadCoalStart() {
         grains[j] = (from.xyz[j] + (to.xyz[j] - from.xyz[j]) * mix) / 1000;
       }
     }
-    return {time, duration, phase: time === 0 ? 'Cerrada' : time === duration ? 'Fin del ensayo' : 'Arranque',
+    return {time, duration, phase: time === 0 ? 'Cerrada' : time === duration ? 'Fin del recorrido' : 'Arranque',
       travelMm, angle: 0, advanceM: 0, coalStart: test, grains};
   }, {footnote: test.note});
 }

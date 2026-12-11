@@ -40,11 +40,13 @@
             <button type="button" data-camera="side" aria-pressed="false">Lateral</button>
             <button type="button" data-camera="outlet" aria-pressed="false">Interior</button>
             <button type="button" data-camera="drive" aria-pressed="false">Transmisión</button>
+            <button type="button" data-camera="brakes" aria-pressed="false">Anticaída</button>
           </div>
           <div class="assembly-options" role="group" aria-label="Ver el montaje">
             <div class="assembly-buttons">
               <button id="explode" type="button" aria-pressed="false" aria-controls="explodePanel" disabled>Explosionada</button>
               <button id="hideGuards" type="button" aria-pressed="false" disabled>Sin guardas</button>
+              <button id="foundation" type="button" aria-pressed="false" disabled>Cimentación</button>
             </div>
             <div id="explodePanel" class="explode-panel" hidden>
               <label for="separation">Separación</label>
@@ -68,7 +70,8 @@
           <label for="scenario">Maniobra</label>
           <select id="scenario">
             <option value="empty">Compuerta en vacío</option>
-            <option value="start-coal">Arranque con carbón</option>
+            <option value="start-rated">Arranque · 6.000 kg</option>
+            <option value="start-coal">Ensayo de arranque · 454 piedras</option>
             <option value="approach">Acceso del cucharón</option>
             <option value="lot-1">Carbón · tanda 1</option>
             <option value="lot-2">Carbón · tanda 2</option>
@@ -105,13 +108,13 @@
             <dd><strong>50 mm de despeje mínimo</strong><span>Cucharón de 3,30 m · aproximación plana y giro de 0° a 18°</span></dd>
           </div>
         </dl>
-        <p class="commissioning">Pendiente de montaje y prueba en campo del anticaída, cimentación y arranque con carga nominal.</p>
+        <p class="commissioning">Dos frenos eléctricos independientes, guías de rodillos y cimentación enrasada de 520 mm.</p>
       </section>
 
       <section id="documentos" class="documentation documents" aria-labelledby="docs-title">
         <div class="section-heading"><h2 id="docs-title">Archivos</h2></div>
         <div class="document-links">
-          <a class="outline-button" href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3/releases/download/r22/Tolva-R22.zip">SolidWorks R22 · ZIP</a>
+          <a class="outline-button" href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3/releases/download/r22-cierre/Tolva-R22-Cierre.zip">SolidWorks R22 · ZIP</a>
           <a class="outline-button" href="./assets/documentos/verificaciones-r22.txt">Verificaciones R22 · TXT</a>
           <a class="outline-button" href="./assets/model/tolva-r22.glb" download>Modelo 3D · GLB</a>
           <a class="outline-button" href="./assets/documentos/balance-descarga.csv" download>Balance de descarga R17 · CSV</a>

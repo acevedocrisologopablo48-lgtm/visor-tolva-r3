@@ -170,6 +170,7 @@ h1{font-size:clamp(43px,5vw,64px)}
 .assembly-buttons button{padding:5px 8px;border:0;border-radius:5px;background:transparent;color:#234463;font-size:13px;font-weight:650}
 .assembly-buttons button:enabled:hover,.assembly-buttons button[aria-pressed=true]{background:#dcebf9;color:#103b5e}
 .assembly-buttons button:disabled{opacity:.55;cursor:default}
+@media (max-width:490px){.viewer-controls{max-width:calc(100% - 20px);flex-wrap:wrap}}
 .explode-panel{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:7px 11px 8px;border-top:1px solid #d4e1ec;font-size:12px}
 .explode-panel output{font-variant-numeric:tabular-nums}
 .explode-panel input{grid-column:1/-1;display:block;width:100%;margin:0;accent-color:var(--accent)}

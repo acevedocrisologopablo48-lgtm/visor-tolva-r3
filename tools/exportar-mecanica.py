@@ -82,13 +82,37 @@ def main():
     parser.add_argument("expediente", type=Path)
     args = parser.parse_args()
     source = args.expediente.resolve()
-    sys.path.insert(0, str(source / "Fuentes"))
+    origin = source.parent / "tolva-r22-mecanica"
+    sys.path.insert(0, str(origin / "Fuentes" if source.name=="tolva-r22-cierre" else source / "Fuentes"))
     import maqueta_accionamiento as mechanical
 
     base_exporter.COLORS.update(rueda="#687b8a", correa="#303840", motor="#275875", reductor="#657a89")
     model = base_exporter.File()
     base_modules(model, source / "CAD", source.parent / "tolva-r21-uniones", source.parent / "tolva-r20-apto/CAD")
     mechanical_modules(model, mechanical)
+    if source.name=="tolva-r22-cierre":
+        from integrar_cierre import collect, MODULES
+
+        additions,_ = collect()
+        base_exporter.COLORS.update(freno="#c68029", concreto="#93a1aa")
+        for spec in MODULES:
+            for side in (-1,0,1):
+                side_pieces = []
+                for p in additions:
+                    if p.function != spec.function:
+                        continue
+                    bounds = mechanical.measure(p.shape)[0]
+                    part_side = -1 if bounds[3] < 0 else 1 if bounds[0] > 0 else 0
+                    if part_side == side:
+                        side_pieces.append(p.shape)
+                if not side_pieces:
+                    continue
+                for shape in side_pieces:
+                    BRepMesh_IncrementalMesh(shape,.6,False,.45,True)
+                vertices,triangles = base_exporter.geometry(side_pieces)
+                finish = {45:"freno",46:"freno",49:"concreto",51:"concreto"}.get(spec.number,"transmision")
+                model.add(spec.label.replace("_"," "),spec.role,vertices,triangles,finish,
+                          module=spec.number,side=side)
     output = Path(__file__).resolve().parents[1] / "public/assets/model/tolva-r22.glb"
     model.write(output)
 

@@ -24,6 +24,9 @@ const assemblyOffsets = {
   34:linerOffset, 35:anchorOffset, 36:[1.21,.42,-.32],
   37:[.47,.42,0], 38:[.52,.65,.40], 39:[.79,-.12,.75], 40:[.65,-.36,-.35],
   41:[.28,-.28,-.28], 42:[1.42,.11,.90], 43:[.84,.38,1.36],
+  44:[.68,.57,.24], 45:[.68,.31,.74], 46:[1.1,.2,.79],
+  47:[.50,.18,.42], 48:[.03,-.17,0], 49:[0,-.75,0],
+  50:[1.10,.28,.79], 51:[0,-.75,0],
 };
 
 function separationVector({module, section, side}) {
@@ -57,6 +60,7 @@ const poses = {
   side: {direction:[9,1.7,0], target:[0,1.72,.48], distance:11.9},
   outlet: {direction:[3.4,8.0,6.3], target:[0,1.77,.27], distance:11.9},
   drive: {direction:[8,2.1,4.0], target:[2.67,1.83,.70], distance:5.1},
+  brakes: {direction:[-8,1.3,-1.5], target:[-1.91,2.46,.51], distance:3.8},
 };
 
 export async function createViewer(parent) {
@@ -214,6 +218,7 @@ export async function createViewer(parent) {
   receiver.add(bucket);
   scene.add(hopper,receiver);
   const gates=hopper.children.filter(mesh=>mesh.userData.role==='moving');
+  const bufferTips=hopper.children.filter(mesh=>mesh.userData.role==='buffer');
   const transmission=hopper.children.filter(mesh=>mesh.userData.role==='rotating');
   const chain=createChain();
   chain.materials.forEach(material=>clipMaterials.add(material));
@@ -224,11 +229,13 @@ export async function createViewer(parent) {
     const bounds = new THREE.Box3().setFromObject(mesh);
     if (mesh.userData.role==='moving') bounds.max.y+=STROKE_MM/1000;
     if (mesh.userData.role==='rotating') bounds.expandByScalar(.055);
-    explodedBounds.union(bounds).union(bounds.clone().translate(offset));
+    const foundation = [49,51].includes(mesh.userData.module);
+    if (!foundation) explodedBounds.union(bounds).union(bounds.clone().translate(offset));
     const carrier = new THREE.Group();
     hopper.add(carrier);
     carrier.add(mesh);
-    return {carrier, offset, guard:[27,28,42,43].includes(mesh.userData.module)};
+    if (foundation) carrier.visible = false;
+    return {carrier, offset, foundation, guard:[27,28,42,43].includes(mesh.userData.module)};
   });
   const stone=coal.getObjectByProperty('isMesh',true);
   if(gates.length===0||transmission.length===0||!stone) {
@@ -241,6 +248,7 @@ export async function createViewer(parent) {
   const material=new THREE.MeshStandardMaterial({color:colors.coal,roughness:.89,metalness:.05,side:THREE.DoubleSide});
   clipMaterials.add(material);
   let bed=null;
+  let nominalFill=null;
   const pebble=new THREE.Object3D();
   const bucketVertices=bucketMesh.geometry.getAttribute('position');
 
@@ -260,10 +268,22 @@ export async function createViewer(parent) {
     const travel=state.travelMm/1000;
     const theta=travel/.080;
     gates.forEach(gate=>{gate.position.y=travel;});
+    bufferTips.forEach(tip=>{tip.position.y=Math.min(.0486,travel);});
     transmission.forEach(group=>{group.rotation.x=theta;});
     driven.forEach(node=>{node.rotation.x=theta*driveRatios[node.userData.drive];});
     chain.update(theta);
     moveBucket(state.angle,state.advanceM);
+    const fill = state.coalStart?.fillMesh;
+    if (fill && !nominalFill) {
+      const geometry = new THREE.BufferGeometry();
+      geometry.setAttribute('position',new THREE.Float32BufferAttribute(fill.xyz,3));
+      geometry.setIndex(fill.tris);
+      geometry.computeVertexNormals();
+      nominalFill = new THREE.Mesh(geometry,material);
+      nominalFill.castShadow = nominalFill.receiveShadow = true;
+      scene.add(nominalFill);
+    }
+    if (nominalFill) nominalFill.visible = Boolean(fill) && !exploded;
     if(!state.grains || exploded){
       if(bed)bed.visible=false;
       return;
@@ -305,6 +325,7 @@ export async function createViewer(parent) {
     receiver.visible=!enabled;
     shadowFloor.visible=!enabled;
     if (enabled && bed) bed.visible=false;
+    if (enabled && nominalFill) nominalFill.visible=false;
     setCamera(preset);
   }
 
@@ -312,5 +333,9 @@ export async function createViewer(parent) {
     for (const {carrier,guard} of parts) if (guard) carrier.visible=visible;
   }
 
-  return {update,setCamera,setCut,setEdges,setExplosion,setGuards,resize:adjust};
+  function setFoundation(visible) {
+    for (const {carrier,foundation} of parts) if (foundation) carrier.visible=visible;
+  }
+
+  return {update,setCamera,setCut,setEdges,setExplosion,setGuards,setFoundation,resize:adjust};
 }
