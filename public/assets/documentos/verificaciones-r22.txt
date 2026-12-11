@@ -1,62 +1,28 @@
 SESUVECA DEL PERÚ
-Tolva de carbón R22 | Motorreductor
+Tolva de carbón R22 · Montaje y transmisión
 
-ACCIONAMIENTO
-Motorreductor cónico-helicoidal SEW K87 (E)DRN100LM4, 2,2 kW, 4 polos,
-relación 126,91:1, eje Ø60 m6 × 120 mm, freno de servicio BE5 y variador.
-Motor orientado hacia atrás. Ajuste inicial del variador 55,3 Hz,
-con calibración a 12,79 rpm en la salida. Eje de cremalleras a 5,40 rpm,
-carrera de 1.019 mm y 24,0 s por sentido. Cadena ANSI #80-2, 104 pasos,
-piñón Z19, rueda Z45 y dos cremalleras módulo 8. El K87 acciona el
-piñón a través de un acoplamiento flexible con limitador KTR RUFLEX 5
-y ROTEX 90. Las chumaceras del eje intermedio reciben el tiro de cadena.
+Abra Tolva_R22_Master.SLDASM. Media y Abierta son las otras posiciones del conjunto.
+Conserve las piezas y los submontajes juntos dentro de la carpeta SolidWorks.
 
-Corte operativo de 1,500 kN·m en el eje común. Ajuste de referencia de
-respaldo mecánico 0,70 kN·m aguas arriba del Z19, con máximo calibrado
-0,76 kN·m. Supervisar deslizamiento y enclavar la parada. El arranque a
-6.000 kg da 1,490 kN·m de pico calculado durante los primeros 100 mm.
-El margen hasta el corte es 0,010 kN·m. Verificar el par con carbón al
-poner en marcha. El freno de servicio sostiene en reposo después del
-frenado controlado por el variador. Para ajustar la cadena, usar suplementos iguales en
-altura bajo ambas chumaceras motrices y el motorreductor. Confirmar
-coaxialidad al final del ajuste y la disposición de apoyos axiales.
+Compuerta | Módulos fijados | Desalineación radial | Desalineación angular | Luz entre extremos de ejes | Interferencias ajenas al engrane
+Cerrada 0 mm | 48/48 | 0,00 mm | 0,00° | 80,00 mm | 0
+Media carrera 509,5 mm | 48/48 | 0,00 mm | 0,00° | 80,00 mm | 0
+Abierta 1.019 mm | 48/48 | 0,00 mm | 0,00° | 80,00 mm | 0
 
-UNIONES
-Bancada con cuatro taladros Ø22 en patrón 180 × 180 mm para pernos M20
-8.8. El par de 0,76 kN·m produce cerca de 2,11 kN de tracción por perno
-de la fila cargada, antes de sumar peso y excentricidad del conjunto.
-Los cuatro pies del motorreductor asientan en la misma placa. Los apoyos
-SHS de la bancada llegan a tope a la placa base y a la cara inferior de
-la bancada. Los travesaños y asientos son soldados. Usar soldadura de
-penetración completa en el perímetro de los montantes principales a la
-base. Alinear los asientos de chumaceras después de soldar el bastidor.
-Las ruedas de cadena y los acoples transmiten por chavetas. Los pernos
-M20 de las chumaceras, las fijaciones M8 de las guardas y los tornillos
-M6 de la tapa de inspección siguen accesibles para el desmontaje.
-La guarda de cadena se fija desde abajo a tuercas cautivas. Las guardas
-de acople se desmontan por mitades. Se comprobaron 124 interfaces de
-contacto en la zona modificada, con cero solapes imprevistos y cero
-piezas aisladas en el modelo. Los comprados son envolventes acotadas.
+El cálculo de interferencias incluye los sólidos internos de las piezas multicuerpo. El CSV conserva los contactos volumétricos entre la banda continua que representa los rodillos y el dentado esquemático de los piñones.
+El acople superior también queda coaxial, con 12,00 mm de luz entre extremos. Las mediciones de ambos acoples están en el JSON.
 
-ESTRUCTURA
-Se conservan SHS 140 × 140 × 10 y RHS 120 × 140 × 10. En el tanteo
-biaxial del montante, SHS 201 MPa, W6×25 327 MPa, W8×31 199 MPa.
-La W8×31 requiere cambiar el tamaño de los nudos y la rigidez a torsión.
-Masa estimada del accionamiento y su base 2,16 t, equivalente a 21,2 kN,
-frente a la envolvente de 24 kN de la cimentación R22.
+Cadena ANSI #80 dúplex, 104 pasos de 25,4 mm, piñones de 19 y 45 dientes.
+Distancia entre ejes de piñones 905,32 mm con calzas de 3 mm bajo los apoyos del eje inferior y el motorreductor.
+Largo de trayectoria modelada 2.641,60 mm.
+Dos tensores automáticos Murtfeldt 291020216. Patines R150, dos soportes soldados, cuatro uniones M10 y guarda desmontable.
+Carrera del tensor 60 mm. Posición nominal 199,18 mm, reserva 30,18 mm para retracción y 29,82 mm para extensión.
 
-CIMENTACIÓN Y ANTICAÍDA
-Monolito enrasado de 7,30 × 4,15 × 0,52 m, 16 anclajes M16 y cuatro M20.
-La comprobación anterior del grupo combinado da 86,9 % de utilización.
-Se conservan los dos SITEMA KSE 022 02 y los topes ACE MA6450EUM. Los
-frenos, el apoyo y el corte bajo carga se comprueban en puesta en marcha.
-Altura total sobre piso 3.835 mm.
+Las tres riostras tienen asiento centrado en los seis extremos. Los apoyos de chapa y las consolas de los rodamientos quedan unidos al bastidor. La comprobación de continuidad incluyó 380 sólidos fijos y 589 contactos de cara. La geometría simplifica las roscas y las envolventes comerciales.
 
-REFERENCIAS
-SEW, catálogo 60 Hz y plano K87.
-https://download.sew-eurodrive.com/download/pdf/24772933.pdf#page=14
-https://download.sew-eurodrive.com/download/html/33346739/Resources/pdf/18014424025826955.pdf
-KTR, RUFLEX + ROTEX, tabla 4.
-https://www.ktr.com/dam/jcr%3Aa9671a64-e1b2-487b-9c5c-f9932e6cf921/46010EN000000.PDF#page=6
-AISC, secciones laminadas de referencia.
-https://www.aisc.org/aisc/publications/steel-construction-manual/shapes-database-v160/
+Las mediciones de acople corresponden al CAD. En taller se comprueba el acople con reloj comparador, la alineación de los piñones y la posición de los indicadores de los tensores durante la inversión.
+
+Murtfeldt, montaje de tensores
+https://murtfeldt.de/en-GB/Products-Applications/Tensioning/Drive-Arrangement-Assembly-Position/
+Tsubaki, montaje de cadena de rodillos
+https://tsubaki.eu/assets/Installation%20and%20Maintenance%20Guide_ENG%20logo.pdf#page=18

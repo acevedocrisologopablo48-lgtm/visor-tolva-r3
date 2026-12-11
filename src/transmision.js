@@ -1,11 +1,9 @@
 import * as THREE from 'three';
+import route from './cadena-r22.json';
 
 const pitch = .0254;
 const links = 104;
 const teeth = [45,19];
-const radii = teeth.map(n => pitch/(2*Math.sin(Math.PI/n)));
-const centres = [2.6352,1.72688];
-const depth = .770;
 
 export const driveRatios = {
   'pinon-motriz':45/19,
@@ -13,17 +11,7 @@ export const driveRatios = {
 };
 
 export function chainPath() {
-  const [upper,lower] = centres;
-  const [large,small] = radii;
-  const tangent = Math.acos(-(large-small)/(upper-lower));
-  const points = [];
-  for (const [centre,radius,start,end] of [[upper,large,-tangent,tangent],[lower,small,tangent,2*Math.PI-tangent]]) {
-    for (let i=0;i<=56;i++) {
-      const a=start+(end-start)*i/56;
-      points.push(new THREE.Vector3(2.560,centre+radius*Math.cos(a),depth+radius*Math.sin(a)));
-    }
-  }
-  return createPath(points);
+  return createPath(route.points.map(([height,depth])=>new THREE.Vector3(2.560,height,depth)));
 }
 
 function createPath(points) {

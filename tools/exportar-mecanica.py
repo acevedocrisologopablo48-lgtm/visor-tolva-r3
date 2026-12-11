@@ -36,7 +36,7 @@ def base_modules(model, cad, r21, r20):
         print(name, flush=True)
 
 
-def mechanical_modules(model, mechanical, integrated=False):
+def mechanical_modules(model, mechanical, integrated=False, audited=False):
     upper = (0, mechanical.y_upper / 1000, mechanical.centerline / 1000)
     lower = (0, mechanical.y_lower / 1000, mechanical.centerline / 1000)
     motor = (0, mechanical.y_motor / 1000, mechanical.centerline / 1000)
@@ -80,6 +80,12 @@ def mechanical_modules(model, mechanical, integrated=False):
         ]
     tower = {part.code for part in mechanical.items if part.function == "soporte"}
     catalog.append(("Torre del accionamiento", 41, "fixed", None, None, "bastidor", tower))
+    if audited:
+        for side, name in (("I", "izquierdo"), ("D", "derecho")):
+            catalog.extend([
+                (f"Tensor {name}", 56, "fixed", None, None, "transmision", {f"MG-TA-{side}"}),
+                (f"Patín {name}", 56, "fixed", None, None, "patin", {f"MG-TZ-{side}"}),
+            ])
     by_code = {part.code: part.shape for part in mechanical.items}
     used = set().union(*(codes for *_, codes in catalog))
     assert by_code.keys() - used == {"R22-11-1", "R22-11+1"}, by_code.keys() - used
@@ -99,20 +105,26 @@ def main():
     args = parser.parse_args()
     source = args.expediente.resolve()
     origin = source.parent / "tolva-r22-mecanica"
-    integrated = source.name=="tolva-r22-motorreductor"
+    audited = source.name=="tolva-r22-auditoria"
+    integrated = source.name in ("tolva-r22-motorreductor","tolva-r22-auditoria")
     closure = source.name=="tolva-r22-cierre" or integrated
     sys.path.insert(0, str(origin / "Fuentes" if closure else source / "Fuentes"))
     import maqueta_accionamiento as mechanical
     if integrated:
-        sys.path.insert(0,str(source/"Ingenieria"))
+        drive=source.parent/"tolva-r22-motorreductor" if audited else source
+        sys.path.insert(0,str(drive/"Ingenieria"))
         from integrar_motorreductor import geometry as drive_geometry
         drive_geometry()
+        if audited:
+            sys.path.insert(0, str(source / "Ingenieria"))
+            from tensores_r22 import install
+            install()
 
     base_exporter.COLORS.update(rueda="#687b8a", correa="#303840", motor="#275875",
-                                reductor="#657a89", herrajes="#9aa5ad")
+                                reductor="#657a89", herrajes="#9aa5ad", patin="#43815b")
     model = base_exporter.File()
     base_modules(model, source / "CAD", source.parent / "tolva-r21-uniones", source.parent / "tolva-r20-apto/CAD")
-    mechanical_modules(model, mechanical, integrated)
+    mechanical_modules(model, mechanical, integrated, audited)
     if closure:
         from integrar_cierre import collect, MODULES
 

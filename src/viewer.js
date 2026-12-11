@@ -61,6 +61,7 @@ const poses = {
   side: {direction:[9,1.7,0], target:[0,1.72,.48], distance:11.9},
   outlet: {direction:[3.4,8.0,6.3], target:[0,1.77,.27], distance:11.9},
   drive: {direction:[8,2.1,4.0], target:[2.67,1.83,.70], distance:5.1},
+  frame: {direction:[-7,2,-7], target:[0,1.05,-.62], distance:10.2},
   brakes: {direction:[-8,1.3,-1.5], target:[-1.91,2.46,.51], distance:3.8},
 };
 
@@ -152,7 +153,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r22.glb','cucharon-r20-00.glb','carbon.glb']
+    models = await Promise.all(['tolva-r22.glb?v=tensores','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);
