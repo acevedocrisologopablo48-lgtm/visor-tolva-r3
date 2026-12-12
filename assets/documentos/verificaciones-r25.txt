@@ -1,0 +1,238 @@
+﻿SESUVECA DEL PERÚ    |    TOLVA DE CARBÓN    |    R25    |    12.12.2026
+Cierre del modelo 3D y condiciones de validación
+
+Abrir SolidWorks/Tolva_R25_Master.SLDASM. Las otras dos posiciones se incluyen en Media y Abierta. Los tres ensamblajes tienen los módulos fijos. La verificación de interferencias es geométrica. Las simulaciones de carga, arranque y frenado se calculan por separado.
+
+GEOMETRÍA
+48 de 48 módulos fijados en cada posición. 2.323 sólidos en posición cerrada. Interferencias inesperadas en SolidWorks a 0, 509,5 y 1.019 mm de carrera, cero en los tres casos. Los 90, 88 y 90 solapes de la cadena continua con las ruedas simplificadas se registran aparte. No se ensayó la articulación de cada rodillo. Desalineación de ambos acoples en CAD 0,00 mm y 0,00°. El motorreductor, cadena #80 dúplex, dos tensores y cremalleras se conservan.
+Se verificaron 46 pares de barrido, 14 pares de piezas móviles y 19 contactos nominales del cambio. Acceso centrado del cucharón de 3,30 m con al menos 50 mm en 512 posiciones, sin incluir brazos del cargador ni desniveles. Altura sobre el piso 3.835,2 mm. Se mantiene la altura de R24, superior a los 2 m iniciales.
+
+UNIÓN
+Dos aletas pasantes por lado de 200 × 145 × 12,7 mm y brazo de 31,75 mm. Esfuerzo nominal del filete exterior en el caso radial extremo de 288,72 a 119,82 MPa. El análisis local con filete idealizado llega a 354,97 MPa en la aleta para el 10 % de la vertical y todo el par a un lado, frente a 345 MPa. Validar el radio de ranura, el reparto real, el procedimiento y la fatiga antes de fabricar en serie.
+
+BASE
+Se descarta el anclaje directo propuesto a losa de 150 o 200 mm. En 150 no cabe el M20. En 200 el M20 corto da 124,65 % de utilización. Solución calculada para ambas losas, platea independiente de 7,30 × 4,15 × 0,52 m a ras del patio con 16 M16 y 4 M20. Índice máximo de anclajes 86,84 % bajo las hipótesis del informe. Confirmar suelo, resistencia, adherencia, armado, rueda del cargador y sismo antes de la obra.
+
+ARRANQUE
+Los cinco rigidizadores de la hoja pasan de pared de 8 a 5 mm. Masa móvil de 898,71 a 807,03 kg. Con 820 kg de cálculo, 6.000 kg de carbón y rendimiento supuesto del 98 %, el par estimado es 1.457,90 N·m. El resultado es una extrapolación a los primeros 100 mm. A 95 % de rendimiento exigiría 1.503,88 N·m. La carga de cálculo no demuestra que quepan 6.000 kg dentro del volumen nominal de 5 m³ ni que puedan descargarse en una sola tanda.
+El limitador actual por sí solo no garantiza el máximo de 1.500 N·m. Se exige medición del eje común y parada independiente. Umbral propuesto de 1.470 N·m sujeto a error y sobreimpulso de hasta 30 N·m combinados. Verificar la disponibilidad del canal en la instalación. No se programó un controlador físico.
+
+ANTICAÍDA
+Dos frenos KSE 022 02 de 10 kN por canal frente a 8,04 kN de peso móvil. Con 100 ms de respuesta y sólo peso propio, se calculan 70,19 mm con los dos y 93,82 mm con uno. El caso de un solo freno queda limitado por el arrastre descendente, el momento unilateral y la respuesta. Ensayar la captura y la retención con el fabricante bajo condiciones protegidas.
+El visor reproduce la cinemática, el arranque calculado y la caída a cámara lenta. Se distinguen los ensayos de carbón de las revisiones anteriores. Las verificaciones de fabricación y puesta en marcha se detallan a continuación.
+
+
+SESUVECA DEL PERÚ  |  TOLVA DE CARBÓN  |  R25
+Brazo superior y montante de la hoja  ·  12.12.2026  ·  mm y MPa
+
+Resultado
+El detalle pasante reduce el esfuerzo nominal del filete exterior de 288,72 a 119,82 MPa con el mismo caso radial extremo de R24. Falta cerrar el extremo de la ranura. El cálculo sólido concentra esfuerzo sobre la aleta en la esquina superior, con un pico sensible al tamaño de elemento. El resultado impide dar por verificada la vida de la unión.
+
+Detalle propuesto para calificar
+1. Cuatro aletas A572 Gr. 50 de 200 × 145 × 12,7. Dos en cada montante, entre |X| 1450 y 1650, Y 2030 a 2175 y Z 399 a 411,7 y 470,3 a 483. Cada aleta atraviesa las dos caras de H110, de pared nominal 8. Modelo a contacto. Para la probeta evaluar ranuras con sobremedida total de 0,2 a 0,5 respecto del espesor y altura reales, antes de biselar. Ajustar radios de extremos y esquinas de las aletas conjuntamente. La holgura, el radio y la preparación definitivos se fijan con el procedimiento calificado y la comprobación local del detalle. No abrir las ranuras de serie con este intervalo.
+2. Presentar el brazo entre las dos aletas. Unión longitudinal interior por arriba y abajo, cuatro filetes de cateto 8 y longitud eficaz 124 entre |X| 1518 y 1642. Mantener la continuidad a espesor completo en cada hombro de |X| 1650, sección de encuentro 12,7 × 31,75. Una unión limitada al alma central de 58,6 eleva la flexión a 322 MPa en ese punto.
+3. Montar en H110 antes de colocar la chapa y el apoyo intermedio. En |X| 1450 se propone ranura de penetración completa a través de la pared, terminada a ras. En |X| 1510 se consideran dos filetes exteriores verticales de cateto 8 y 145 útiles, en Z 399 y 483. Garantizar continuidad en los extremos según detalle calificado. En la arista Z 483 sólo quedan 9 hasta el borde. Confirmar acceso, radios, distorsión y garganta en probeta. El cálculo nominal de los dos filetes excluye la contribución de la pared opuesta.
+4. En el cuello inferior, sustituir el filete de 6 del esquema de cálculo de R24 por preparación de penetración completa de la sección de pared de 8, sobre el contorno efectivo del apoyo y la cartela. La tensión nominal baja de 308,23 a 163,46 con toda la vertical asignada al apoyo inferior. Esta hipótesis exige comprobar físicamente la preparación, el acceso y la continuidad del contorno, incluida la pared. No equivale a filete de 8.
+
+Cálculo nominal  |  Cordones.json y Reparto.json
+Un lado recibe 1500 N·m a radio 80. Fuerza tangencial 18,750 kN. El ángulo de presión supuesto de 20° y el brazo 862/352 dan reacción radial superior 16,712 kN. Modelo de reparto radial de R24. Grupo elástico de líneas de soldadura, garganta del filete igual a 0,707 del cateto, sin aumento por dirección. Referencias para filetes de aporte de 490 MPa, 147 MPa en esfuerzos admisibles y 220,5 MPa como resistencia minorada. Las acciones son nominales sin mayorar. Una comparación con 220,5 no constituye una verificación por cargas factorizadas.
+
+Vertical arriba     Filete H110    Longitudinal   Flexión del brazo   Cuello inferior penetración 8
+        0 %             119,82          85,59           185,90                  163,46
+       10 %             142,47          88,65           235,83                  158,87
+       20 %             165,71          92,65           285,76                  154,27
+       50 %             235,99         115,25           435,54                  140,51
+
+Se estimó el reparto vertical integrando la flexibilidad de dos voladizos escalonados de 490 con igual desplazamiento de punta y sin torsión. Secciones aproximadas y empotramientos ideales. El brazo inferior incorpora la cartela de canto variable 205 a 45 en 385. Con la cartela completa, rigideces de 2,494 y 58,89 kN/mm dan 4,06 % arriba y 128,97 MPa en el filete exterior. Al reducir al 25 % la contribución de la cartela, el reparto sube a 8,68 % y el esfuerzo a 139,46 MPa. Sin cartela el reparto sube a 52,63 %. Mantener la cartela y su continuidad. Estos porcentajes no son mediciones ni un modelo completo del engrane, las guías y la placa de respaldo.
+
+Submodelo local 3D  |  Malla_6.json y Malla_4.json
+Elasticidad lineal, hexaedros de ocho nodos, integración 2 × 2 × 2, E 200 GPa y Poisson 0,30. Pared de 8, radios nulos, unión perfecta sin geometría de los cordones. Cortes de H110 en Y 1900 y 2310 totalmente restringidos. Cargas y momentos de |X| 2000 trasladados a la sección |X| 1650, sin sumar la torsión global del resto de la máquina. Tensiones de von Mises en los centros de los elementos para toda la radial y cero vertical arriba.
+
+Malla     Elementos       Pared       Aleta     Brazo embutido    Desplazamiento máximo
+  6         15 236       294,63      292,15        106,83                0,864 mm
+  4         35 288       311,43      383,25        125,01                0,883 mm
+
+El pico fino de aleta queda en |X| 1512, Y 2173,12, Z 481,41. En esa malla, 95,7 mm³ de aleta superan el límite nominal de 345 MPa bajo hipótesis elástica. Con el 10 % vertical en sentido desfavorable el pico llega a 419,75 MPa. El pico no converge. No permite deducir por sí solo la carga de rotura ni descartar daño local. La unión ideal continua del submodelo no sustituye el análisis de la sección real soldada.
+
+Control para liberar el detalle
+Calificar la soldadura y comprobar mediante probeta los radios y el encuentro del extremo de la ranura. Modelar los cordones reales, juego y redondeos con refinamiento local y material elastoplástico, confirmar el reparto y revisar el cuello inferior. Verificar deformación permanente y fatiga para el espectro de trabajo que se especifique, incluida la inversión de carga. Inspección visual y de superficie del encuentro, más control de penetración por método aplicable al espesor y acceso. La vida a fatiga no se obtiene de una tensión estática máxima.
+
+Referencias de contraste
+AISC 360-16, sección J2 y tabla J2.5 para filetes, J4 para el material base y apéndice 3 para fatiga
+https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary_march-2021.pdf#page=182
+https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary_march-2021.pdf#page=254
+Steel Tube Institute, estados límite locales en uniones a perfiles huecos. La geometría pasante exige análisis específico.
+https://steeltubeinstitute.org/resources/sti-limit-state-table-derivations/
+
+CÁLCULO COMPLEMENTARIO CON FILETE EXTERIOR
+Se añadió el volumen equivalente del filete exterior a ambos lados y en los retornos. Se discretizó la sección triangular nominal de 8 × 8 con dos y cuatro escalones de igual área total. La malla se gradúa en el nudo. El cálculo es lineal con unión perfecta. Se mantienen las dos paredes, los hombros y las hipótesis principales. Se excluyen el radio real de pie, defectos de fusión y tensiones de fabricación.
+
+Elementos   Vertical arriba   Aleta    Pared    Filete    MPa de von Mises local
+    6460                0 %    235,65   207,27   239,06
+    6460               10 %    260,60   227,75   264,09
+   11216                0 %    323,52   292,59   322,86
+   11216               10 %    354,97   290,38   335,58
+
+El pico en la aleta pasa de 323,52 MPa con la sola reacción radial a 354,97 MPa con el 10 % de la vertical y el total del par en una cremallera. Supera la referencia de 345 MPa en este último caso. Las tensiones locales del sólido y las nominales en la garganta del filete son magnitudes distintas. La sensibilidad al refinamiento exige verificar la terminación real de la ranura y el reparto de carga antes de liberar esta unión. No se adopta un reparto favorable por defecto.
+
+
+SESUVECA DEL PERÚ    |    TOLVA DE CARBÓN    |    R25
+Cimentación y anclajes     ·     12.12.2026     ·     Cotas en mm
+
+CRITERIO DE IMPLANTACIÓN
+
+Conservar las cinco placas y las veinte posiciones del modelo. El apoyo previsto es una platea independiente de concreto armado de 7.300 × 4.150 × 520, a ras del patio. La losa de tránsito queda separada mediante junta. Toda la tracción de los anclajes y las reacciones de la máquina se asignan a la nueva base.
+
+                       Losa de 150     Losa de 200     Base de 520
+Concreto bajo rebaje       130             180             500
+M16 a 140                  Faltan 46       Sobran 4        Sobran 324
+M20 a 170                  Faltan 84       Faltan 34       Sobran 286
+FS al deslizamiento*         1,09            1,25            2,25
+Presión mínima* (kPa)      −2,24           −1,15           +5,86
+
+* Comparación entre paños independientes de la misma planta con fricción de suelo supuesta de 0,25. Una presión negativa indica pérdida de contacto en el modelo lineal. Se desconoce si el patio realmente trabaja como paño aislado, su armado, resistencia, juntas y subrasante. Los valores no describen mediciones del patio.
+
+Con las varillas previstas, la tabla B2 de la ETA exige un espesor mínimo de concreto igual al empotramiento más dos diámetros de broca para M16 y M20. Se necesitan 176 y 214 bajo el grout, respectivamente. Con el rebaje de 20, el mínimo geométrico conjunto es 234. Ese mínimo sólo comprueba que cabe la instalación.
+
+En 150, el M20 admite a lo sumo 86 de empotramiento, por debajo del intervalo ETA de 90 a 400. Se descarta por espesor. La fila de 130 netos en el archivo de cálculo es una extrapolación al mínimo de 90, incompatible con la ETA. En 200, acortar los M20 a 136 agota el espacio permitido. El índice combinado alcanza 124,65 % por tracción y cortante hacia el borde, bajo la misma hipótesis de paño independiente. Ninguna de las dos soluciones directas se adopta.
+
+IMPLANTACIÓN Y METRADO ESTIMADO
+
+Base entre X −3.350 y +3.950, Z −2.700 y +1.450. Y = 0 en el patio. Descarga hacia +Z. Junta estimada de 10 por lado, a definir por movimientos y tránsito. Hueco estimado 7.320 × 4.170, área 30,52 m² y perímetro de corte 22,98 m.
+
+Pavimento      Retiro de concreto     Profundidad adicional     Excavación teórica
+  150               4,58 m³                    370                   11,29 m³
+  200               6,10 m³                    320                    9,77 m³
+
+Volumen neto modelado de concreto 15,69 m³ y grout 65,92 litros. El metrado excluye sobreexcavación, reemplazo de suelo, subbase, esponjamiento, merma y cambios del borde de la platea. Antes de autorizar cortes se requiere comprobar servicios, armadura, niveles y juntas del pavimento, apoyo de la cinta y estabilidad del paño vecino.
+
+PLACAS Y VARILLAS
+
+Grupo             Placa               Cant.       Varilla 8.8       Broca    hef
+Bastidor          500 × 600 × 60        4          16 M16 × 260        18     140
+Accionamiento   1.100 × 1.870 × 40      1           4 M20 × 260        22     170
+
+El cálculo contrasta los centros de las veinte varillas con la plantilla, dimensiones de placas, volumen descontado de los agujeros y extremos de varilla. Ver Coordenadas.csv. Los claros son Ø18 y Ø22. La profundidad se mide desde la cara de concreto bajo el grout. El grout de 20 no cuenta para la adherencia.
+
+Sistema de referencia Hilti HIT-HY 200-R V3 y varillas compatibles con la ETA, clase 8.8. Límites superiores de instalación de 80 N·m y 150 N·m para M16 y M20. Son topes de la evaluación, no consignas de montaje. Confirmar varilla, herrajes, corrosión, rosca útil y condición de transferencia del cortante con fabricante. En la torre el CAD prevé arandela de 3, tuerca de 16 y 11 de saliente. Un accesorio de relleno de 13 en lugar de la arandela dejaría sólo 1 de saliente. No intercambiarlo sin revisar longitud y rosca. Comprobar la plantilla y el armado previo a cualquier taladro.
+
+COMPROBACIÓN DE LA BASE PROPUESTA
+
+Supuestos de comparación    f’c 28 MPa, acero fy 420 MPa, adherencia efectiva de referencia 5 MPa, apoyo uniforme. La armadura de cálculo supone dos mallas de Ø15,875 a 150 en ambas direcciones, recubrimiento de 75 y peralte útil de 401,2. El modelo de obra no incluye el despiece y anclaje de esas barras.
+
+Caso                     Anclaje     Tracción    Cortante     Índice combinado
+Freno y tope, en vacío    M16 n.º 7   20,35 kN     0,16 kN          86,84 %
+Acción lateral y torre    M20 n.º 20  20,49 kN     2,55 kN          86,16 %
+
+Concreto de 21 MPa manteniendo las otras hipótesis, uso máximo 92,34 %. Si la adherencia efectiva baja de 5 a 4 MPa a f’c 28, el índice del M16 llega a 108,52 %. Deben comprobarse las condiciones reales del adhesivo. El valor de 5 MPa es una hipótesis del cálculo, no un valor garantizado por el proveedor.
+
+Franja ideal de 1 m        Demanda     Resistencia de referencia
+Flexión (kN·m/m)             166,72           194,30
+Cortante (kN/m)              202,74           306,76
+
+Punzonamiento idealizado 33,8 %. Contacto con terreno 5,86 a 32,82 kPa. Objetivo de proyecto heredado de 50 kPa brutos admisibles y μ ≥ 0,25, ambos por verificar. Comprobar asentamientos diferenciales, acciones sísmicas y cargas de rueda, incluyendo frenado y borde de junta. El cálculo del terreno no incluye el cargador.
+
+ALCANCE Y REPRODUCCIÓN
+
+Ejecutar calculo.py con Python 3, NumPy y SciPy junto a geometria.csv, Masas.csv y reacciones.csv. Los ID de los componentes de base proceden de R24. Las placas y anclajes se conservan en R25. El reparto de masa de los módulos entre torre y bastidor es aproximado. La tabla Masas.csv conserva las asignaciones.
+
+Se evaluaron 14.172 escenarios con dos rigideces de contacto (20 y 60 N/mm³). Se conservó la envolvente de reacciones del bastidor R21 con el carbón de 6.000 kg y las acciones R22. Se añadió una segunda pasada ajustando el equilibrio vertical y de momentos a las masas geométricas R25. La torre se compara con 24 kN de referencia y 23,46 kN calculados, peso reducido a 10 kN ante empujes de 10 kN y par ±1,8 kN·m. Se incluyeron capturas unilaterales y bilaterales de hasta 65 kN por lado en vacío y con carga.
+
+Placas rígidas con apoyo unilateral y varillas sólo a tracción. Factores de reparto y palanca de 1,30 y 1,10. La comparación combina por anclaje los cocientes de tracción y cortante con exponente 1,5. Para el cortante se toma el mayor cociente local o de borde común. Se descuenta el área de solape de los conos. Los casos con varillas cortas mantienen la rigidez de referencia y sólo comparan la capacidad y el borde. El cálculo es una envolvente simplificada con franja de 5,04 m y factor 1,6 sobre acciones de concreto. No reproduce la flexibilidad de placas o suelo, el deslizamiento en agujeros, la fisuración por hendimiento, la fatiga ni la respuesta dinámica del cimiento.
+
+La ingeniería civil debe comprobar el terreno, acciones, combinaciones, juntas, capacidad de las fijaciones y necesidad de confinamiento perimetral antes de liberar obra. Si se clasifica como platea según E.050, art. 26.3, se requiere estudiar relleno controlado y viga perimetral hasta subrasante. La cota de 520 por sí sola no garantiza esa condición.
+
+REFERENCIAS
+DIBt · ETA‑19/0601 del 08.09.2025 · tabla B2, página 13
+https://www.dibt.de/pdf_storage/2025/ETA-19%210601%288.06.01-71%2125%29e.pdf#page=13
+RNE E.050 · artículos 22 a 28, cimentaciones superficiales
+https://cdn.www.gob.pe/uploads/document/file/2366655/54%20E.050%20SUELOS%20Y%20CIMENTACIONES%20RM%20N%C2%B0%20406-2018-VIVIENDA.pdf?v=1677250657#page=42
+RNE E.060 · capítulos 7, 10, 11 y 15
+https://cdn.www.gob.pe/uploads/document/file/2686419/E.060%20Concreto%20Armado%20DS%20N%C2%B0%20010-2009.pdf#page=149
+
+
+SESUVECA DEL PERÚ   |   TOLVA DE CARBÓN   |   12.12.2026
+Apertura con 6 000 kg y protección de la compuerta
+
+RESULTADO
+La hoja aligerada, con masa efectiva de hasta 820 kg, requiere 1 457,90 N·m en el eje común durante la aceleración. La orden propuesta de parada es 1 470 N·m. La reserva hasta 1 500 es 42,10 N·m antes de errores de medida y transitorios. Este resultado procede del cálculo. La validación exige registrar el par en el eje con carbón representativo.
+
+HOJA Y RIGIDIZADORES
+La masa geométrica móvil es 807,03 kg frente a 898,71 kg en R24. Quedan 12,97 kg hasta el máximo adoptado, incluidos cordones, cables y diferencias del suministro. Cinco tubos rectangulares 100 × 80 × 5 mm, de 2 788 mm cada uno, en H101 a H105. Mantener 100 mm perpendiculares a la hoja. Para estos cinco cortes se requieren tres barras de 6 m si se compran por separado. El cambio de 8 a 5 mm ahorra 101,11 kg con aristas ideales. Especificar ASTM A500 Gr. C, Fy mínimo 345 MPa, e inercia efectiva en el sentido de la presión de al menos 210 cm⁴. Con espesor de cálculo de 4,65 mm y radios de esquina de 10 y 5,35 mm resulta 212,24 cm⁴. Contrastar la sección comercial con su certificado.
+
+Cada tubo se une a la chapa de 12 mm. Termina 56 mm antes de cada montante. Se modelan cinco franjas de la hoja de 2 900 mm con apoyo simple en los montantes, extremo de chapa sola de ancho eficaz 80 mm y continuidad de giro y esfuerzo donde comienza el tubo. Se desprecia la colaboración de la chapa en los 2 788 mm de tubo. La reacción normal de cálculo de referencia de 17,153 kN se distribuye por altura tributaria. Se aplica un factor de sensibilidad de 1,5 y se concentra cada franja en el centro del vano. E = 200 GPa.
+
+La franja inferior de 231,8 mm recibe 5,72 kN. El cálculo elástico da 98,8 MPa en el tubo y 83,5 MPa en la chapa extrema. Flecha de 7,00 mm frente al objetivo de 8,06 mm (L/360). En cada transición el detalle de la unión debe transmitir 2,86 kN y 0,160 kN·m. Comprobar la transferencia en ambos bordes y la holgura contra las piezas fijas con la flecha de servicio. El reparto por franjas excluye el impacto directo de un bloque sobre la hoja, el atasco puntual y la fatiga. Los resultados de geometría rígida tampoco incluyen esta deformación.
+
+PAR Y SENSIBILIDAD
+Apertura, primeros 100 mm. Velocidad de régimen 45,25 mm/s, rampa lineal de 1,50 s y radio primitivo de 80 mm. Se conserva la estimación granular de R22 de 7,123 kN con 5 730,69 kg retenidos, escalada a 6 000 kg y multiplicada por 1,15. La corrida contenía 189 centros por encima del borde. El arrastre estimado de 8 576 N es una extrapolación. Las guías añaden 1 194 N por rodadura y sellos. Ajuste de referencia de rodillos 0,15 a 0,30 mm sin precarga.
+
+T = 0,08 × [m × (g + a) + arrastre + guías] / η + J × a / 0,08
+Se adopta η = 0,98 para el eje superior, guías aparte. Para los elementos giratorios superiores se asignan 5 kg·m². El rendimiento y la inercia son hipótesis de cálculo. La potencia instantánea al final de la rampa es 0,825 kW en el eje. La potencia nominal del motor de 2,2 kW por sí sola no demuestra su par de despegue. Verificar la curva del variador y el conjunto motorreductor BE5.
+
+Caso                                        Par en el eje común
+R24, 900 kg, sin pérdidas ni inercia rotativa      1 489,85 N·m
+R24, 900 kg, con las hipótesis actuales            1 522,14 N·m
+Hoja modificada, máximo propuesto de 820 kg         1 457,90 N·m
+Rampa de 3 s, resto sin cambios                     1 455,95 N·m
+Rendimiento del 97 %                               1 472,91 N·m
+Arrastre del carbón un 5 % mayor                   1 492,90 N·m
+Rendimiento del 95 %                               1 503,88 N·m
+
+Por encima de 1 470 N·m se solicita parada y se inhibe el rearranque. El caso del 95 % excedería incluso el límite de proyecto sin la protección. Para completar el arranque sin disparo, con el resto de parámetros nominales, se requiere η ≥ 97,20 % o, variando sólo el carbón, arrastre ≤ 8 724 N. Los máximos individuales no se suman. La tabla CSV adjunta representa resistencia constante para todo el arranque y excluye el transitorio de toma de juego y la fricción estática real.
+
+CONTROL DEL PAR
+La cadena #80-2 conserva 19 y 45 dientes. Con rendimiento de cadena supuesto del 98 %, la demanda aguas arriba del Z19 es 628,12 N·m, antes de inercias adicionales del accionamiento. A rendimiento ideal, el límite de 1 500 en el eje equivale a 633,33 aguas arriba. Sólo quedan 5,21 N·m entre ambas cifras. La tolerancia simétrica máxima teórica de un limitador centrado en ese intervalo sería ±0,41 %, incluso sin transitorios. KTR advierte de variaciones de ajuste y servicio del RUFLEX. No se acredita dicha precisión.
+
+Los antiguos ajustes de 700 y 760 N·m equivalen a 1 658 y 1 800 N·m ideales. Quedan descartados como protección del límite de 1 500. Reservar el RUFLEX para sobrecarga secundaria y confirmar su coordinación con KTR. La función principal requiere lectura calibrada del par del eje común, independiente de la estimación del variador. Comprobar que existe la instrumentación o incorporarla al sistema de mando. Ninguna prueba de calibración está registrada.
+
+Criterio de aceptación de la orden a 1 470 N·m
+Error máximo de lectura por defecto + incremento durante el retardo + pico residual ≤ 30 N·m. La suma incluye filtrado, detección, control, parada y elasticidad de la transmisión. Si supera 30, reducir la consigna por el exceso. Si deja de existir margen respecto del arranque, inhibir el ciclo con esa carga. No superar 1 500 N·m en el pico real ni autorizar reintentos automáticos tras atasco.
+
+ANTICAÍDA
+Dos SITEMA KSE 022 02 con barras Ø22 en tracción y suspensiones STB 022 01. El peso de la hoja a 820 kg es 8,041 kN. Un KSE admite 10 kN. Quedan 1,959 kN para cargas descendentes adicionales con un único canal. Si el material impone una componente descendente mayor, esta comprobación unilateral deja de ser válida. Verificar esta condición al interrumpir la descarga con carbón en movimiento.
+
+La fuerza de frenado por canal va de 20 a 35 kN. La brida STB admite 45 kN y el apoyo requiere una comprobación para 58,5 kN según el criterio de montaje. A 35 kN el cuello de Ø17,7 mm trabaja a 142,2 MPa nominales. Comprobar entalla, rosca y material del suministro. El frenado en un solo lado a 1,93 m genera hasta 67,55 kN·m alrededor del centro de la hoja. Verificar la escuadra de guías, apoyo y sincronismo durante esa captura. Cada brida lleva ocho M8 y cada freno seis M6. Confirmar clase y apriete con el fabricante. La luz superior abierta hasta la brida es 235,8 mm. La barra se prolonga 143,2 mm bajo el freno en posición cerrada.
+
+Control previsto por cada KSE con una SiBox SB-20 parametrizada. Verificar los dos sensores M12 por freno y las señales de carga asegurada y pinza liberada. La ficha indica unos 60 ms de cierre con desmagnetización activa. Ese tiempo sólo cubre el dispositivo. Con la parametrización estándar a 20 °C, respetar cinco órdenes de apertura por 60 s como máximo e intervalo de 3 s. Ajustar la frecuencia a la temperatura según SITEMA. Proteger barras, respiración y control del polvo y comprobar la aptitud del equipo para la clasificación de la zona. Barra f7 o h6 sin grasa, temple mínimo 56 HRC a 1 mm y Rz 1 a 4 µm según TI-B10E.
+
+Caída vertical desde 45,25 mm/s sin acción del accionamiento, aceleración por gravedad, recorrido libre adicional de 2,5 mm y 20 kN por freno. Se ignora la ayuda de guías y transmisión. Se excluyen la flexibilidad, el giro de la hoja y las fuerzas externas. La referencia de 110 mm es un objetivo del proyecto y no una distancia de seguridad para personas.
+
+Retardo total      Un freno        Dos frenos
+100 ms              93,82 mm         70,19 mm
+120 ms             131,42 mm         98,33 mm
+
+Con 100 ms se alcanza 1,05 m/s antes del frenado. Para un solo ACE MA6450EUM con los 48,6 mm de carrera completos, el balance terminal da 842 J frente a 2 275 J por impacto y reacción estimada de 26,0 kN. La carrera parcial y la simultaneidad de apoyo deben validarse. La velocidad normal de cierre de 0,045 m/s queda bajo el mínimo catalogado de impacto de 0,15 m/s. No atribuir al amortiguador la parada de servicio ni deducir la fuerza normal de cierre con esta cuenta de emergencia.
+
+ACEPTACIÓN
+1. Verificar masa terminada ≤ 820 kg, holguras, rigidez y señales independientes. Asegurar mecánicamente la hoja durante las intervenciones. Si los frenos sostienen carga, el accionamiento debe tomarla y aliviar las pinzas con el procedimiento SITEMA antes de autorizar el movimiento normal.
+2. El integrador debe verificar el tiempo completo desde fallo hasta captura y el comportamiento de cada canal con método protegido del fabricante. Exigir ≤ 100 ms hasta actuación, desplazamiento ≤ 110 mm y control del riesgo cerca del extremo. No provocar caídas libres improvisadas. Confirmar protección contra fallos de transmisión, pérdida de señal y energía.
+3. Con protección validada, registrar en ensayo instrumentado de carga progresiva hasta 6 000 kg el peso, el par real máximo, la incertidumbre, la posición, el tiempo de reacción y el estado de ambos canales. El arranque debe superar los primeros 100 mm sin disparo, completar la carrera y detenerse dentro de su envolvente. Repetir con carbón representativo de la humedad y tamaños previstos. Inhibir operación si falta señal, no se valida el corte o se da un atasco.
+
+REFERENCIAS
+R22 · Arranque 6 000 kg, datos granulares y guías. R24 · Inventario STEP, Balance y Auditoría 044.
+SITEMA · KSE 022 02, tiempos, SiBox y accesorios, TI-B12 enero 2026
+https://www.sitema.de/wp-content/uploads/Datenblaetter/EN/Sicherheitsbremsen/SITEMA-TI-B12-EN.pdf
+SITEMA · Aplicación, barras y frenado de emergencia, TI-B10E
+https://www.sitema.de/wp-content/uploads/datenblaetter/en/sicherheitsbremsen/SITEMA-TI-B10E-EN.pdf
+SITEMA · STB 022 01 y juego de montaje, TI-STB10
+https://www.sitema.de/wp-content/uploads/2024/07/SITEMA-TI-STB10-EN.pdf#page=3
+KTR · RUFLEX, apartado 5.1, ajuste y variación del par
+https://www.ktr.com/dam/jcr%3Aa9671a64-e1b2-487b-9c5c-f9932e6cf921/46010EN000000.PDF#page=18
+ACE · MA6450EUM, límites y carrera
+https://www.ace-ace.com/com/products/automation-control/industrial-shock-absorbers/ma-ml33-to-ma-ml64/ma-ml64eum/ma6450eum.html
+Steel Tube Institute · A500 Gr. C, resistencia y espesor de cálculo
+https://steeltubeinstitute.org/wp-content/uploads/2025/06/HSS_Connex_User_Notes_v2.1.pdf
+
+
+
+
+SESUVECA DEL PERÚ    |    R25    |    Aceptación funcional
+
+Los diez casos de mando son pruebas de una lógica de referencia en software. No corresponden a código de PLC instalado ni demuestran tiempos de parada. Se supone que la señal de autorización incluye el control de carga, la liberación correcta de los frenos y la protección del área. Una orden de parada queda retenida. Un rearme válido sólo permite regresar a reposo. No arranca la compuerta.
+
+El umbral propuesto de 1470 N·m se aplica al eje común. La suma del error por defecto, la subida de par durante la respuesta y el sobreimpulso mecánico debe ser ≤ 30 N·m. Registrar el pico mediante medición independiente. Ante fallo de lectura o exceso de par se debe inhibir el movimiento y el rearranque. La parada y la retención se deben verificar como funciones de seguridad del conjunto.
+
+Captura y fuerza externa.csv estudia el descenso en caso de pérdida del accionamiento. Fuerza adicional constante dirigida hacia abajo. A los 100 ms y bajo peso propio, 93,82 mm con un canal y 70,19 con dos. Si se añade la reserva estática de 1958,55 N, un solo canal llega a 136,09 mm. Para ese caso la respuesta calculada necesaria es inferior a 89,12 ms para 110 mm. El valor de 8576 N se incluye como ensayo de sensibilidad extrema y corresponde al arrastre de apertura. Se desconoce la fuerza real y su signo durante la caída. No usar ese valor como carga de caída medida. Con una carga superior a la admisible, las distancias extrapoladas carecen de garantía.
+
+La comprobación de la condición con material requiere medir o acotar la carga descendente, la torsión con un solo canal y el tiempo total. Los resultados de la caída idealizada no autorizan introducir personas bajo la hoja ni ejecutar una caída sin dispositivo de ensayo protegido.

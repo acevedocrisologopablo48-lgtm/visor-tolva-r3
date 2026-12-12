@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#f2f5f8">
     <title>Tolva de carbón | SESUVECA</title>
-    <script type="module" crossorigin src="./assets/index-DLA_TSxj.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-P5cFCod-.css">
+    <script type="module" crossorigin src="./assets/index-DRSY39dH.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BjTj0pTi.css">
   </head>
   <body>
     <a class="skip" href="#visor">Ir al visor</a>
@@ -34,7 +34,7 @@
       <section id="visor" class="console" aria-label="Visor y simulación">
         <div class="viewport-card" id="viewportCard">
           <div id="viewport" aria-label="Modelo tridimensional de la tolva y el cucharón" role="region" tabindex="0"></div>
-          <div class="viewer-title"><span class="live-dot"></span><div><strong>Vista 3D · R24</strong><small id="viewerStatus" role="status">Cargando modelo</small></div></div>
+          <div class="viewer-title"><span class="live-dot"></span><div><strong>Vista 3D · R25</strong><small id="viewerStatus" role="status">Cargando modelo</small></div></div>
           <div class="viewer-controls" role="group" aria-label="Vistas del modelo">
             <button type="button" data-camera="iso" aria-pressed="true">Isométrica</button>
             <button type="button" data-camera="front" aria-pressed="false">Frontal</button>
@@ -42,6 +42,7 @@
             <button type="button" data-camera="outlet" aria-pressed="false">Interior</button>
             <button type="button" data-camera="drive" aria-pressed="false">Transmisión</button>
             <button type="button" data-camera="frame" aria-pressed="false">Bastidor</button>
+            <button type="button" data-camera="joint" aria-pressed="false">Unión</button>
             <button type="button" data-camera="brakes" aria-pressed="false">Anticaída</button>
           </div>
           <div class="assembly-options" role="group" aria-label="Ver el montaje">
@@ -69,7 +70,7 @@
           </div>
           <div class="viewer-hint">Arrastra para girar · desplaza para acercar</div>
           <div id="viewportFallback" class="viewport-fallback" hidden>
-            <img src="./assets/model/tolva-r24.webp" alt="Tolva R24 con transmisión mecánica y cucharón">
+            <img src="./assets/model/tolva-r25.webp" alt="Tolva R25 con transmisión mecánica y cucharón">
           </div>
         </div>
 
@@ -79,7 +80,9 @@
           <select id="scenario">
             <option value="empty">Compuerta en vacío</option>
             <option value="start-rated">Arranque · 6.000 kg</option>
-            <option value="start-coal">Ensayo de arranque · 454 piedras</option>
+            <option value="brake-2">Anticaída · dos frenos</option>
+            <option value="brake-1">Anticaída · un freno</option>
+            <option value="start-coal">Referencia R22 · 454 piedras</option>
             <option value="approach">Acceso del cucharón</option>
             <option value="lot-1">Carbón · tanda 1</option>
             <option value="lot-2">Carbón · tanda 2</option>
@@ -97,11 +100,11 @@
       </section>
 
       <section class="documentation project-data" aria-labelledby="project-data-title">
-        <div class="section-heading"><h2 id="project-data-title">Datos de la R24</h2></div>
+        <div class="section-heading"><h2 id="project-data-title">Datos de la R25</h2></div>
         <dl class="project-specs">
           <div>
             <dt>Carga de cálculo</dt>
-            <dd><strong>6.000 kg</strong><span>Cucharón de 5 m³</span></dd>
+            <dd><strong>6.000 kg</strong><span>Arranque calculado · primeros 100 mm</span></dd>
           </div>
           <div>
             <dt>Compuerta vertical</dt>
@@ -116,15 +119,24 @@
             <dd><strong>Despeje verificado ≥ 50 mm</strong><span>Cucharón de 3,30 m · aproximación plana y giro de 0° a 18°</span></dd>
           </div>
         </dl>
-        <p class="commissioning">Dos frenos eléctricos y guías de rodillos. Cimentación prevista de 520 mm.</p>
+        <p class="commissioning">Altura sobre el piso 3.835 mm · Masa móvil 807 kg · Cucharón de 5 m³</p>
       </section>
 
+      <section class="documentation limits" aria-labelledby="limits-title">
+        <div class="section-heading"><h2 id="limits-title">Comprobaciones de diseño</h2></div>
+        <dl class="project-specs">
+          <div><dt>Unión superior</dt><dd><strong>Dos aletas por lado</strong><span>Placa pasante de 12,7 mm. Pendiente de calificar la soldadura en la ranura.</span></dd></div>
+          <div><dt>Par de arranque</dt><dd><strong>1.458 N·m</strong><span>Parada propuesta a 1.470 N·m. Confirmar que el eje común no supere 1.500 N·m.</span></dd></div>
+          <div><dt>Anticaída</dt><dd><strong>Dos frenos de 10 kN</strong><span>Descenso calculado de 70 mm con ambos y 94 mm con uno. Falta medir la captura.</span></dd></div>
+          <div><dt>Base independiente</dt><dd><strong>520 mm a ras del piso</strong><span>La losa de 150 a 200 mm requiere un cimiento propio para la tolva. Verificar el terreno.</span></dd></div>
+        </dl>
+      </section>
       <section id="documentos" class="documentation documents" aria-labelledby="docs-title">
         <div class="section-heading"><h2 id="docs-title">Archivos</h2></div>
         <div class="document-links">
-          <a class="outline-button" href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3/releases/download/r24-montaje/Tolva-R24-Montaje.zip">SolidWorks R24 · ZIP</a>
-          <a class="outline-button" href="./assets/documentos/verificaciones-r24.txt">Verificaciones R24 · TXT</a>
-          <a class="outline-button" href="./assets/model/tolva-r24.glb" download="Tolva-R24-Montaje.glb">Modelo 3D · GLB</a>
+          <a class="outline-button" href="https://github.com/acevedocrisologopablo48-lgtm/visor-tolva-r3/releases/download/r25-cierre/Tolva-R25.zip">SolidWorks R25 · ZIP</a>
+          <a class="outline-button" href="./assets/documentos/verificaciones-r25.txt">Verificaciones R25 · TXT</a>
+          <a class="outline-button" href="./assets/model/tolva-r25.glb" download="Tolva-R25.glb">Modelo 3D · GLB</a>
           <a class="outline-button" href="./assets/documentos/balance-descarga.csv" download>Balance de descarga R17 · CSV</a>
         </div>
       </section>
