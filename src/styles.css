@@ -204,3 +204,12 @@ h1{font-size:clamp(43px,5vw,64px)}
 .project-data .document-links a{color:#1c5281}
 @media(max-width:870px){.sheet-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:540px){.sheet-links{grid-template-columns:1fr}.project-data .document-links{gap:10px}}
+
+details.sheet-group{border-bottom:1px solid #d9e3ed}
+.sheet-group:first-of-type{margin-top:16px}
+.sheet-group summary{padding:14px 4px;color:#153b5f;font-size:15px;font-weight:650;cursor:pointer}
+.sheet-group summary::marker{color:#407caf}
+.sheet-group summary small{display:inline-block;padding:3px 8px;margin-left:7px;border-radius:5px;background:#ecf3fa;color:#24517c;font-size:12px}
+.sheet-group .sheet-links{margin:0 0 14px}
+.sheet-group .sheet-links span{white-space:nowrap}
+.sheet-group summary:hover{color:#1261a2}

@@ -1,0 +1,129 @@
+﻿Familia;Material o referencia;Formato o medida en mm;Cantidad;Unidad;Aplicación
+Tubos;ASTM A500 Gr. C;RHS 150×100×6 × 6000;3;barra;5 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;SHS 150×150×8 × 6000;4;barra;12 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;SHS 100×100×8 × 6000;1;barra;6 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;RHS 240×150×8 × 6000;1;barra;2 cortes  ·  TP-02  /  sección terminada. Verificar catálogo
+Tubos;ASTM A500 Gr. C;SHS 100×100×12 × 6000;1;barra;2 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;RHS 150×100×8 × 6000;1;barra;2 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;RHS 200×50×8 × 6000;1;barra;2 cortes  ·  TP-02  /  sección terminada. Verificar catálogo
+Tubos;ASTM A500 Gr. C;RHS 250×150×8 × 6000;2;barra;2 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;RHS 150×100×10 × 6000;1;barra;2 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;RHS 300×150×10 × 6000;2;barra;2 cortes  ·  TP-02
+Tubos;ASTM A500 Gr. C;RHS 100×80×5 × 6000;3;barra;5 cortes  ·  TP-05
+Tubos;ASTM A500 Gr. C;RHS 100×80×10 × 6000;1;barra;2 cortes  ·  TP-06
+Tubos;ASTM A500 Gr. C;SHS 140×140×10 × 6000;2;barra;4 cortes  ·  TP-10
+Tubos;ASTM A500 Gr. C;RHS 140×120×10 × 6000;2;barra;13 cortes  ·  TP-10  /  sección terminada. Verificar catálogo
+Planchas;ASTM A572 Gr. 50;6000 × 1500 × 20;3;plancha;26 reservas de corte
+Planchas;ASTM A572 Gr. 50;6000 × 1500 × 12;3;plancha;31 reservas de corte
+Planchas;PE-UHMW PE1000;2000 × 1000 × 12;12;plancha;53 reservas de corte
+Planchas;ASTM A572 Gr. 50;6000 × 2000 × 4;2;plancha;23 reservas de corte
+Planchas a medida;ASTM A572 Gr. 50;600 × 500 × 60;4;corte;R20-B-P1, R20-B-P2, R20-B-P3, R20-B-P4
+Planchas a medida;ASTM A572 Gr. 50;268 × 205 × 40;2;corte;B-D, B-I
+Planchas a medida;ASTM A572 Gr. 50;1870 × 1100 × 40;1;corte;R22-20
+Planchas a medida;ASTM A572 Gr. 50;385 × 205 × 20;2;corte;C-D, C-I  /  acabar a 19
+Planchas a medida;ASTM A572 Gr. 50;1130 × 79 × 20;2;corte;R17-H303-D, R17-H303-I  /  acabar a 19
+Planchas a medida;ASTM A572 Gr. 50;113 × 70 × 1/2 pulg.;2;corte;STB-I-02, STB-D-02
+Planchas a medida;ASTM A572 Gr. 50;123 × 113 × 1/2 pulg.;4;corte;STB-I-031, STB-I-032, STB-D-031, STB-D-032
+Planchas a medida;ASTM A572 Gr. 50;150 × 98 × 1/2 pulg.;4;corte;R22-AT-I-031, R22-AT-I-032, R22-AT-D-031, R22-AT-D-032
+Planchas a medida;ASTM A572 Gr. 50;150 × 120 × 1/2 pulg.;2;corte;R22-AT-I-02, R22-AT-D-02
+Planchas a medida;ASTM A572 Gr. 50;200 × 145 × 1/2 pulg.;4;corte;R25-AL-I1, R25-AL-I2, R25-AL-D1, R25-AL-D2
+Planchas a medida;ASTM A572 Gr. 50;330 × 100 × 1/2 pulg.;1;corte;MG-GT
+Planchas a medida;ASTM A572 Gr. 50;480 × 60 × 1/2 pulg.;2;corte;R24-AR-I, R24-AR-D
+Planchas a medida;ASTM A572 Gr. 50;490 × 201 × 1 1/4 pulg.;2;corte;R25-BS-I, R25-BS-D
+Planchas a medida;ASTM A572 Gr. 50;205 × 80 × 1/4 pulg.;2;corte;G-22, G-23   /   acabar a 6
+Planchas a medida;ASTM A572 Gr. 50;590 × 40 × 1/4 pulg.;4;corte;G-13, G-14, G-15, G-16   /   acabar a 6
+Planchas a medida;ASTM A572 Gr. 50;760 × 615 × 40;4;corte;R22-241, R22-251, R22-242, R22-252  /  acabar a 34
+Planchas a medida;ASTM A572 Gr. 50;120 × 100 × 1 pulg.;2;corte;R22-AT-I-01, R22-AT-D-01
+Planchas a medida;ASTM A572 Gr. 50;160 × 150 × 1 pulg.;2;corte;STB-I-01, STB-D-01
+Planchas a medida;ASTM A572 Gr. 50;440 × 330 × 1 pulg.;1;corte;MG-GP
+Planchas a medida;ASTM A572 Gr. 50;260 × 99 × 3;1;corte;MG-CAI2
+Planchas a medida;ASTM A572 Gr. 50;260 × 108 × 3;1;corte;MG-CAI1
+Planchas a medida;ASTM A572 Gr. 50;260 × 230 × 3;1;corte;MG-CAM
+Cajón a medida;ASTM A500 Gr. C;112 × 60 × 8 × 1042;2;ud.;R17-H110-I, R17-H110-D  /  sección final según STEP
+Cajón a medida;ASTM A572 Gr. 50;140 × 105 × 8 × 2380;2;ud.;R17-H160-I, R17-H160-D  /  sección final según STEP
+Chaveta;42CrMo4 QT;18 × 10 × 72;1;ud.;MG-K2
+Chaveta;42CrMo4 QT;20 × 10 × 75;1;ud.;MG-K1
+Chaveta;42CrMo4 QT;20 × 12 × 34;1;ud.;MG-KUI
+Chaveta;42CrMo4 QT;20 × 12 × 60;1;ud.;MG-KPI
+Chaveta;42CrMo4 QT;22 × 14 × 43;1;ud.;MG-KUD
+Chaveta;42CrMo4 QT;22 × 14 × 60;1;ud.;MG-KPS
+Piezas a medida;42CrMo4 QT;1549 × 80 × 30;2;ud.;R17-H130-I, R17-H130-D
+Piezas a medida;ASTM A572 Gr. 50;108 × 22 × 1 pulg.;1;ud.;MG-CT
+Piezas a medida;ASTM A572 Gr. 50;116 × 103 × 72;2;ud.;R17-H142-I, R17-H142-D
+Planchas a medida;ASTM A572 Gr. 50;136 × 136 × 1/2 pulg.;1;ud.;U-TAPA-ROD-D  /  terminar a 12,5 si el espesor real lo permite
+Piezas a medida;ASTM A572 Gr. 50;138 × 138 × 59;1;ud.;R18-PortaRod-D
+Piezas a medida;ASTM A572 Gr. 50;146 × 143,5 × 72;2;ud.;R22-GR-I-soporte-3, R22-GR-D-soporte-3
+Piezas a medida;ASTM A572 Gr. 50;150 × 65 × 30;2;ud.;MG-GP1, MG-GP2
+Planchas a medida;ASTM A572 Gr. 50;152 × 152 × 3/8 pulg.;1;ud.;U-TAPA-ROD-I  /  terminar a 7,5
+Piezas a medida;ASTM A572 Gr. 50;154 × 154 × 64,3;1;ud.;R18-PortaRod-I
+Piezas a medida;ASTM A572 Gr. 50;1549 × 50 × 21;2;ud.;R17-H131-I, R17-H131-D
+Piezas a medida;ASTM A572 Gr. 50;173 × 144,5 × 120;2;ud.;R22-GR-I-soporte-1, R22-GR-D-soporte-1
+Piezas a medida;ASTM A572 Gr. 50;222 × 61 × 44;4;ud.;R17-H121-I, R17-H122-I, R17-H121-D, R17-H122-D
+Piezas a medida;ASTM A572 Gr. 50;225 × 207 × 50;2;ud.;R20-GU3-D, R20-GU3-I
+Piezas a medida;ASTM A572 Gr. 50;2500 × 108,98 × 29;1;ud.;SA11
+Piezas a medida;ASTM A572 Gr. 50;2500 × 48 × 34,87;1;ud.;SA12
+Platinas;ASTM A572 Gr. 50;2 pulg. × 10 × 6000;1;barra;G-17, G-18  /  2 cortes de 2720,2. Acabar ancho a 28
+Piezas a medida;ASTM A572 Gr. 50;320 × 108 × 56,1;1;ud.;MG-PS2
+Piezas a medida;ASTM A572 Gr. 50;320 × 108 × 65,6;1;ud.;MG-PI1
+Piezas a medida;ASTM A572 Gr. 50;320 × 94 × 56,1;1;ud.;MG-PS1
+Piezas a medida;ASTM A572 Gr. 50;320 × 99 × 65,6;1;ud.;MG-PI2
+Piezas a medida;ASTM A572 Gr. 50;4520 × 108,98 × 33;1;ud.;SA21
+Piezas a medida;ASTM A572 Gr. 50;4520 × 27 × 19,62;1;ud.;SA22
+Piezas a medida;ASTM A572 Gr. 50;482 × 105 × 88,78;1;ud.;MG-TS-I
+Piezas a medida;ASTM A572 Gr. 50;482 × 218,78 × 105;1;ud.;MG-TS-D
+Piezas a medida;ASTM A572 Gr. 50;68 × 36 × 34;8;ud.;R17-H161-I, R17-H162-I, R17-H163-I, R17-H164-I, R17-H161-D, R17-H162-D, R17-H163-D, R17-H164-D
+Piezas a medida;ASTM A572 Gr. 50;70 × 54 × 53;8;ud.;RC-C1I, RC-C2I, RC-C3I, RC-C4I, RC-C1D, RC-C2D, RC-C3D, RC-C4D
+Piezas a medida;ASTM A572 Gr. 50;74 × 67,8 × 54;1;ud.;RT-AS-I
+Piezas a medida;ASTM A572 Gr. 50;75,8 × 74 × 54;1;ud.;RT-AS-D
+Piezas a medida;ASTM A572 Gr. 50;79 × 50 × 42;2;ud.;RC-EI, RC-ED
+Piezas a medida;ASTM A572 Gr. 50;80 × 44 × 42;2;ud.;RC-LI, RC-LD
+Piezas a medida;ASTM A572 Gr. 50;80 × 45 × 43;2;ud.;RC-RI, RC-RD
+Piezas a medida;ASTM A572 Gr. 50;90 × 90 × 25;4;ud.;R17-H171-I, R17-H172-I, R17-H171-D, R17-H172-D
+Piezas a medida;PE-UHMW;106 × 45 × 13,8;4;ud.;R22-GR-I-patin-respaldo, R22-GR-D-patin-respaldo, R22-GR-I-patin-posterior, R22-GR-D-patin-posterior
+Redondo;42CrMo4 QT;Ø110 × 1500;1;tramo;M16-2, R22-01
+Torneado;42CrMo4 QT;Ø94 × 10;2;ud.;M16-3, R22-02  /  cotas finales
+Torneado;42CrMo4 QT;Ø94 × 17,5;1;ud.;M16-5  /  cotas finales
+Torneado;42CrMo4 QT;Ø94 × 6,5;1;ud.;M16-4  /  cotas finales
+Torneado;ASTM A572 Gr. 50;Ø48 × 70;2;ud.;R22-AT-I-06, R22-AT-D-06  /  cotas finales
+Tubo para eje;42CrMo4 QT;Ø127 × 12,7 × 3486;1;ud.;M16-1
+Árbol torneado;42CrMo4 QT;Ø70 × 420;1;ud.;R22-07I
+Árbol torneado;42CrMo4 QT;Ø80 × 426;1;ud.;R22-07S
+Accionamiento;SEW K87 con BE5;2,2 kW · i 126,91;1;juego;Motorreductor con variador
+Accionamiento;KTR RUFLEX 5 / ROTEX 90;Limitador y acople;1;juego;Árbol motor
+Accionamiento;Acople superior;Ø75 / Ø80. Luz entre puntas 12;1;juego;Eje común
+Accionamiento;Cadena ANSI 80-2;104 pasos × 25,4;1;juego;Dúplex
+Accionamiento;Piñón Z19 80-2;Ø70;1;juego;Motriz
+Accionamiento;Rueda Z45 80-2;Ø80;1;juego;Conducida
+Accionamiento;Tensor para 80-2;Zapatas y soportes de tensor;2;juego;Uno por ramal, sin las ménsulas MG-TS
+Accionamiento;Chumacera;Ø70;2;juego;Inferior
+Accionamiento;Chumacera;Ø80;2;juego;Superior
+Accionamiento;ATLANTA 24 89 420;m8 Z20 · Ø85 H6;2;juego;Piñón de cremallera
+Accionamiento;ATLANTA 80 80 125;Disco de contracción;2;juego;Sincronismo
+Accionamiento;ATLANTA HPR 28 81 205;m8 · longitud útil 1130;2;juego;Cremallera
+Accionamiento;SKF 32017 X/DF;Apoyo fijo;1;juego;Izquierdo
+Accionamiento;SKF NKI 85/36;Apoyo libre;1;juego;Derecho
+Accionamiento;SKF KRE 52 PPA;Ø52;8;juego;Carros
+Accionamiento;SITEMA KSE 022 02 / STB 022 01;Barra Ø22 × 1619,5;2;juego;Anticaída
+Accionamiento;ACE MA6450EUM;Con fijaciones;2;juego;Tope
+Accionamiento;Medición de par;Con registro de pico y parada;1;juego;Eje común. Instrumentación fuera del CAD
+Fijaciones;Buje de hombro 316;M6 · FA-14;24;ud.;
+Fijaciones;Buje de hombro 316;M8 · FA-14;403;ud.;
+Fijaciones;ISO 10642 clase 8.8;M6 × 35;24;ud.;
+Fijaciones;ISO 10642 clase 8.8;M8 × 40;175;ud.;
+Fijaciones;ISO 10642 clase 8.8;M8 × 50;228;ud.;
+Fijaciones;Tuerca ISO 7040 + arandela ISO 7089;M6;24;juego;
+Fijaciones;Tuerca ISO 7040 + arandela ISO 7089;M8;403;juego;
+Fijaciones;Tornillo de guía con arandela 10.9;M16 × 55;12;juego;
+Fijaciones;Tornillo de cremallera con arandela 10.9;M16 × 50;10;juego;
+Fijaciones;Tornillo de guarda con arandela;M12 × 20;18;juego;
+Fijaciones;Retención axial;M16 × 30;1;ud.;
+Fijaciones;Tapas de rodamientos;M6 × 20;8;ud.;
+Fijaciones;Tornillo de patín;M6;8;ud.;
+Fijaciones;Fijación de freno;M6 × 40;12;ud.;
+Fijaciones;Suspensión;M8;16;ud.;
+Fijaciones;Fijación de motor y chumaceras;M20;12;juego;
+Fijaciones;Tapas de cadena;M6;6;ud.;
+Fijaciones;Guarda de acople y cadena;M8;8;juego;
+Fijaciones;Fijación de tensores;M10;4;ud.;
+Fijaciones;Varilla 8.8 + arandela y tuerca;M16 × 260;16;juego;TP-07
+Fijaciones;Varilla 8.8 + arandela y tuerca;M20 × 260;4;juego;TP-07
