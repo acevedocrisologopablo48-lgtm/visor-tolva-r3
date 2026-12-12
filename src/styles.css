@@ -190,3 +190,17 @@ h1{font-size:clamp(43px,5vw,64px)}
 .viewer-title{background:#f7fbffed;border:1px solid #cbddec;border-radius:8px;padding:6px 9px}
 @media(min-width:901px) and (max-width:1150px){.viewer-controls{top:auto;bottom:52px;right:auto;left:10px}.viewer-controls button{font-size:11px;padding:5px 4px}}
 @media(max-width:740px){.viewer-controls{max-width:calc(100% - 20px);flex-wrap:wrap}}
+
+#documentos{scroll-margin-top:24px;margin-bottom:20px}
+#documentos .section-heading{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+#documentos .section-heading>span{color:#536c81;font-size:13px}
+#documentos .book{background:#0d3c69;color:white;border-color:#0d3c69}
+#documentos .book:hover{background:#164f86}
+.sheet-links{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 28px;margin-top:17px}
+.sheet-links a{display:flex;align-items:center;gap:12px;color:#163a5b;padding:11px 2px;border-bottom:1px solid #dce5ee;text-decoration:none;font-size:14px}
+.sheet-links span{font-size:12px;color:#53718c;font-variant-numeric:tabular-nums}
+.sheet-links a:hover{color:#1261a2;background:#eef5fc}
+.project-data .document-links{gap:20px;font-size:13px;margin:14px 0 25px}
+.project-data .document-links a{color:#1c5281}
+@media(max-width:870px){.sheet-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.sheet-links{grid-template-columns:1fr}.project-data .document-links{gap:10px}}
