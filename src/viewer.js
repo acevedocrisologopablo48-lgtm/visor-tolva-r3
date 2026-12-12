@@ -27,7 +27,7 @@ const assemblyOffsets = {
   44:[.68,.57,.24], 45:[.68,.31,.74], 46:[1.1,.2,.79],
   47:[.50,.18,.42], 48:[.03,-.17,0], 49:[0,-.75,0],
   50:[1.10,.28,.79], 51:[0,-.75,0],
-  52:[1.03,.23,.22], 53:[.60,.30,-.30],
+  52:[1.03,.23,.22], 53:[.60,.30,-.30], 56:[.72,.06,.54],
 };
 
 function separationVector({module, section, side}) {
@@ -153,7 +153,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r22.glb?v=tensores','cucharon-r20-00.glb','carbon.glb']
+    models = await Promise.all(['tolva-r23.glb','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);

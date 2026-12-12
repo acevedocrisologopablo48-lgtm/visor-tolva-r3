@@ -1,4 +1,4 @@
-"""Exporta la tolva R22 desde el expediente local y separa los órganos móviles."""
+"""Exporta la tolva R22 o R23 desde el expediente local y separa los órganos móviles."""
 
 import argparse
 import csv
@@ -15,7 +15,8 @@ base_exporter = import_module("exportar-visor")
 def base_modules(model, cad, r21, r20):
     data = json.loads((r21 / "Ingenieria/piezas.json").read_text(encoding="utf-8-sig"))
     tank_bounds = [piece["bounds"] for piece in data.values() if piece.get("group") == "Cuba"]
-    with (cad / "R22_Native.tsv").open(encoding="utf-8-sig", newline="") as source:
+    table = "R23_Native.tsv" if (cad / "R23_Native.tsv").exists() else "R22_Native.tsv"
+    with (cad / table).open(encoding="utf-8-sig", newline="") as source:
         modules = list(csv.reader(source, delimiter="\t"))
     for name, _, _, role, *_ in modules:
         number = int(name.split("_")[1])
@@ -99,14 +100,23 @@ def mechanical_modules(model, mechanical, integrated=False, audited=False):
         print(label, flush=True)
 
 
+def updated_modules(model, folder, numbers):
+    for n in numbers:
+        path = next(folder.glob(f"R23_{n:03d}_*.step"))
+        for _,side,vertices,triangles in base_exporter.meshes(path,.50,18):
+            label = ("Brazo y respaldo" if n == 18 else "Freno y fijaciones") + (" izquierdo" if side < 0 else " derecho")
+            model.add(label,"moving",vertices,triangles,"transmision" if n==18 else "freno",module=n,side=side)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("expediente", type=Path)
     args = parser.parse_args()
     source = args.expediente.resolve()
     origin = source.parent / "tolva-r22-mecanica"
-    audited = source.name=="tolva-r22-auditoria"
-    integrated = source.name in ("tolva-r22-motorreductor","tolva-r22-auditoria")
+    simplified = source.name=="tolva-r23-simplificada"
+    audited = simplified or source.name=="tolva-r22-auditoria"
+    integrated = simplified or source.name in ("tolva-r22-motorreductor","tolva-r22-auditoria")
     closure = source.name=="tolva-r22-cierre" or integrated
     sys.path.insert(0, str(origin / "Fuentes" if closure else source / "Fuentes"))
     import maqueta_accionamiento as mechanical
@@ -116,7 +126,7 @@ def main():
         from integrar_motorreductor import geometry as drive_geometry
         drive_geometry()
         if audited:
-            sys.path.insert(0, str(source / "Ingenieria"))
+            sys.path.insert(0, str(source.parent / "tolva-r22-auditoria/Ingenieria"))
             from tensores_r22 import install
             install()
 
@@ -129,7 +139,12 @@ def main():
         from integrar_cierre import collect, MODULES
 
         additions,_ = collect()
+        if simplified:
+            # El brazo de cada freno ya forma parte de la chapa continua del módulo 18.
+            additions = [p for p in additions if not (p.code.startswith("R22-AC-") and p.code.split("-")[-1] in {"061","062","07","08","09"})]
         base_exporter.COLORS.update(freno="#c68029", concreto="#93a1aa")
+        if simplified:
+            updated_modules(model, source / "CAD/STEP_modulos", [45])
         for spec in MODULES:
             for side in (-1,0,1):
                 side_pieces = []
@@ -148,7 +163,7 @@ def main():
                 finish = {45:"freno",46:"freno",49:"concreto",51:"concreto"}.get(spec.number,"transmision")
                 model.add(spec.label.replace("_"," "),spec.role,vertices,triangles,finish,
                           module=spec.number,side=side)
-    output = Path(__file__).resolve().parents[1] / "public/assets/model/tolva-r22.glb"
+    output = Path(__file__).resolve().parents[1] / "public/assets/model" / ("tolva-r23.glb" if simplified else "tolva-r22.glb")
     model.write(output)
 
 
