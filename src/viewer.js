@@ -62,6 +62,7 @@ const poses = {
   outlet: {direction:[3.4,8.0,6.3], target:[0,1.77,.27], distance:11.9},
   drive: {direction:[8,2.1,4.0], target:[2.67,1.83,.70], distance:5.1},
   frame: {direction:[-7,2,-7], target:[0,1.05,-.62], distance:10.2},
+  joint: {direction:[-1.3,3.2,8], target:[-1.57,2.10,.45], distance:.89},
   brakes: {direction:[-8,1.3,-1.5], target:[-1.91,2.46,.51], distance:3.8},
 };
 
@@ -81,7 +82,7 @@ export async function createViewer(parent) {
   const controls = new OrbitControls(camera,renderer.domElement);
   controls.enableDamping = true;
   controls.dampingFactor = .08;
-  controls.minDistance = 2.55;
+  controls.minDistance = .45;
   controls.maxDistance = 25;
   controls.maxPolarAngle = Math.PI * .51;
   controls.zoomSpeed = .90;
@@ -127,6 +128,10 @@ export async function createViewer(parent) {
     preset=name;
     const direction = new THREE.Vector3(...cfg.direction).normalize();
     const target=exploded ? explodedBounds.getCenter(new THREE.Vector3()) : new THREE.Vector3(...cfg.target);
+    if(name==='joint' && !exploded) {
+      jointOffset=gates[0]?.position.y || 0;
+      target.y+=jointOffset;
+    }
     const aspectFactor=camera.aspect<1.16 ? Math.min(1.65,1.16/camera.aspect) : 1;
     const distance=exploded ? fitDistance(explodedBounds,target,direction,camera) : cfg.distance*aspectFactor;
     controls.maxDistance=Math.max(25,distance*1.3);
@@ -153,7 +158,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r24.glb','cucharon-r20-00.glb','carbon.glb']
+    models = await Promise.all(['tolva-r25.glb','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);
@@ -271,8 +276,14 @@ export async function createViewer(parent) {
     receiver.position.set(0,-lowest,pivot.z+advanceM);
   }
 
+  let jointOffset = 0;
   function update(state) {
     const travel=state.travelMm/1000;
+    if (preset === 'joint' && !exploded && !moving) {
+      controls.target.y+=travel-jointOffset;
+      camera.position.y+=travel-jointOffset;
+      jointOffset=travel;
+    }
     const theta=travel/.080;
     gates.forEach(gate=>{gate.position.y=travel;});
     bufferTips.forEach(tip=>{tip.position.y=Math.min(.0486,travel);});

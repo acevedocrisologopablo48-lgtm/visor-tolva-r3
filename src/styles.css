@@ -184,3 +184,9 @@ h1{font-size:clamp(43px,5vw,64px)}
 #assemblyPanel output,#assemblyPanel small{display:block;font-size:13px;color:#183958;font-weight:700}
 #assemblyPanel small{font-size:11px;color:#435d74;font-weight:450}
 @media(max-width:520px){.assembly-options{max-width:calc(100% - 22px)}.assembly-buttons{gap:1px;flex-wrap:wrap}.assembly-buttons button{padding:5px 4px;font-size:11px}}
+
+@media(min-width:901px) and (max-width:1400px){.viewer-controls button{padding:5px 5px;font-size:12px}}
+@media(max-width:490px){.viewer-controls{gap:1px}.viewer-controls button{padding:4px 5px;font-size:11px}.project-specs strong{font-size:16px}}
+.viewer-title{background:#f7fbffed;border:1px solid #cbddec;border-radius:8px;padding:6px 9px}
+@media(min-width:901px) and (max-width:1150px){.viewer-controls{top:auto;bottom:52px;right:auto;left:10px}.viewer-controls button{font-size:11px;padding:5px 4px}}
+@media(max-width:740px){.viewer-controls{max-width:calc(100% - 20px);flex-wrap:wrap}}

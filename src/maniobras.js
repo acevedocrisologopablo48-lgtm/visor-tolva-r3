@@ -32,7 +32,7 @@ export function emptySample(requestedTime) {
 }
 
 export async function loadCoalStart(nominal = false) {
-  const name = nominal ? 'arranque-nominal-r22.json' : 'arranque-r22.json';
+  const name = nominal ? 'arranque-nominal-r25.json' : 'arranque-r22.json';
   const response = await fetch(new URL('assets/documentos/' + name, document.baseURI));
   if (!response.ok) throw new Error('Arranque con carbón no disponible');
   const test = await response.json();
@@ -51,7 +51,7 @@ export async function loadCoalStart(nominal = false) {
       }
     }
     return {time, duration, phase: time === 0 ? 'Cerrada' : time === duration ? 'Fin del recorrido' : 'Arranque',
-      travelMm, angle: 0, advanceM: 0, coalStart: test, grains};
+      travelMm, angle: 0, advanceM: 0, coalStart: test, torqueNm: nominal ? (time < RAMP ? test.peakTorqueKnM*1000 : test.constantNm) : undefined, grains};
   }, {footnote: test.note});
 }
 
@@ -95,5 +95,18 @@ export async function loadLot(lot) {
     const phase = time === 0 ? 'Cerrada' : detail.phase;
     return {time, duration, phase, travelMm, angle: bucketAngle, advanceM: 0, grains,
       initialKg, bucketKg: detail.bucketKg, hopperKg: detail.hopperKg};
+  };
+}
+
+// Suelta desde media carrera en descenso. Reloj a escala 1:20. Fuerza mínima en barra seca.
+export function brakeSample(channels) {
+  const g=9.80665, v0=.04525, free=.1*v0+.005*g+.0025, v=Math.sqrt(v0*v0+2*g*free);
+  const onset=(v-v0)/g, decel=channels*20000/820-g, duration=onset+v/decel;
+  return elapsed=>{
+    const time=clamp(elapsed/20,0,duration);
+    const dt=Math.max(0,time-onset);
+    const dropMm=1000*(time<onset ? v0*time+.5*g*time*time : free+v*dt-.5*decel*dt*dt);
+    return {time:time*20, duration:20*duration, phase:time>=duration?'Detenida':time<onset?'Descenso libre':'Frenando',
+      dropMm, channels, elapsedMs:time*1000, angle:0,advanceM:0,travelMm:509.5-dropMm};
   };
 }

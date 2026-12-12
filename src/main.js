@@ -1,6 +1,6 @@
 import './styles.css';
 import { createViewer } from './viewer.js';
-import { approachSample, BUCKET_SWEEP_MM, BUCKET_WIDTH_M, emptySample, loadCoalStart, loadLot, STROKE_MM } from './maniobras.js';
+import { brakeSample, approachSample, BUCKET_SWEEP_MM, BUCKET_WIDTH_M, emptySample, loadCoalStart, loadLot, STROKE_MM } from './maniobras.js';
 
 const ui = Object.fromEntries([
   'viewport', 'viewportCard', 'viewerStatus', 'viewportFallback', 'edges', 'cut', 'fullscreen', 'copyLink',
@@ -10,7 +10,7 @@ const ui = Object.fromEntries([
   'explode', 'hideGuards', 'foundation', 'explodePanel', 'separation', 'separationValue',
 ].map(id => [id, document.getElementById(id)]));
 const numbers = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
-const seconds = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1});
+const seconds = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 1, maximumFractionDigits: 1,useGrouping:'always'});
 const metres = new Intl.NumberFormat('es-ES', {minimumFractionDigits: 2, maximumFractionDigits: 2});
 
 const lots = new Map();
@@ -36,12 +36,12 @@ function update() {
   lastState = state;
   ui.seek.max = state.duration;
   ui.seek.value = state.time;
-  ui.clock.textContent = seconds.format(state.time) + ' / ' + seconds.format(state.duration) + ' s';
+  ui.clock.textContent = state.channels ? Math.round(state.elapsedMs)+' ms · ×0,05' : seconds.format(state.time) + ' / ' + seconds.format(state.duration) + ' s';
   ui.phase.textContent = state.phase.charAt(0).toUpperCase() + state.phase.slice(1);
   const approach = selection === 'approach';
-  const meter = Math.round(approach ? state.angle : state.travelMm);
-  const max = approach ? 18 : STROKE_MM;
-  const meterName = approach ? 'Giro del cucharón' : 'Carrera de la compuerta';
+  const meter = Math.round(state.channels ? state.dropMm : approach ? state.angle : state.travelMm);
+  const max = state.channels ? 110 : approach ? 18 : STROKE_MM;
+  const meterName = state.channels ? 'Descenso de la hoja' : approach ? 'Giro del cucharón' : 'Carrera de la compuerta';
   ui.meterLabel.textContent = meterName;
   ui.openingGauge.setAttribute('aria-label', meterName);
   ui.openingGauge.setAttribute('aria-valuemax', String(max));
@@ -49,11 +49,13 @@ function update() {
   ui.openingGauge.style.setProperty('--progress', (meter / max * 180) + 'deg');
   ui.openingValue.textContent = numbers.format(meter) + (approach ? '°' : ' mm');
   const kg = weight => numbers.format(weight) + ' kg';
-  const readings = approach
+  const readings = state.channels
+    ? [['Frenos activos', String(state.channels)+' de 2'], ['Descenso', metres.format(state.dropMm)+' mm']]
+    : approach
     ? [['Ancho del cucharón', metres.format(BUCKET_WIDTH_M) + ' m'], ['Holgura', '≥' + BUCKET_SWEEP_MM + ' mm']]
     : state.coalStart
       ? [[state.coalStart.loadLabel ?? 'Carga simulada', kg(state.coalStart.massKg)],
-        ['Pico de par estimado', metres.format(state.coalStart.peakTorqueKnM) + ' kN·m']]
+        state.torqueNm !== undefined ? ['Par calculado',seconds.format(state.torqueNm)+' N·m'] : ['Pico de par R22', metres.format(state.coalStart.peakTorqueKnM) + ' kN·m']]
       : state.grains
         ? [['Carga de la tanda', kg(state.initialKg)], ['En el cucharón', kg(state.bucketKg)]]
         : [['Velocidad del motor', numbers.format(state.motorRpm) + ' rpm'], ['Velocidad de la hoja', seconds.format(state.speedMmS) + ' mm/s']];
@@ -94,6 +96,17 @@ async function choose() {
   ui.scenarioFootnote.textContent = active === 'approach' ? 'El giro empieza en la posición de recepción.'
     : active === 'empty' ? 'Carrera en vacío con rampas de 1,5 s.' : 'Descarga granular R17 · reproducción del ensayo original.';
   if (active === 'empty') sampler = emptySample;
+  else if (active.startsWith('brake-')) {
+    sampler=brakeSample(+active.at(-1));
+    ui.scenarioFootnote.textContent='Cálculo a cámara lenta · 820 kg, respuesta de 100 ms y juego de 2,5 mm. Sólo peso propio. Sin ensayo de captura.';
+    if (viewer) {
+      setGuardsHidden(true);
+      ui.cut.checked=false;
+      viewer.setCut(false);
+      viewer.setCamera('brakes');
+      highlight('brakes');
+    }
+  }
   else if (active === 'approach') sampler = approachSample;
   else {
     const startup = active.startsWith('start-');
@@ -106,7 +119,7 @@ async function choose() {
       const result = await (startup ? starts.get(active) : lots.get(id));
       if (active !== selection) return;
       sampler = result;
-      if (startup) ui.scenarioFootnote.textContent = result.footnote;
+      if (startup) ui.scenarioFootnote.textContent = active==='start-coal' ? 'Reproducción del ensayo R22 con la masa y el par de esa versión.' : result.footnote;
     } catch (error) {
       if (startup) starts.delete(active);
       else lots.delete(id);
@@ -144,7 +157,7 @@ function highlight(name) {
   cameras.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.camera === name)));
 }
 cameras.forEach(button => button.addEventListener('click', () => {
-  if (!assemblyStage && ['drive','brakes'].includes(button.dataset.camera) && viewer) {
+  if (!assemblyStage && ['drive','brakes','joint'].includes(button.dataset.camera) && viewer) {
     setGuardsHidden(true);
     ui.cut.checked = false;
     viewer.setCut(false);
