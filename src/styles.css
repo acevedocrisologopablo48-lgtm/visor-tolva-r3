@@ -177,3 +177,10 @@ h1{font-size:clamp(43px,5vw,64px)}
 .documents{margin-bottom:35px}
 @media (max-width:900px){.project-specs{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:490px){.brand img{width:107px;height:32px}.document-links .outline-button{min-height:37px;font-size:13px}.assembly-options{top:53px;left:11px}.assembly-buttons button{padding:4px 7px;font-size:12px}}
+
+#assemblyPanel:not([hidden]){display:grid;grid-template-columns:32px 1fr 32px;gap:6px;align-items:center;padding:6px;border-top:1px solid #c5d6e3;text-align:center}
+#assemblyPanel button{border:1px solid #c5d6e3;border-radius:6px;background:#fff;font-size:21px;color:#17466c}
+#assemblyPanel button:disabled{opacity:.4}
+#assemblyPanel output,#assemblyPanel small{display:block;font-size:13px;color:#183958;font-weight:700}
+#assemblyPanel small{font-size:11px;color:#435d74;font-weight:450}
+@media(max-width:520px){.assembly-options{max-width:calc(100% - 22px)}.assembly-buttons{gap:1px;flex-wrap:wrap}.assembly-buttons button{padding:5px 4px;font-size:11px}}

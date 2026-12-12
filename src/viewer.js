@@ -153,7 +153,7 @@ export async function createViewer(parent) {
   const loader = new GLTFLoader();
   let models;
   try {
-    models = await Promise.all(['tolva-r23.glb','cucharon-r20-00.glb','carbon.glb']
+    models = await Promise.all(['tolva-r24.glb','cucharon-r20-00.glb','carbon.glb']
       .map(name=>loader.loadAsync(relativeAsset(name))));
   } catch(error) {
     renderer.setAnimationLoop(null);
@@ -227,7 +227,7 @@ export async function createViewer(parent) {
   hopper.add(chain.group);
   chain.group.userData.module=38;
   const parts = [...hopper.children].map(mesh=>{
-    const offset = separationVector(mesh.userData);
+    const offset = separationVector(mesh.userData.cover ? {...mesh.userData,module:42} : mesh.userData);
     const bounds = new THREE.Box3().setFromObject(mesh);
     if (mesh.userData.role==='moving') bounds.max.y+=STROKE_MM/1000;
     if (mesh.userData.role==='rotating') bounds.expandByScalar(.055);
@@ -237,7 +237,12 @@ export async function createViewer(parent) {
     hopper.add(carrier);
     carrier.add(mesh);
     if (foundation) carrier.visible = false;
-    return {carrier, offset, foundation, guard:[27,28,42,43].includes(mesh.userData.module)};
+    const id = mesh.userData.module;
+    const guard = Boolean(mesh.userData.cover) || [27,28,42,43].includes(id);
+    const stage = guard ? 6 : [31,35,48,49,51].includes(id) ? 1
+      : [1,2,36,41].includes(id) ? 2 : [3,29,32,33,34].includes(id) ? 3
+      : [4,5,6,7,8,18,21,22,44,45,46,47,50].includes(id) ? 4 : 5;
+    return {carrier, offset, foundation, guard, stage};
   });
   const stone=coal.getObjectByProperty('isMesh',true);
   if(gates.length===0||transmission.length===0||!stone) {
@@ -331,6 +336,16 @@ export async function createViewer(parent) {
     setCamera(preset);
   }
 
+  function showAssembly(stage, showGuards, showBase) {
+    receiver.visible = !stage;
+    shadowFloor.visible = !stage;
+    if (stage && bed) bed.visible=false;
+    if (stage && nominalFill) nominalFill.visible=false;
+    for (const part of parts) {
+      part.carrier.visible = stage ? part.stage <= stage :
+        part.guard ? showGuards : part.foundation ? showBase : true;
+    }
+  }
   function setGuards(visible) {
     for (const {carrier,guard} of parts) if (guard) carrier.visible=visible;
   }
@@ -339,5 +354,5 @@ export async function createViewer(parent) {
     for (const {carrier,foundation} of parts) if (foundation) carrier.visible=visible;
   }
 
-  return {update,setCamera,setCut,setEdges,setExplosion,setGuards,setFoundation,resize:adjust};
+  return {update,setCamera,setCut,setEdges,setExplosion,setGuards,setFoundation,showAssembly,resize:adjust};
 }

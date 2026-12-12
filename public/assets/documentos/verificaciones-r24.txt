@@ -1,0 +1,37 @@
+SESUVECA DEL PERÚ   |   TOLVA DE CARBÓN   |   R24
+Montaje y comprobaciones geométricas    12.12.2026
+
+Abrir SolidWorks/Tolva_R24_Master.SLDASM. Media y Abierta son las otras posiciones. Mantener los componentes juntos en la carpeta SolidWorks. Las poses tienen los módulos fijos y representan posiciones discretas de la compuerta.
+
+CAMBIOS FRENTE A R23
+• Los pies de las guardas llegan al apoyo. Se eliminan las dos calzas pequeñas y se unifican los cuatro tornillos inferiores de acceso.
+• Se invierten los pernos de la bancada. La cabeza entra por abajo sin chocar con el motor. La tapa frontal de cadena tiene 1 mm libre por borde y las dos tapas laterales superiores dejan 2 mm bajo el techo.
+• Dos brazos continuos sustituyen los dos travesaños cortos superiores. Cada cremallera dispone de un segundo apoyo con un nervio longitudinal.
+• La brida de suspensión queda bajo el asiento, con ocho M8 por lado. Se conservan la compuerta, el motorreductor, los dos tensores, la cadena #80 dúplex y las guardas.
+• Se eliminan dos calzas y se incorporan dos nervios. Se explicitan 16 tornillos y dos tuercas de ajuste que el modelo anterior omitía o representaba junto con la brida. La variación de masa geométrica es +18,46 kg. La masa móvil estimada es 898,71 kg.
+
+SOLIDWORKS    Posición        Módulos fijados    Interferencias imprevistas
+Cerrada             0 mm             48/48                     0
+Media           509,5 mm             48/48                     0
+Abierta         1.019 mm             48/48                     0
+
+Los 90, 88 y 90 solapes de la banda continua de cadena con el dentado simplificado se conservan en el CSV. El modelo no reproduce la articulación física de cada rodillo. Ambos acoples presentan 0,00 mm de descentramiento radial y 0,00° de desviación angular. Separación de extremos inferior 80 mm y superior 12 mm. Entre ejes de piñones 905,32 mm.
+
+ACCESO Y MONTAJE
+Cucharón de referencia de 3.300 mm centrado. En 512 posiciones de avance y giro de 0 a 18° se verifica una separación mínima de 50 mm en la trayectoria estudiada, con 2.318 cajas de sólidos y margen entre muestras. Quedan fuera los brazos del cargador, el descentrado lateral y los desniveles del patio.
+Se revisaron el barrido de los dos brazos superiores y los dos nervios frente a los obstáculos de referencia, la entrada de los cuatro M20, el espacio de la llave inferior y el acceso axial a cuatro M8 de guardas y dieciséis M8 de suspensión. Los 32 controles geométricos no detectaron invasiones. No incluyen el giro completo de una llave exterior ni mangueras, cables y tolerancias de componentes suministrados.
+El visor muestra el montaje por grupos. Las escenas de carbón reproducen datos previos. La comprobación de esta versión cubre el montaje y el movimiento geométrico.
+
+DECISIONES ANTES DE FABRICAR
+1. Unión superior al montante de la hoja. Con par de 1.500 N·m, ángulo supuesto de 20° y 65 % en un lado, la comparación elástica del cordón ideal de 6 mm da 250 MPa frente a una referencia de 220,5 MPa. Con 8 mm baja a 188 MPa. Si una sola cremallera toma todo el par, sube a 289 MPa. El borde trasero sólo tiene 9 mm nominales y la pared receptora es de 8 mm. No liberar el cordón por esta comparación. Verificar reparto, pared, fatiga, grupo de soldaduras y procedimiento, con las cargas de proyecto. Ver Uniones.json.
+2. Confirmar en sitio los 20 anclajes y la cimentación de diseño de 520 mm. No trasladar esas comprobaciones a una losa de 150–200 mm. Verificar espesor, armadura, resistencia, terreno y planos de implantación.
+3. Confirmar las referencias y dimensiones del suministro. Antes de puesta en marcha, comprobar los frenos y medir el par con un procedimiento de ensayo protegido. Con 900 kg móviles y 6.000 kg de carbón se estiman 1.490 N·m. El margen de unos 10 N·m depende del arrastre supuesto y de la regulación de las guías. El corte se mantiene en 1.500 N·m.
+4. El inventario usa masas geométricas y envolventes de equipos. Las siete piezas multicuerpo modificadas conservan la especificación en propiedades. SolidWorks no confirmó sus tarjetas de material. Verificar la calidad del acero en la orden de compra. Los DXF se refieren únicamente a los perfiles indicados en Taller.
+
+REFERENCIAS
+SITEMA STB, dimensiones y montaje de la suspensión
+https://www.sitema.de/wp-content/uploads/datenblaetter/en/zubehoer/SITEMA-TI-STB10-EN.pdf
+SITEMA KSE, freno eléctrico
+https://www.sitema.de/wp-content/uploads/Datenblaetter/EN/Sicherheitsbremsen/SITEMA-TI-B12-EN.pdf
+AISC 360-16, capítulo J. Comparación preliminar del metal de aporte, 0,75 × 0,60 × 490 MPa. No sustituye la verificación de la unión.
+https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary_june-2018.pdf

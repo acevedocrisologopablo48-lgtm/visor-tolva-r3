@@ -6,6 +6,7 @@ const ui = Object.fromEntries([
   'viewport', 'viewportCard', 'viewerStatus', 'viewportFallback', 'edges', 'cut', 'fullscreen', 'copyLink',
   'scenario', 'phase', 'clock', 'seek', 'play', 'reset', 'telemetry', 'scenarioFootnote',
   'openingGauge', 'openingValue', 'meterLabel',
+  'assembly', 'assemblyPanel', 'backStep', 'nextStep', 'assemblyStep', 'assemblyLabel',
   'explode', 'hideGuards', 'foundation', 'explodePanel', 'separation', 'separationValue',
 ].map(id => [id, document.getElementById(id)]));
 const numbers = new Intl.NumberFormat('es-ES', {maximumFractionDigits: 0, useGrouping: 'always'});
@@ -25,6 +26,7 @@ const readouts = Array.from({length: 2}, () => {
 
 let viewer, sampler, lastState;
 let selection = 'empty', elapsed = 0, previousTime = 0, playback = 0;
+let assemblyStage = 0;
 let exploded = false, guardsHidden = false, restoreCut = false;
 ui.scenario.value = selection;
 
@@ -70,8 +72,8 @@ function stop() {
 }
 
 function syncPlaybackControls() {
-  ui.scenario.disabled = exploded;
-  ui.play.disabled = ui.seek.disabled = ui.reset.disabled = exploded || !sampler;
+  ui.scenario.disabled = exploded || !!assemblyStage;
+  ui.play.disabled = ui.seek.disabled = ui.reset.disabled = exploded || !!assemblyStage || !sampler;
 }
 
 function step(now) {
@@ -142,7 +144,7 @@ function highlight(name) {
   cameras.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.camera === name)));
 }
 cameras.forEach(button => button.addEventListener('click', () => {
-  if (['drive','brakes'].includes(button.dataset.camera) && viewer) {
+  if (!assemblyStage && ['drive','brakes'].includes(button.dataset.camera) && viewer) {
     setGuardsHidden(true);
     ui.cut.checked = false;
     viewer.setCut(false);
@@ -163,8 +165,47 @@ function setSeparation() {
   viewer.setExplosion(exploded, amount/100);
 }
 
+const assemblySteps = [
+  ['Cimentación', 'Anclajes y nivelación'],
+  ['Estructura y cuba', 'Montantes, riostras y torre'],
+  ['Revestimiento', 'Planchas interiores y fijaciones'],
+  ['Compuerta', 'Guías, cremalleras y frenos'],
+  ['Transmisión', 'Ejes, motorreductor y cadena'],
+  ['Guardas', 'Cubiertas y tapas de acceso']
+];
+function showStage(number) {
+  stop();
+  assemblyStage = number;
+  const active = number > 0;
+  ui.assemblyPanel.hidden = !active;
+  ui.assembly.setAttribute('aria-pressed', String(active));
+  ui.explode.disabled = ui.hideGuards.disabled = ui.foundation.disabled = active;
+  ui.backStep.disabled = number <= 1;
+  ui.nextStep.disabled = number >= assemblySteps.length;
+  if (active) {
+    const [title,detail] = assemblySteps[number - 1];
+    ui.assemblyStep.value = number + '/6 · ' + title;
+    ui.assemblyLabel.textContent = detail;
+    viewer.update(emptySample(0));
+  }
+  viewer.showAssembly(number,!guardsHidden,ui.foundation.getAttribute('aria-pressed')==='true');
+  syncPlaybackControls();
+  if (!active) update();
+}
+ui.assembly.addEventListener('click', () => {
+  if (!assemblyStage) {
+    ui.cut.checked = false;
+    viewer.setCut(false);
+    viewer.setCamera('iso');
+    highlight('iso');
+  }
+  showStage(assemblyStage ? 0 : 1);
+});
+ui.backStep.addEventListener('click', () => showStage(assemblyStage-1));
+ui.nextStep.addEventListener('click', () => showStage(assemblyStage+1));
 ui.explode.addEventListener('click', () => {
   exploded = !exploded;
+  ui.assembly.disabled = exploded;
   stop();
   ui.explode.setAttribute('aria-pressed', String(exploded));
   ui.explodePanel.hidden = !exploded;
@@ -220,7 +261,7 @@ try {
   viewer = await createViewer(ui.viewport);
   viewer.setEdges(ui.edges.checked);
   viewer.setCut(ui.cut.checked);
-  ui.explode.disabled = ui.hideGuards.disabled = ui.foundation.disabled = false;
+  ui.assembly.disabled = ui.explode.disabled = ui.hideGuards.disabled = ui.foundation.disabled = false;
   ui.viewportCard.dataset.ready = 'true';
   ui.viewerStatus.textContent = '';
   update();
