@@ -1,0 +1,34 @@
+SESUVECA DEL PERÚ
+TOLVA DE CARBÓN  |  R23  |  12.12.2026
+
+MONTAJE
+Abrir SolidWorks/Tolva_R23_Master.SLDASM. Los archivos Media y Abierta muestran las otras dos posiciones. Conservar todos los archivos de SolidWorks en una misma carpeta.
+
+CAMBIOS DE TALLER
+Se eliminan los dos pedestales, prolongaciones, apoyos y horquillas de los cilindros anteriores. Las placas ancladas al concreto se conservan.
+Cada lado lleva un brazo continuo con asiento directo del freno y una cartela inferior. Se conservan ambos frenos, topes, cremalleras, guías, resguardos y tensores.
+28 piezas retiradas y 12 integradas en 4. Se fabrican 36 piezas menos. Ahora se representan también los 12 tornillos comerciales de los frenos. El inventario disminuye en 24 elementos.
+Masa calculada del equipo reducida en 137,13 kg. Masa móvil de cálculo geométrico de 871,58 a 882,92 kg. Los equipos comerciales se representan mediante envolventes.
+
+SOLIDWORKS  |  INTERFERENCIAS
+Posición      Carrera       Módulos fijos en la pose    Choques ajenos a cadena y piñones
+Cerrada           0 mm               48/48                            0
+Intermedia    509,5 mm               48/48                            0
+Abierta       1.019 mm               48/48                            0
+
+Se incluyeron los cuerpos interiores de las piezas multicuerpo. La cadena continua se superpone al dentado simplificado en 90, 88 y 90 regiones, respectivamente. Los registros incluyen estos volúmenes. El control no reproduce cada contacto entre rodillo y diente.
+En las tres poses ambos acoples tienen desfase radial y angular de 0,00 mm y 0,00° en el modelo. Separación entre extremos de eje de 80 mm abajo y 12 mm arriba. Distancia entre piñones de 905,32 mm, cadena ANSI #80 dúplex de 104 pasos y dos tensores.
+
+UNIONES Y ACCESO
+Los 358 cuerpos fijos revisados conservan conexión con la cimentación por 559 contactos de cara y las uniones roscadas representadas en el registro. Se recalculó el recorrido de los contactos de R22 tras retirar los soportes. Los datos de área de asiento de los brazos nuevos figuran en Asientos.json.
+Los cajeados dejan 7 mm entre las cabezas de los tornillos y la cota superior de las contratuercas al cerrar. El pulsador sigue apoyando en el brazo.
+Cucharón centrado de 3.300 mm de ancho. Barrido de 512 posiciones con 2.300 cajas obtenidas de SolidWorks y ampliadas por el movimiento. Avance en plano y giro de 0° a 18°. Se verifica una separación de al menos 50 mm en esta trayectoria, con el piso enrasado y sin desviación lateral. El modelo no incluye los brazos del cargador.
+
+ANTES DE CORTAR Y MONTAR
+La altura del conjunto es de 3.835 mm. El proyecto presupone una cimentación de 520 mm. La losa existente de 150 a 200 mm requiere comprobación independiente de refuerzo, anclajes y terreno.
+Confirmar la plantilla y el acceso a conexiones del freno suministrado, dimensionar y aprobar las uniones soldadas con la pared receptora y comprobar las cargas sobre los anclajes. Los asientos geométricos y la fijación de módulos en el CAD no comprueban la resistencia de las uniones.
+Para 6.000 kg de carbón y 900 kg de masa móvil se estiman 1,490 kN·m frente a 1,500 kN·m de corte. El margen es de unos 10 N·m. Se mantienen el arrastre y las resistencias de R22. El visor conserva los ensayos de descarga anteriores. Antes del servicio se requiere prueba instrumentada de arranque y frenado con protección independiente y procedimiento del fabricante.
+
+SITEMA | Freno KSE 022 02
+https://www.sitema.de/wp-content/uploads/Datenblaetter/EN/Sicherheitsbremsen/SITEMA-TI-B12-EN.pdf
+https://www.sitema.de/wp-content/uploads/datenblaetter/en/sicherheitsbremsen/SITEMA-TI-B10E-EN.pdf
