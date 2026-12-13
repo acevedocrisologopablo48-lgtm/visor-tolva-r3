@@ -94,11 +94,11 @@ async function choose() {
   syncPlaybackControls();
   elapsed = 0;
   ui.scenarioFootnote.textContent = active === 'approach' ? 'El giro empieza en la posición de recepción.'
-    : active === 'empty' ? 'Carrera en vacío con rampas de 1,5 s.' : 'Descarga granular R17 · reproducción del ensayo original.';
+    : active === 'empty' ? 'Carrera en vacío con rampas de 3 s.' : 'Descarga granular R17 · reproducción del ensayo original.';
   if (active === 'empty') sampler = emptySample;
   else if (active.startsWith('brake-')) {
     sampler=brakeSample(+active.at(-1));
-    ui.scenarioFootnote.textContent='Cálculo a cámara lenta · 820 kg, respuesta de 100 ms y juego de 2,5 mm. Sólo peso propio. Sin ensayo de captura.';
+    ui.scenarioFootnote.textContent='Cálculo a cámara lenta · 820 kg, respuesta supuesta de 80 ms y juego de 2,5 mm. Sólo peso propio. Sin ensayo de captura.';
     if (viewer) {
       setGuardsHidden(true);
       ui.cut.checked=false;

@@ -1,15 +1,16 @@
-﻿SESUVECA DEL PERÚ   /   TOLVA DE CARBÓN   /   R25   /   12.12.2026
+﻿SESUVECA DEL PERÚ    /    TOLVA DE CARBÓN    /    R25    /    12.12.2026
 
-ENSAMBLE
-En SolidWorks se comprobaron 48 módulos en las tres posiciones. Ninguna desviación de posición. Los contactos de la cadena con las ruedas se representan con una envolvente continua.
+ENSAMBLE   ·   68 planos, 30 ensamblajes y 247 referencias locales
+                            Cerrada       Media       Abierta
+Carrera en mm                     0       509,5          1019
+Módulos de SolidWorks            48          48            48
+Posiciones incorrectas            0           0             0
+Cadena con ruedas                90          88            90
+Otros solapes                     0           0             0
 
-Carrera de la hoja        0 mm     509,5 mm     1019 mm
-Cadena con ruedas           90           88          90
-Otros solapes                0            0           0
+La cadena se representa por una envolvente continua. El recuento incluye su cruce con las ruedas de ambos árboles. Los módulos están fijos en cada posición. Esta comprobación no mide el engrane diente a diente, las holguras bajo carga ni la calidad de las soldaduras. La animación del visor es cinemática.
 
-El barrido adicional del brazo contra piezas fijas cubre el recorrido completo. Incluye 50 pares frente a fijos, 14 entre móviles y 19 contactos. Sin solape en los pares analizados. La guía queda a 6 mm del escalón en apertura nominal. La animación ilustra el mecanismo. No calcula contacto entre rodillos individuales, juego ni flexión de la cadena.
-
-DINTEL Y RIOSTRAS   /   Hojas 2, 13 y 19
+DINTEL Y RIOSTRAS   /   Hojas 2, 8 y 10
 Dintel de 3300 entre postes. 25 de solape vertical, 840 mm² de contacto en cada testa y 1900 mm² en el apoyo inferior. Las riostras altas se cortan a 2002,64 entre puntas. Placa de unión de 207 × 130 × 40 por lado, en lugar de tramos sueltos. Contacto con la riostra de 4302,82 mm² y con el poste de 5200 mm². El voladizo de 15,5 no se incluye como superficie resistente.
 Cálculo elástico de pórtico con fondo de elementos de lámina. Dos mallas, 338 casos por malla, con casos de 6 t, par unilateral de 1500 N·m y envolvente horizontal separada de 48 kN. Tensiones resultantes máximas en el grupo de cordones de la malla fina, en MPa.
 
@@ -18,22 +19,69 @@ Asiento 49,42    Placa a poste 75,70       Placa a riostra 79,42
 
 La tabla Uniones.csv recoge los tramos efectivos considerados. El cálculo idealiza la garganta y presupone continuidad. Confirmar el acceso, los retornos, la penetración, la pared local y la fatiga en el procedimiento de soldadura.
 
-BRAZO SUPERIOR   /   Hoja 9
-Cuatro aletas de 12,7 mm con escalón de 40. Masa móvil calculada 808,29 kg. Ensayo local de 11 406 elementos, filete idealizado. Con 16 712 N radiales y +1875 N verticales en el lado crítico, el pico en la aleta pasa de 354,97 a 337,94 MPa. Con +3750 N llega a 367,35 MPa frente al límite de referencia de 345 MPa. No se ha demostrado que la reacción vertical real sea inferior al caso crítico. El pico cambia con la malla. Comprobar reparto de carga, radio de ranura, soldadura y fatiga antes de fabricar el brazo.
+BRAZO SUPERIOR   ·   Hojas 43, 47 y 48
+Cuatro aletas iguales de 200 × 150 × 12,7 en A572 Gr. 65 [450]. Se elimina el escalón y se acortan las ranuras, sin añadir piezas. Se conserva el brazo de espesor 31,75. Masa móvil por geometría 807,40 kg. Barrido de 1019 mm frente a 46 pares fijos, 14 pares móviles y 19 contactos nominales. Sin penetración en esos pares. Holgura nominal de las aletas en apertura, 6 mm.
 
-CIMENTACIÓN   /   Hoja 7
-Se compararon 14 172 escenarios con masas actualizadas y la envolvente de reacciones del proyecto. La losa existente de 150 a 200 mm no justifica el anclaje directo. Los índices máximos con anclajes acortados son 1,69 y 1,25 respectivamente.
-Base independiente de 7300 × 4150 × 520. El mortero de 20 queda en los cinco rebajes. Espesor neto bajo las placas 500. Concreto de 28 MPa. Dieciséis M16 con 140 de empotramiento y cuatro M20 con 170. Con adherencia efectiva supuesta de 5 MPa los índices de cálculo son 0,868 y 0,862. A 4 MPa el M16 alcanza 1,085. Umbral del modelo 4,342 MPa. La adherencia se debe justificar con la ficha de la resina para las condiciones de instalación.
-Presión calculada de 5,86 a 32,82 kPa. Deslizamiento con fricción 0,25 y factor 2,25. Franja de 1 m con barras de 5/8 pulg. cada 150, acero de 420 MPa y peralte útil de 401,1. Momento estimado 166,72 kN·m/m frente a 194,27. Este modelo de franja no incluye suelo medido, sismo, juntas, tránsito ni posición de las ruedas del cargador. Requiere comprobación civil y detalle del armado antes de excavar o perforar.
+Cálculo elástico local con 13 752 elementos. Par extremo de 1500 N·m sobre una cremallera, radio 80 y ángulo de presión 20°. Fuerza tangencial 18 750 N. Reacción radial amplificada por la distancia entre apoyos de 16 712 N. Se varía la fracción de fuerza vertical que llega al brazo superior.
 
-MECANIZADO   /   Hojas 43 a 47
-Se reimportaron 19 sólidos, 171 pares sin interpenetración y 12 contactos nominales entre chavetas, ejes y cubos. Los seis cubos tienen ranuras pasantes. Holgura radial 0,4. El extremo de Ø75 con chaveta de 20 × 12 × 34 demanda 261,44 MPa de presión media de apoyo a 1500 N·m y 392,16 MPa con factor 1,5. Verificar el material, presión admisible y par del acople suministrado. Las roscas M20 de chumaceras se indican en el plano, la geometría 3D representa su diámetro nominal.
+Vertical N          0     +1875     −1875     +3750     −3750    +18750
+Aleta MPa      309,63    340,03    299,73    370,47    313,70    614,47
+Pared MPa      281,95    278,25    290,94    303,15    299,94    506,87
+Filete MPa     333,69    332,64    344,99    367,93    356,30    652,53
 
-ACCIONAMIENTO
-Con 820 kg de cálculo y 6000 kg de carbón, la extrapolación del arranque en los primeros 100 mm exige 1457,90 N·m al 98 % de rendimiento, y 1503,88 N·m al 95 %. El valor de 1500 N·m es un límite, no un resultado garantizado. Verificar par pico, respuesta del corte y captura de la hoja con el fabricante mediante prueba protegida. El frenado con un solo canal depende de la fuerza descendente real. No se ha ensayado en planta. Volumen nominal 5 m³. Las 6 t son una hipótesis de carga mecánica.
+Con +3750 N el pico de la aleta pasa del 106,5 % de 345 MPa en la versión escalonada al 82,3 % de 450 MPa. Se requiere certificar el grado de las cuatro aletas. Mantener el montante A500 Gr. C. A ±3750 N las tensiones nominales máximas de grupo son 159,67 MPa en los filetes exteriores considerados solos y 92,65 MPa en los interiores. La cara interior del montante y los hombros requieren penetración completa. La garganta efectiva de un filete de cateto 8 es 5,66 mm. Definir procedimiento de bajo hidrógeno, consumible compatible con los dos aceros, preparación y control de raíz con el responsable de soldadura.
 
-Referencias de cálculo y comprobación
-Reglamento Nacional de Edificaciones, E.050, E.060 y E.090
+El reparto del 20 % es un caso de cálculo. Si el brazo toma todo el esfuerzo vertical, sobrepasa la fluencia. Antes de liberar esta unión se debe justificar el reparto entre uniones superior e inferior con la rigidez real del conjunto y revisar fatiga, zona térmica y soldaduras. Los picos dependen de la malla y del radio en la raíz. No equivalen a una resistencia admisible de código.
+
+ACOPLES Y TRANSMISIÓN   ·   Hojas 51 a 61
+Los ejes medidos en SolidWorks son coaxiales en las tres posiciones. Desviaciones radiales y angulares nominales de 0 mm y 0°. Separación entre puntas de 80 abajo y 12 arriba. Distancia vertical entre árboles 905,32. Cadena 80-2 de 104 pasos, 2641,6 de longitud nominal, Z19 y Z45. La diferencia de centros con el lazo teórico tenso sin tensores es 3,00. No sumar esa diferencia automáticamente a las calzas. Comprobar paralelismo, alineación de ruedas y reserva de ambos tensores en los dos sentidos con la cadena suministrada.
+
+En los 19 sólidos de interfaz se verificaron 171 pares y 12 contactos de chaveta sin interpenetración nominal. Las seis chavetas se detallan en la hoja 55. El asiento más exigido es el de Ø75 con chaveta 20 × 12 × 34. A 1500 N·m requiere 261,44 MPa de presión media y 392,16 MPa con factor 1,5. Si sólo apoyan 32 × 4, se requieren 468,75 MPa con ese factor. Exigir al proveedor capacidad de contacto y par mínimo de 2250 N·m en la envolvente Ø170 × 120. La resistencia a fluencia por sí sola no acredita el cubo. Confirmar con los fabricantes los ajustes de rodamientos, la longitud de apoyo y las tolerancias reales de alineación.
+
+En ambas espigas de Ø102 se sustituye H7/h6 por H7/t6. Agujero de 102,000 a 102,035 y espiga de 102,104 a 102,126. Apriete de 0,069 a 0,126. Modelo de cilindros elásticos concéntricos de acero con E de 210 GPa, exterior Ø127, contacto de 170 y fricción 0,10. Descontando 0,010 por asentamiento en el caso mínimo se obtienen 21,56 MPa y 5989 N·m de capacidad teórica. Con el máximo apriete se calculan 46,04 MPa de contacto y 240,30 MPa equivalentes en el tubo a 2250 N·m. Verificar sobremetal, redondez y diámetros reales, acabado y procedimiento de montaje. El CAD representa las superficies a diámetro nominal.
+
+CIMENTACIÓN   ·   Hojas 13 y 14
+Se evaluaron 14 172 escenarios con las masas corregidas y la envolvente de reacciones del proyecto. En losas de 150 y 200 mm el modelo lineal pierde contacto y los anclajes acortados dan índices de 1,69 y 1,25. Se descarta el anclaje directo. La base calculada es una platea independiente de 7300 × 4150 × 520, concreto de 28 MPa y cinco rebajes de 20 para mortero. Espesor neto de 500 bajo las placas. Junta perimetral propuesta de 10.
+
+Bastidor  16 M16 × 260   anclado 140   índice 0,868
+Torre      4 M20 × 260   anclado 170   índice 0,862
+
+Adherencia adoptada de 5 MPa antes del divisor de 1,5. Umbral de cálculo de 4,342 MPa. A 4 MPa el M16 alcanza 1,085. Confirmar el sistema de anclaje para concreto fisurado, temperatura, limpieza, instalación, distancia a bordes, acciones combinadas y sismo. Los topes de par en Coordenadas.csv se deben contrastar con el producto definitivo.
+
+Suelo de apoyo a 5,86–32,82 kPa, factor de deslizamiento 2,25 con fricción 0,25. Franja de un metro con acero de 420 MPa y paso máximo 150. Flexión 166,72 frente a 194,27 kN·m/m. Cortante 202,60 frente a 306,71 kN por metro. Índice de punzonamiento 0,338. Mallas superior e inferior con 28 y 50 barras por dirección y cara. Los ejes evitan las veinte perforaciones con distancia mínima de 43 por coordenada. El acero se detalla en plano y tabla, sin añadirlo al conjunto 3D.
+
+La comprobación corresponde a la máquina y su base. No incluye cargas de rueda del cargador, asentamientos, sismo de sitio ni los efectos de juntas existentes. Se requiere confirmación civil del terreno, de las cargas y del armado antes de intervenir la losa.
+
+ARRANQUE   ·   6000 kg de carbón, primeros 100 mm
+Se conservan 820 kg móviles de cálculo, rampa de 3 s, velocidad de 45,25 mm/s y 25,52 s por sentido. Recorrer los primeros 100 mm lleva 3,71 s. Resistencia de carbón de 8576 N extrapolada de la corrida anterior, guías de 1194 N e inercia rotante de 5 kg·m². Las 6 t son una hipótesis mecánica. La capacidad nominal por volumen es de 5 m³.
+
+Par del eje común = 0,08 × [820 × (9,80665 + a) + 8576 + 1194] / rendimiento + 5 × a / 0,08
+a = 0,04525 / 3 m/s²
+
+Rendimiento      Demanda N·m       Margen al límite N·m
+98 %                 1455,95                      44,05
+97 %                 1470,95                      29,05
+95 %                 1501,90                      −1,90
+
+Objetivo de parada de 1470 N·m medidos en el eje común. Error por defecto, subida de par durante la respuesta y sobreimpulso deben sumar como máximo 30 N·m. Al 98 % quedan 14,05 N·m hasta la orden de parada. Para permanecer debajo de esa orden el modelo exige rendimiento superior a 97,06 %. Al 95 %, con 650 N en guías, la demanda baja a 1456,09 N·m. Esa reducción requiere medición. No se presupone conseguida.
+
+En Z19 se demandan 627,28 N·m con la cadena al 98 %. El máximo ideal para no transmitir más de 1500 N·m en Z45 es 633,33 N·m. La dispersión bilateral disponible sería de sólo ±0,48 %. El limitador por sí solo no garantiza el corte. Los 760 N·m de las chavetas inferiores son un caso resistente, no un ajuste. Registrar el pico con medición independiente y comprobar parada, retención y ausencia de rearranque ante exceso de par o fallo de lectura. Si la resistencia real supera la envolvente, detener la maniobra. No aumentar el límite.
+
+ANTICAÍDA   ·   Hojas 49 y 50
+Dos frenos KSE 022 02 para barra Ø22. Por canal, carga admisible de 10 kN y fuerza de frenado de 20 a 35 kN según TI-B12. Carga de 8,041 kN por peso propio. Para un único freno quedan 1,959 kN para fuerza adicional descendente. El pico de 35 kN a 1,93 m puede aplicar 67,55 kN·m de torsión unilateral.
+
+Descenso a 45,25 mm/s, juego de 2,5 mm y 80 ms de respuesta total supuesta. Se usa la fuerza inferior de catálogo. Caída de 46,96 mm con dos canales y 62,79 con uno a peso propio. Con un canal a 10 kN de carga total, 90,37 mm a 80 ms y 136,09 mm a 100 ms. Objetivo de recorrido máximo de 110 mm. La ficha indica unos 60 ms de actuación del freno con desmagnetización activa. El tiempo del sistema también incluye detección y control.
+
+Verificar reacciones de los soportes con captura unilateral, fuerza descendente con carbón, tiempo completo, energía, temperatura y frecuencia de maniobra. La caída se modeló desde media carrera. Cerca del cierre hay menos recorrido disponible. Verificar también la absorción en los topes. La comprobación funcional requiere un ensayo protegido. Los diez casos de mando son pruebas lógicas de referencia.
+
+REFERENCIAS
+SITEMA, TI-B12-EN, frenos eléctricos KSE
+https://www.sitema.de/wp-content/uploads/Datenblaetter/EN/Sicherheitsbremsen/SITEMA-TI-B12-EN.pdf
+KTR, RUFLEX y ROTEX, tabla de selección
+https://www.ktr.com/dam/jcr%3A5a317de0-1e5b-49e1-a96b-f8f0619e0b6f/46010IT000000.PDF#page=6
+Aceros Arequipa, barras corrugadas ASTM A615
+https://acerosarequipa.com/sites/default/files/fichas/2025-06/HT%20BARRAS%20CORRUGADO%20A615.pdf
+Reglamento Nacional de Edificaciones, E.030, E.050 y E.060
 https://www.gob.pe/institucion/vivienda/informes-publicaciones/2309793-reglamento-nacional-de-edificaciones-rn
-AISC 360, capítulo J
-https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary_march-2021_linked.pdf
+Tolerancias de espiga t6 según ISO 286
+https://mechsheet.com/tolerance/t6/

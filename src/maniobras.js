@@ -4,19 +4,19 @@ export const BUCKET_SWEEP_MM = 50;
 const DRIVE_RPM = 1750 / 324;
 const MOTOR_RPM = DRIVE_RPM * 45 / 19 * 126.91;
 const SPEED_MM_S = DRIVE_RPM * 2 * Math.PI * 80 / 60;
-const RAMP = 1.5;
+const RAMP = 3;
 const LEG = STROKE_MM / SPEED_MM_S + RAMP;
 const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
 const fraction = (time, start, duration) => clamp((time - start) / duration, 0, 1);
 
-function rampMotion(requestedTime) {
+function rampMotion(requestedTime, ramp = RAMP) {
   const time = clamp(requestedTime, 0, LEG);
-  if (time < RAMP) return [SPEED_MM_S * time ** 2 / (2 * RAMP), time / RAMP];
-  if (time > LEG - RAMP) {
+  if (time < ramp) return [SPEED_MM_S * time ** 2 / (2 * ramp), time / ramp];
+  if (time > LEG - ramp) {
     const remaining = LEG - time;
-    return [STROKE_MM - SPEED_MM_S * remaining ** 2 / (2 * RAMP), remaining / RAMP];
+    return [STROKE_MM - SPEED_MM_S * remaining ** 2 / (2 * ramp), remaining / ramp];
   }
-  return [SPEED_MM_S * (time - RAMP / 2), 1];
+  return [SPEED_MM_S * (time - ramp / 2), 1];
 }
 
 export function emptySample(requestedTime) {
@@ -32,16 +32,17 @@ export function emptySample(requestedTime) {
 }
 
 export async function loadCoalStart(nominal = false) {
-  const name = nominal ? 'arranque-nominal-r25.json' : 'arranque-r22.json';
+  const name = nominal ? 'arranque-nominal-r25.json?v=taller' : 'arranque-r22.json';
   const response = await fetch(new URL('assets/documentos/' + name, document.baseURI));
   if (!response.ok) throw new Error('Arranque con carbón no disponible');
   const test = await response.json();
   const frames = test.frames;
   const grains = frames ? new Float32Array(frames[0].xyz.length) : undefined;
-  const duration = test.travelMm / SPEED_MM_S + RAMP / 2;
+  const ramp = nominal ? RAMP : 1.5;
+  const duration = test.travelMm / SPEED_MM_S + ramp / 2;
   return Object.assign(requestedTime => {
     const time = clamp(requestedTime, 0, duration);
-    const [travelMm] = rampMotion(time);
+    const [travelMm] = rampMotion(time, ramp);
     if (frames) {
       const i = frameBefore(frames, time);
       const from = frames[i], to = frames[i + 1];
@@ -51,7 +52,7 @@ export async function loadCoalStart(nominal = false) {
       }
     }
     return {time, duration, phase: time === 0 ? 'Cerrada' : time === duration ? 'Fin del recorrido' : 'Arranque',
-      travelMm, angle: 0, advanceM: 0, coalStart: test, torqueNm: nominal ? (time < RAMP ? test.peakTorqueKnM*1000 : test.constantNm) : undefined, grains};
+      travelMm, angle: 0, advanceM: 0, coalStart: test, torqueNm: nominal ? (time === 0 ? 0 : time < ramp ? test.peakTorqueKnM*1000 : test.constantNm) : undefined, grains};
   }, {footnote: test.note});
 }
 
@@ -100,7 +101,7 @@ export async function loadLot(lot) {
 
 // Suelta desde media carrera en descenso. Reloj a escala 1:20. Fuerza mínima en barra seca.
 export function brakeSample(channels) {
-  const g=9.80665, v0=.04525, free=.1*v0+.005*g+.0025, v=Math.sqrt(v0*v0+2*g*free);
+  const g=9.80665, v0=.04525, free=.08*v0+.0032*g+.0025, v=Math.sqrt(v0*v0+2*g*free);
   const onset=(v-v0)/g, decel=channels*20000/820-g, duration=onset+v/decel;
   return elapsed=>{
     const time=clamp(elapsed/20,0,duration);
