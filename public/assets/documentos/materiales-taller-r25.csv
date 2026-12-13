@@ -4,7 +4,6 @@ Tubos;ASTM A500 Gr. C;SHS 150×150×8 × 6000;4;barra;12 cortes  ·  TP-02
 Tubos;ASTM A500 Gr. C;SHS 100×100×8 × 6000;1;barra;6 cortes  ·  TP-02
 Tubos;ASTM A500 Gr. C;RHS 240×150×8 × 6000;1;barra;2 cortes  ·  TP-02  /  sección terminada. Verificar catálogo
 Tubos;ASTM A500 Gr. C;SHS 100×100×12 × 6000;1;barra;2 cortes  ·  TP-02
-Tubos;ASTM A500 Gr. C;RHS 150×100×8 × 6000;1;barra;2 cortes  ·  TP-02
 Tubos;ASTM A500 Gr. C;RHS 200×50×8 × 6000;1;barra;2 cortes  ·  TP-02  /  sección terminada. Verificar catálogo
 Tubos;ASTM A500 Gr. C;RHS 250×150×8 × 6000;2;barra;2 cortes  ·  TP-02
 Tubos;ASTM A500 Gr. C;RHS 150×100×10 × 6000;1;barra;2 cortes  ·  TP-02
@@ -17,16 +16,17 @@ Planchas;ASTM A572 Gr. 50;6000 × 1500 × 20;3;plancha;26 reservas de corte
 Planchas;ASTM A572 Gr. 50;6000 × 1500 × 12;3;plancha;31 reservas de corte
 Planchas;PE-UHMW PE1000;2000 × 1000 × 12;12;plancha;53 reservas de corte
 Planchas;ASTM A572 Gr. 50;6000 × 2000 × 4;2;plancha;23 reservas de corte
-Planchas a medida;ASTM A572 Gr. 50;600 × 500 × 60;4;corte;R20-B-P1, R20-B-P2, R20-B-P3, R20-B-P4
+Planchas a medida;ASTM A572 Gr. 50;207 × 130 × 40;2;corte;R20-GUD-D, R20-GUD-I
 Planchas a medida;ASTM A572 Gr. 50;268 × 205 × 40;2;corte;B-D, B-I
 Planchas a medida;ASTM A572 Gr. 50;1870 × 1100 × 40;1;corte;R22-20
+Planchas a medida;ASTM A572 Gr. 50;600 × 500 × 60;4;corte;R20-B-P1, R20-B-P2, R20-B-P3, R20-B-P4
 Planchas a medida;ASTM A572 Gr. 50;385 × 205 × 20;2;corte;C-D, C-I  /  acabar a 19
 Planchas a medida;ASTM A572 Gr. 50;1130 × 79 × 20;2;corte;R17-H303-D, R17-H303-I  /  acabar a 19
 Planchas a medida;ASTM A572 Gr. 50;113 × 70 × 1/2 pulg.;2;corte;STB-I-02, STB-D-02
 Planchas a medida;ASTM A572 Gr. 50;123 × 113 × 1/2 pulg.;4;corte;STB-I-031, STB-I-032, STB-D-031, STB-D-032
 Planchas a medida;ASTM A572 Gr. 50;150 × 98 × 1/2 pulg.;4;corte;R22-AT-I-031, R22-AT-I-032, R22-AT-D-031, R22-AT-D-032
 Planchas a medida;ASTM A572 Gr. 50;150 × 120 × 1/2 pulg.;2;corte;R22-AT-I-02, R22-AT-D-02
-Planchas a medida;ASTM A572 Gr. 50;200 × 145 × 1/2 pulg.;4;corte;R25-AL-I1, R25-AL-I2, R25-AL-D1, R25-AL-D2
+Planchas a medida;ASTM A572 Gr. 50;200 × 190 × 1/2 pulg.;4;corte;R25-AL-I1, R25-AL-I2, R25-AL-D1, R25-AL-D2
 Planchas a medida;ASTM A572 Gr. 50;330 × 100 × 1/2 pulg.;1;corte;MG-GT
 Planchas a medida;ASTM A572 Gr. 50;480 × 60 × 1/2 pulg.;2;corte;R24-AR-I, R24-AR-D
 Planchas a medida;ASTM A572 Gr. 50;490 × 201 × 1 1/4 pulg.;2;corte;R25-BS-I, R25-BS-D
@@ -41,10 +41,10 @@ Planchas a medida;ASTM A572 Gr. 50;260 × 108 × 3;1;corte;MG-CAI1
 Planchas a medida;ASTM A572 Gr. 50;260 × 230 × 3;1;corte;MG-CAM
 Cajón a medida;ASTM A500 Gr. C;112 × 60 × 8 × 1042;2;ud.;R17-H110-I, R17-H110-D  /  sección final según STEP
 Cajón a medida;ASTM A572 Gr. 50;140 × 105 × 8 × 2380;2;ud.;R17-H160-I, R17-H160-D  /  sección final según STEP
-Chaveta;42CrMo4 QT;18 × 10 × 72;1;ud.;MG-K2
-Chaveta;42CrMo4 QT;20 × 10 × 75;1;ud.;MG-K1
+Chaveta;42CrMo4 QT;18 × 11 × 72;1;ud.;MG-K2
 Chaveta;42CrMo4 QT;20 × 12 × 34;1;ud.;MG-KUI
 Chaveta;42CrMo4 QT;20 × 12 × 60;1;ud.;MG-KPI
+Chaveta;42CrMo4 QT;20 × 12 × 75;1;ud.;MG-K1
 Chaveta;42CrMo4 QT;22 × 14 × 43;1;ud.;MG-KUD
 Chaveta;42CrMo4 QT;22 × 14 × 60;1;ud.;MG-KPS
 Piezas a medida;42CrMo4 QT;1549 × 80 × 30;2;ud.;R17-H130-I, R17-H130-D
@@ -121,9 +121,14 @@ Fijaciones;Tapas de rodamientos;M6 × 20;8;ud.;
 Fijaciones;Tornillo de patín;M6;8;ud.;
 Fijaciones;Fijación de freno;M6 × 40;12;ud.;
 Fijaciones;Suspensión;M8;16;ud.;
-Fijaciones;Fijación de motor y chumaceras;M20;12;juego;
+Fijaciones;Chumaceras;M20 × 60;8;juego;Rosca 2,5. Conjunto de 28 mm bajo cabeza. Confirmar pie del proveedor.
+Fijaciones;Bancada del motor;M20;4;juego;Verificar espesor de las patas.
 Fijaciones;Tapas de cadena;M6;6;ud.;
 Fijaciones;Guarda de acople y cadena;M8;8;juego;
 Fijaciones;Fijación de tensores;M10;4;ud.;
 Fijaciones;Varilla 8.8 + arandela y tuerca;M16 × 260;16;juego;TP-07
 Fijaciones;Varilla 8.8 + arandela y tuerca;M20 × 260;4;juego;TP-07
+Cimentación;Concreto de 28 MPa;7300 × 4150 × 520;15,687;m³;Volumen neto de la base independiente
+Cimentación;Mortero sin retracción;Bajo las cinco placas, 20 mm;65,92;L;Volumen neto
+Cimentación;Anclaje químico para concreto fisurado;16 M16 y 4 M20;1;lote;Verificar ficha para la adherencia de cálculo y condiciones de obra
+Cimentación;Acero corrugado fy 420 MPa;5/8 pulg. cada 150 en las dos direcciones y caras;1;lote;Hipótesis de cálculo. Despiece civil sujeto a suelo, juntas y cargas del cargador.
