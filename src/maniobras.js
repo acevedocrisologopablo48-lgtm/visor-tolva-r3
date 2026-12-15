@@ -31,18 +31,23 @@ export function emptySample(requestedTime) {
     motorRpm: MOTOR_RPM * speed, speedMmS: SPEED_MM_S * speed, angle: 0, advanceM: 0};
 }
 
-export async function loadCoalStart(nominal = false) {
-  const name = nominal ? 'arranque-nominal-r25.json?v=taller' : 'arranque-r22.json';
+export async function loadCoalStart(scenario = 'start-coal') {
+  const nominal = scenario !== 'start-coal';
+  const name = nominal ? 'arranque-r26.json' : 'arranque-r22.json';
   const response = await fetch(new URL('assets/documentos/' + name, document.baseURI));
   if (!response.ok) throw new Error('Arranque con carbón no disponible');
   const test = await response.json();
+  const profile = nominal ? test.tests[scenario.slice(6)] : null;
+  if(nominal) test.note=profile.note;
   const frames = test.frames;
   const grains = frames ? new Float32Array(frames[0].xyz.length) : undefined;
   const ramp = nominal ? RAMP : 1.5;
-  const duration = test.travelMm / SPEED_MM_S + ramp / 2;
+  const duration = profile?.stop ? Math.sqrt(2 * ramp * 50 / SPEED_MM_S) : test.travelMm / SPEED_MM_S + ramp / 2;
   return Object.assign(requestedTime => {
     const time = clamp(requestedTime, 0, duration);
     const [travelMm] = rampMotion(time, ramp);
+    const stopped = profile?.stop && time >= duration;
+    const bin = time === 0 ? 0 : travelMm < 25 ? 1 : travelMm < 50 && !stopped ? 2 : 3;
     if (frames) {
       const i = frameBefore(frames, time);
       const from = frames[i], to = frames[i + 1];
@@ -51,8 +56,8 @@ export async function loadCoalStart(nominal = false) {
         grains[j] = (from.xyz[j] + (to.xyz[j] - from.xyz[j]) * mix) / 1000;
       }
     }
-    return {time, duration, phase: time === 0 ? 'Cerrada' : time === duration ? 'Fin del recorrido' : 'Arranque',
-      travelMm, angle: 0, advanceM: 0, coalStart: test, torqueNm: nominal ? (time === 0 ? 0 : time < ramp ? test.peakTorqueKnM*1000 : test.constantNm) : undefined, grains};
+    return {time, duration, phase: stopped ? 'Inhibida por par' : time === 0 ? 'Cerrada' : time >= duration-.000001 ? 'Fin del recorrido' : 'Arranque',
+      travelMm, angle: 0, advanceM: 0, coalStart: test, torqueNm: nominal ? profile.torque[bin] : undefined, grains};
   }, {footnote: test.note});
 }
 
@@ -101,7 +106,7 @@ export async function loadLot(lot) {
 
 // Suelta desde media carrera en descenso. Reloj a escala 1:20. Fuerza mínima en barra seca.
 export function brakeSample(channels) {
-  const g=9.80665, v0=.04525, free=.08*v0+.0032*g+.0025, v=Math.sqrt(v0*v0+2*g*free);
+  const g=10000/820, v0=.04525, free=.08*v0+.0032*g+.0025, v=Math.sqrt(v0*v0+2*g*free);
   const onset=(v-v0)/g, decel=channels*20000/820-g, duration=onset+v/decel;
   return elapsed=>{
     const time=clamp(elapsed/20,0,duration);

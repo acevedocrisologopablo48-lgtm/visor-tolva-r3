@@ -55,7 +55,7 @@ function update() {
     ? [['Ancho del cucharón', metres.format(BUCKET_WIDTH_M) + ' m'], ['Holgura', '≥' + BUCKET_SWEEP_MM + ' mm']]
     : state.coalStart
       ? [[state.coalStart.loadLabel ?? 'Carga simulada', kg(state.coalStart.massKg)],
-        state.torqueNm !== undefined ? ['Par calculado',seconds.format(state.torqueNm)+' N·m'] : ['Pico de par R22', metres.format(state.coalStart.peakTorqueKnM) + ' kN·m']]
+        state.torqueNm !== undefined ? ['Demanda del tramo',seconds.format(state.torqueNm)+' N·m'] : ['Pico de par R22', metres.format(state.coalStart.peakTorqueKnM) + ' kN·m']]
       : state.grains
         ? [['Carga de la tanda', kg(state.initialKg)], ['En el cucharón', kg(state.bucketKg)]]
         : [['Velocidad del motor', numbers.format(state.motorRpm) + ' rpm'], ['Velocidad de la hoja', seconds.format(state.speedMmS) + ' mm/s']];
@@ -98,7 +98,7 @@ async function choose() {
   if (active === 'empty') sampler = emptySample;
   else if (active.startsWith('brake-')) {
     sampler=brakeSample(+active.at(-1));
-    ui.scenarioFootnote.textContent='Cálculo a cámara lenta · 820 kg, respuesta supuesta de 80 ms y juego de 2,5 mm. Sólo peso propio. Sin ensayo de captura.';
+    ui.scenarioFootnote.textContent='Cálculo a cámara lenta · 820 kg y 10 kN descendentes en total. Respuesta supuesta de 80 ms y juego de 2,5 mm. Pendiente de ensayo.';
     if (viewer) {
       setGuardsHidden(true);
       ui.cut.checked=false;
@@ -114,7 +114,7 @@ async function choose() {
     ui.phase.textContent = 'Cargando ensayo';
     try {
       if (startup) {
-        if (!starts.has(active)) starts.set(active, loadCoalStart(active === 'start-rated'));
+        if (!starts.has(active)) starts.set(active, loadCoalStart(active));
       } else if (!lots.has(id)) lots.set(id, loadLot(id));
       const result = await (startup ? starts.get(active) : lots.get(id));
       if (active !== selection) return;
@@ -144,6 +144,7 @@ ui.play.addEventListener('click', () => {
 ui.seek.addEventListener('input', () => {
   stop();
   elapsed = Number(ui.seek.value);
+  if (+ui.seek.max-elapsed < .01001) elapsed=+ui.seek.max;
   update();
 });
 ui.reset.addEventListener('click', () => {
