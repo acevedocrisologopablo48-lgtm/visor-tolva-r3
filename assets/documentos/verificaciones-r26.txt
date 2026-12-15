@@ -1,0 +1,48 @@
+﻿SESUVECA DEL PERÚ    /    TOLVA DE CARBÓN R26
+15-12-2026     Javier Acevedo Crisologo
+
+ARRANQUE    |    EJE SUPERIOR
+Ensayo virtual durante los primeros 100 mm. El arranque depende del arrastre del carbón y el ajuste de las guías.
+
+Fricción de hoja     Semilla      Par máximo por tramo     Resultado
+0,40                 261219       1331,77 N·m               Dentro del límite
+0,40                 261224       1287,64 N·m               Dentro del límite
+0,50                 261219       1525,45 N·m               Excede el límite desde el tramo de 50 a 100 mm
+
+Rapier 3D, geometría de contacto simplificada, poliedros, 200 Hz, 30 iteraciones y cuerpos activos. Fricción de pared 0,45 y entre piedras 0,52. En cada prueba se introdujeron 750 bloques y se ajustó a 6000 kg la masa retenida. En el caso nominal quedaron 719 bloques en la cuba antes del ajuste. Había 183 centros sobre el borde, equivalentes a unos 1530 kg. Esta sobrecarga no establece la capacidad útil ni el nivel permitido. El visor muestra una envolvente de carbón y la demanda máxima de cada tramo. La posición de parada se ilustra al entrar en el primer tramo que supera el umbral.
+
+Se tomó la demanda granular con una rampa de 1,5 s y se aplicó un 15 % adicional a las fuerzas. Los pares de la tabla se recalcularon para una rampa de mando de 3 s. El efecto de esa diferencia sobre los contactos queda sin medir. Se usó una estimación de la fuerza vertical a partir de impulsos normales y fricción. No se modelaron humedad, cohesión ni rotura. Ensayos y curvas en Potencia26.
+
+Par = 0,08 × [m × (9,80665 + a) + arrastre + guías] / rendimiento + J × a / 0,08
+Masa de cálculo 820 kg. Velocidad 45,25 mm/s. Rampa 3 s. Rendimiento 0,95. Inercia supuesta 5 kg·m².
+Con arrastre de 6900 N y guías de 1194 N el cálculo da 1360,76 N·m. Con los 8576 N anteriores da 1501,90. Usar cara lisa sin resaltes y guías sin precarga. Aceptar el acabado por medición del arrastre, no por apariencia.
+
+El intervalo propuesto de 594 a 612 N·m en Z19 exige comprobación en banco. Es una ventana de aceptación, no una tolerancia de catálogo. El modelo cuasiestático da 1370,20 a 1464,02 N·m en Z45. El corte independiente propuesto en el eje común es 1470 N·m. Error y sobreimpulso deben sumar como máximo 30 N·m. Instrumentación y respuesta dinámica pendientes.
+En un bloqueo rígido idealizado a 45,25 mm/s, incluso con retirada instantánea del par motor, la energía del eje puede elevar 1360,76 a 1548,64 N·m. No se garantiza el límite ante un atasco. No elevar el ajuste para vencer una piedra.
+Conservar la alimentación detenida, excluir personas de la carrera y del flujo y realizar pruebas instrumentadas escalonadas con personal competente. Detener ante derrame, arrastre excesivo, desalineación o pérdida de lectura. No cargar 6 t por encima del borde en el equipo real.
+
+ANTICAÍDA Y BRAZOS    |    HOJAS 43 A 50
+Hipótesis de 820 kg, 10 kN descendentes totales, 80 ms de retardo, 2,5 mm de juego y fuerza mínima de 20 kN por canal. Caída calculada de 60,22 mm con dos canales y 90,37 mm con uno. Un canal y 100 ms dan 136,09 mm, por encima del objetivo de 110. Falta ensayo de captura y confirmación de la carga descendente, la respuesta y el frenado tras fallo de alimentación. Revisar la carga y la carrera residual cerca del umbral.
+Submodelo derecho de nueve sólidos STEP y núcleo equivalente de cremallera adherido de 79 × 55. Mallas de 20 y 15 mm y dos restricciones idealizadas del poste. Para 1500 N·m unilaterales, la malla de 15 mm dio 16,15–27,88 % de fuerza vertical en el brazo superior y hasta 19,87 kN radiales. Supera las hipótesis anteriores de 20 % y 16,71 kN. Los valores P99 del modelo no resuelven los picos en la raíz de la soldadura. Verificar rigidez de unión real, flecha, guías, reparto entre lados y fatiga antes de autorizar servicio.
+
+BASTIDOR Y UNIONES    |    HOJAS 2 A 12
+Se mantienen los perfiles H y los seis templadores en L. Cierre continuo en las dos caras de cada larguero y de ambas columnas delanteras. Se aprovecharon dos espesores ya presentes. Dintel de 3220 entre placas de 40. Travesaño de 3300. Conjunto de acero y equipos estimado en 10 279 kg sin cimentación ni carbón. Aumento neto de 279 kg respecto de la primera R26.
+345 casos en cada una de dos mallas de barras y láminas. Incluyen 6 t, excentricidad, fuerza horizontal de 48 kN, par unilateral, frenado e impacto equivalente de 9 kg desde 2,5 m con 5 mm de detención supuesta. Los 48 kN no sustituyen el análisis sísmico local. Fuerzas extremas e impactos no se aplicaron todos simultáneamente.
+Máximos de la malla fina en MPa, con cierres trabajando solidariamente
+Columnas 172,4     Vigas 246,7     Largueros 123,4
+Los largueros abiertos alcanzaban 449,6 MPa. En la placa de testa de 40, el máximo local entre los dos apoyos ideales con paso de 5 mm fue 148,7 MPa. El submodelo usa esfuerzos de nudo trasladados a la nueva cara. La viga global conserva su eje entre columnas.
+En los grupos del pórtico, envolvente de 125 MPa en placa corta a riostra. En el nuevo dintel 16,9 MPa y en la unión de la placa al poste 81,6 MPa. En extremos de bancada se evaluó penetración completa, metal de aporte compatible de 490 MPa de resistencia mínima y factor de cribado de 1,5 salvo el caso mayorado. En los ángulos se supone tracción por el centroide y 3 mm de excentricidad adicional. No contar el cruce como apoyo a compresión. El cálculo no cubre defectos de raíz, alabeo, pandeo lateral de todos los tramos ni ciclos de fatiga. Verificar la preparación, el acceso y el procedimiento de soldadura antes del corte.
+La revisión geométrica no halló volumen común superior a 0,1 mm³ en los 171 contactos examinados de la bancada. El encuentro de los cuatro largueros con SA22 es de borde. El apoyo se hace en la viga trasera y sus cierres. No se asigna superficie resistente a ese borde. Los dos nuevos extremos del dintel no penetran las guardas o los montantes. La comprobación es local.
+
+CIMENTACIÓN    |    HOJAS 13 Y 14
+Bloque independiente de 7300 × 4150 × 520 mm. Cinco rebajes de 20. Concreto de 42 MPa. Acero de 420 MPa. Anclajes M16 y M20 con 140 y 170 mm efectivos. La losa existente de 150–200 mm se excluye. La separación mínima calculada entre broca y acero es 24,06 mm. Localizar armaduras y servicios antes de perforar.
+45 504 combinaciones. Índice de utilización máximo M16 de 0,785 y M20 de 0,953 con adherencia efectiva de 5,76 MPa antes del factor 1,5. Con 35 MPa el M20 alcanzó 1,013. Con la propuesta inicial de 28 MPa y adherencia de 5 MPa alcanzó 1,143. Confirmar producto, distancias, fisuración, temperatura, limpieza, duración y desempeño sísmico con el proveedor.
+Presión de contacto estimada de 5,77 a 32,57 kPa. Deslizamiento 2,26 con fricción supuesta de 0,25. Flexión 175,82 / 196,21 kN·m/m. Cortante 216,19 / 375,64 kN/m. Índice de punzonamiento 0,352. Falta verificar en sitio capacidad del terreno, asentamiento, sismo, tránsito del cargador, relleno y necesidad de confinamiento perimetral. No se autoriza intervenir la losa existente con estos cálculos.
+
+REFERENCIAS
+RNE E.090, capítulo 10, uniones
+https://cdn.www.gob.pe/uploads/document/file/2686420/E.090%20Estructuras%20Met%C3%A1licas.pdf#page=74
+SITEMA TI-B12, modelo KSE 022 02
+https://www.sitema.de/wp-content/uploads/Datenblaetter/EN/Sicherheitsbremsen/SITEMA-TI-B12-EN.pdf
+Hilti ETA-20/0541, verificación de compatibilidad del sistema en concreto fisurado
+https://www.hilti.com.my/medias/sys_master/documents/h7b/h99/10287040626718/ETA-20-0541-HIT-RE-500-V4-Anchor-EC2-100-years-Approval-document-ASSET-DOC-13313268.pdf#page=28
