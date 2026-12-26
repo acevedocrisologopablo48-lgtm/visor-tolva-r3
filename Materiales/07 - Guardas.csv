@@ -20,7 +20,7 @@ G-18;GD-07;Techo de cadena;1;A36;4;150;666;Cierre liso;Cubrir el extremo superio
 G-19;GD-07;Dorso de cadena;1;A36;4;142;1222;Entre costados;Al ras del canto posterior, entre base y techo.;5,4487
 G-20;GD-07;Registro frontal;1;A36;4;140;1220;6 × Ø6,8;Centrar entre costados. Juego 1 por canto.;5,3563
 G-21;GD-08;Listón de registro;2;A36;12;16;1180;3 × M6 × 1;Ejes a 6 del borde interior. Montar en espejo, a 25 sobre la base exterior.;1,7785
-G-22;GD-08;Media caña inferior;2;A36;4;436,68;281;Rolar 180° · Ri 137;Taco a 20 del extremo derecho. Cercar el accionamiento antes de operar.;3,8530
+G-22;GD-08;Media caña inferior;2;A36;4;436,68;293;Rolar 180° · Ri 137;Eje del taco a 32 del borde hacia el K87. Luz nominal de 2 al reductor.;4,0176
 G-23;GD-08;Media caña superior;2;A36;4;298,45;186;Rolar 180° · Ri 93;Dos mitades, una en espejo. Eje del taco a 48 del extremo derecho.;1,7431
 G-24;GD-08;Taco inferior;2;A36;26;28;81,04;R141 · M8 × 1,25;Roscar 19 de profundidad desde la cara plana, centrado. Borde corto a 16 del plano de junta.;0,4428
 G-25;GD-08;Taco superior;2;A36;16;28;58,55;R97 · M8 × 1,25;Roscar 19 de profundidad desde la cara plana, centrado. Borde corto a 16 del plano de junta.;0,1869
