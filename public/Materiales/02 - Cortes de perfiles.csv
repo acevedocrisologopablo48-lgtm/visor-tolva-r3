@@ -7,8 +7,8 @@ Larguero inclinado;A572 Gr. 50;H 150×150×7×10;4;2312,891;Corte a 36° de la e
 Larguero lateral;A572 Gr. 50;H 150×150×7×10;2;1923,758;Corte a 18,02° de la escuadra
 Viga delantera;A572 Gr. 50;H 300×150×6,5×9;1;4030;
 Viga trasera;A572 Gr. 50;H 300×150×6,5×9;1;5190;
-Templador de costado, ala interior;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;2006,261;Corte compuesto · extremos paralelos
-Templador de costado, ala exterior;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;2024,685;Corte compuesto · extremos paralelos
+Templador de costado, ala exterior;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;2006,261;Corte compuesto · extremos paralelos
+Templador de costado, ala interior;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;2024,685;Corte compuesto · extremos paralelos
 Templador trasero;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;5083,79;Corte a 15,17° de la escuadra
 Ménsula inferior del pórtico;S355J2H;Tubo 100×100×10;2;407;
 Ménsula superior del pórtico;S355J2H;Tubo 100×100×10;2;487;

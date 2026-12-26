@@ -1,0 +1,40 @@
+﻿Marca;Plano;Pieza;Material;Cantidad;Envolvente de pieza terminada (mm);Masa total kg;Módulo SolidWorks;N.º de sólido en control;Archivos de detalle
+A01;AX-01;Cartela de pie;A572 Gr. 50;8;220 × 100 × 20;14,95;RM6_002;30 / 31 / 32 / 33 / 34 / 35 / 36 / 37;A01-01.step · A01-02.step · A01-03.step · A01-04.step · A01-05.step · A01-06.step · A01-07.step · A01-08.step
+A02;AX-01;Asiento de riostra;A572 Gr. 50;2;240 × 144 × 20;4,42;RM6_036;1 / 0;A02-01.step · A02-02.step
+A03;AX-01;Enlace de guía;A572 Gr. 50;2;100 × 80 × 20;2,51;RM6_002;38 / 39;A03-01.step · A03-02.step
+A04;AX-01;Apoyo escalonado;A572 Gr. 50;2;225 × 207 × 50;36,24;RM6_002;44 / 45;A04-01.step · A04-02.step
+A05;AX-01;Apoyo superior;A572 Gr. 50;2;250 × 210 × 40;32,97;RM6_002;46 / 47;A05-01.step · A05-02.step
+A06;AX-01;Enlace de poste;A572 Gr. 50;2;207 × 130 × 40;16,9;RM6_001;52 / 53;A06-01.step · A06-02.step
+A07;AX-01;Cierre de pórtico;A572 Gr. 50;2;2040 × 200 × 12,7;81,35;RM6_001;54 / 55;A07-01.step · A07-02.step
+A08;AX-02;Asiento delantero;A572 Gr. 50;1;2500 × 108,98 × 29;56,03;RM6_002;48;A08.step
+A09;AX-02;Cuña delantera;A572 Gr. 50;1;2500 × 48 × 34,87;16,43;RM6_002;49;A09.step
+A10;AX-02;Asiento posterior;A572 Gr. 50;1;4520 × 108,98 × 33;113,57;RM6_002;50;A10.step
+A11;AX-02;Cuña posterior;A572 Gr. 50;1;4520 × 27 × 19,62;9,4;RM6_002;51;A11.step
+A12;AX-03;Costado alto;A572 Gr. 50;2;70 × 54 × 53;2,31;RM6_002;59 / 52;A12-01.step · A12-02.step
+A13;AX-03;Costado central alto;A572 Gr. 50;2;70 × 54 × 53;2,25;RM6_002;60 / 53;A13-01.step · A13-02.step
+A14;AX-03;Costado central bajo;A572 Gr. 50;2;70 × 54 × 53;2,24;RM6_002;61 / 54;A14-01.step · A14-02.step
+A15;AX-03;Costado bajo;A572 Gr. 50;2;70 × 54 × 53;2,41;RM6_002;62 / 55;A15-01.step · A15-02.step
+A16;AX-03;Enlace lateral;A572 Gr. 50;2;80 × 44 × 42;1,84;RM6_002;63 / 56;A16-01.step · A16-02.step
+A17;AX-03;Remate trasero;A572 Gr. 50;2;80 × 45 × 43;1,78;RM6_002;64 / 57;A17-01.step · A17-02.step
+A18;AX-03;Extremo de salida;A572 Gr. 50;2;79 × 50 × 42;1,99;RM6_002;65 / 58;A18-01.step · A18-02.step
+A19;AX-04;Tope de guía;A572 Gr. 50;2;90 × 90 × 25;3,18;RM6_005;13 / 6;A19-01.step · A19-02.step
+A20;AX-04;Apoyo fijo;A572 Gr. 50;1;74 × 67,8 × 54;2,13;RM6_017;5;A20.step
+A21;AX-04;Apoyo libre;A572 Gr. 50;1;75,8 × 74 × 54;2,38;RM6_017;8;A21.step
+A22;AX-04;Placa de enlace;A572 Gr. 50;2;164 × 110 × 12;3,4;RM6_017;9 / 6;A22-01.step · A22-02.step
+A23;AX-04;Separador de carril;A572 Gr. 50;8;68 × 36 × 34;5,23;RM6_005;2 / 3 / 4 / 5 / 9 / 10 / 11 / 12;A23-01.step · A23-02.step · A23-03.step · A23-04.step · A23-05.step · A23-06.step · A23-07.step · A23-08.step
+A24;AX-05;Carro inferior;A572 Gr. 50;2;173 × 144,5 × 120;14,27;RM6_047;5 / 0;A24-01.step · A24-02.step
+A25;AX-05;Carro superior;A572 Gr. 50;2;146 × 143,5 × 72;10,78;RM6_047;7 / 2;A25-01.step · A25-02.step
+A26;AX-05;Patín de respaldo;PE-UHMW;2;106 × 45 × 13,8;0,12;RM6_047;9 / 4;A26-01.step · A26-02.step
+A27;AX-05;Patín opuesto;PE-UHMW;2;106 × 45 × 13,8;0,12;RM6_047;15 / 12;A27-01.step · A27-02.step
+A28;AX-06;Inferior izquierdo;A572 Gr. 50;1;320 × 108 × 65,6;17,62;RM6_041;20;A28.step
+A29;AX-06;Inferior derecho;A572 Gr. 50;1;320 × 99 × 65,6;16,14;RM6_041;21;A29.step
+A30;AX-06;Superior izquierdo;A572 Gr. 50;1;320 × 94 × 56,1;13,07;RM6_041;22;A30.step
+A31;AX-06;Superior derecho;A572 Gr. 50;1;320 × 108 × 56,1;15,05;RM6_041;23;A31.step
+A32;AX-07;Puente de pedestal;A572 Gr. 50;1;310 × 100 × 12,7;3,09;RM6_041;27;A32.step
+A33;AX-07;Soporte de caja;A572 Gr. 50;2;150 × 65 × 30;4,46;RM6_041;28 / 29;A33-01.step · A33-02.step
+A34;AX-07;Soporte de guarda;A572 Gr. 50;1;108 × 25,4 × 22;0,45;RM6_041;30;A34.step
+A35;AX-07;Calce izquierdo;A572 Gr. 50;1;260 × 108 × 3;0,66;RM6_041;31;A35.step
+A36;AX-07;Calce derecho;A572 Gr. 50;1;260 × 99 × 3;0,61;RM6_041;32;A36.step
+A37;AX-07;Calce de motor;A572 Gr. 50;1;260 × 230 × 3;1,37;RM6_041;33;A37.step
+A38;AX-08;Soporte trasero;A572 Gr. 50;1;482 × 105 × 88,78;5,63;RM6_041;34;A38.step
+A39;AX-08;Soporte delantero;A572 Gr. 50;1;482 × 218,78 × 105;7,75;RM6_041;35;A39.step
