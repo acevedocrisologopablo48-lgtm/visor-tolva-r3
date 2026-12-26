@@ -1,0 +1,37 @@
+﻿Ubicación;Material;Perfil en mm o pulgadas;Cantidad;Largo entre puntas mm;Corte
+Poste delantero;A572 Gr. 50;H 150×150×7×10;2;371,509;
+Poste trasero;A572 Gr. 50;H 150×150×7×10;2;1775,916;
+Travesaño inferior delantero;A572 Gr. 50;H 150×150×7×10;1;3730;
+Travesaño inferior trasero;A572 Gr. 50;H 150×150×7×10;1;4890;
+Larguero inclinado;A572 Gr. 50;H 150×150×7×10;4;2312,891;Corte a 36° de la escuadra
+Larguero lateral;A572 Gr. 50;H 150×150×7×10;2;1923,758;Corte a 18,02° de la escuadra
+Viga delantera;A572 Gr. 50;H 300×150×6,5×9;1;4030;
+Viga trasera;A572 Gr. 50;H 300×150×6,5×9;1;5190;
+Templador de costado, ala interior;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;2006,261;Corte compuesto · extremos paralelos
+Templador de costado, ala exterior;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;2024,685;Corte compuesto · extremos paralelos
+Templador trasero;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;5083,79;Corte a 15,17° de la escuadra
+Ménsula inferior del pórtico;S355J2H;Tubo 100×100×10;2;407;
+Ménsula superior del pórtico;S355J2H;Tubo 100×100×10;2;487;
+Montante inferior del pórtico;S355J2H;Tubo 100×100×10;2;1390;
+Montante superior del pórtico;S355J2H;Tubo 100×100×10;2;745;
+Apoyo del eje transversal;S355J2H;Tubo 100×100×10;2;343;
+Puntal inclinado;S355J2H;Tubo 250×150×8;2;2002,642;7,63° de la escuadra · entalle inferior
+Dintel;S355J2H;Tubo 250×150×8;1;3300;
+Travesaño alto;S355J2H;Tubo 250×150×8;1;3220;
+Poste de guía;S355J2H;Tubo 150×100×10;2;2380;
+Refuerzo horizontal de hoja;S355J2H;Tubo 100×80×5;5;2788;
+Montante de hoja;S460NH · EN 10210;Tubo 120×60×10;2;1042;Radio exterior 15 · interior 5
+Columna de torre;S355J2H;Tubo 140×140×10;2;1910;
+Patín corto de torre;S355J2H;Tubo 140×140×10;2;380;
+Patín largo de torre;S355J2H;Tubo 140×140×10;2;970;
+Ménsula de torre;S355J2H;Tubo 140×140×10;4;1050;
+Travesaño de base de torre;S355J2H;Tubo 140×140×10;2;630;
+Puente entre columnas;S355J2H;Tubo 140×140×10;3;130;
+Pedestal del motorreductor;S355J2H;Tubo 140×140×10;2;749,48;
+Parante del realce;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";12;456,5;
+Aro superior · trasera;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";1;5834,196;Ingletes
+Aro superior · 2 y 10;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;730,737;Ingletes
+Aro superior · 3 y 9;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;699,192;Ingletes
+Aro superior · 4 y 8;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;762,597;Ingletes
+Aro superior · 5 y 7;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";2;877,018;Ingletes
+Aro superior · delantera;A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8""";1;2969,35;Ingletes

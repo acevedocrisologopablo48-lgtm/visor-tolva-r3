@@ -1,0 +1,26 @@
+﻿Marca;Plano;Pieza;Cantidad;Acero;Espesor mm;Ancho de corte mm;Largo de corte mm;Operación;Montaje;Peso de corte unitario kg
+G-01;GD-03;Carcasa izquierda;1;A36;4;859,06;2736,2;L 394 × 473;Ala de 394 hacia la cuba. Unir G-03 al frente.;73,8079
+G-02;GD-03;Carcasa derecha;1;A36;4;859,06;2736,2;L 394 × 473 · Ø102;Paso de eje a 105 del canto y 1540,2 del pie. Unir G-03 al frente.;73,5517
+G-03;GD-03;Pestaña frontal;2;A36;4;42;2736,2;9 × Ø13 · al ras;A escuadra, al ras del costado. Eje a 19 del canto exterior.;3,5711
+G-04;GD-03;Cubierta superior;2;A36;4;538;477;Una por lado;Sobre carcasa. Retiro de 4 respecto al dorso.;8,0581
+G-05;GD-04;Tapa inferior;2;A36;4;704,06;915;L 178 × 534 · en espejo;3 × Ø13 a 15 del canto. Derecha arriba, izquierda abajo.;20,2160
+G-06;GD-04;Tapa central;2;A36;4;704,06;913;L 178 × 534 · en espejo;3 × Ø13 a 15 del canto. Derecha arriba, izquierda abajo.;19,6498
+G-07;GD-04;Tapa superior;2;A36;4;704,06;902,2;L 178 × 534 · en espejo;3 × Ø13 a 15 del canto. Derecha arriba, izquierda abajo.;19,9330
+G-08;GD-05;Pantalla de poste;2;A36;4;123,52;2380;Perfilar R15;Borde largo de 123,517 a 119. R15 en el espesor. Cara larga hacia la cuba.;9,2306
+G-09;GD-05;Cierre de eje;2;A36;4;170;164,52;Ø139 abierto · R15;Centro del paso a 85 del lateral y 87 de arriba. Rebajar el pie a 160 en dorso.;0,3863
+G-10;GD-05;Soporte lateral;4;A36;6;547,1;40;L 159 × 400;Dos por lado. Canto del ala larga al costado y ala corta hacia atrás.;1,0307
+G-11;GD-05;Pletina de fijación;2;A36;10;28;2720,2;9 × M12 × 1,75;Dos rebajes 40 × 6,5 a 227 y 2327 del pie. Serie de roscas desde el pie.;5,9790
+G-12;GD-06;Pantalla frontal;1;A36;4;1263,06;3040;L 227 × 1044;Pestaña de 227 hacia la cuba. Entre cierres G-13.;120,5670
+G-13;GD-06;Cierre lateral;2;A36;4;1044;245;Uno por lado;Canto de 1044 contra pantalla frontal.;2,9267
+G-14;GD-06;Oreja de unión;2;A36;6;211,19;80;Z 79 × 126 × 30;Ala de 79 contra G-13. Ala de 30 en el extremo opuesto.;0,7958
+G-15;GD-06;Faldón lateral;2;A36;4;788,02;65;Bisel de extremo;Largo exterior 758,154. Largo interior 788,016. Recorrer el bisel a lo ancho.;1,6083
+G-16;GD-07;Costado de cadena;2;A36;4;666;1222;Ø82 y Ø90;Entre G-17 y G-18. Ejes a 332 desde el dorso.;25,1900
+G-17;GD-07;Base de cadena;1;A36;4;150;666;4 × Ø9;Ventanas de 32,2 × 25,2 hacia el lado del tensor.;3,0779
+G-18;GD-07;Techo de cadena;1;A36;4;150;666;Cierre liso;Cubrir el extremo superior de ambos costados.;3,1369
+G-19;GD-07;Dorso de cadena;1;A36;4;142;1222;Entre costados;Al ras del canto posterior, entre base y techo.;5,4487
+G-20;GD-07;Registro frontal;1;A36;4;140;1220;6 × Ø6,8;Centrar entre costados. Juego 1 por canto.;5,3563
+G-21;GD-08;Listón de registro;2;A36;12;16;1180;3 × M6 × 1;Ejes a 6 del borde interior. Montar en espejo, a 25 sobre la base exterior.;1,7785
+G-22;GD-08;Media caña inferior;2;A36;4;436,68;281;Rolar 180° · Ri 137;Taco a 20 del extremo derecho. Cercar el accionamiento antes de operar.;3,8530
+G-23;GD-08;Media caña superior;2;A36;4;298,45;186;Rolar 180° · Ri 93;Dos mitades, una en espejo. Eje del taco a 48 del extremo derecho.;1,7431
+G-24;GD-08;Taco inferior;2;A36;26;28;81,04;R141 · M8 × 1,25;Roscar 19 de profundidad desde la cara plana, centrado. Borde corto a 16 del plano de junta.;0,4428
+G-25;GD-08;Taco superior;2;A36;16;28;58,55;R97 · M8 × 1,25;Roscar 19 de profundidad desde la cara plana, centrado. Borde corto a 16 del plano de junta.;0,1869

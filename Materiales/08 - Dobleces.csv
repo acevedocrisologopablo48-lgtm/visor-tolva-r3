@@ -1,0 +1,12 @@
+﻿Pieza;Cantidad;Espesor mm;Radio interior mm;Ángulo;Desarrollo mm;Centro de pliegue desde canto izquierdo mm;Sentido;Alas exteriores mm;Criterio
+G-01;1;4;6.0;90;859,06;390,03;Arriba;394 × 473;K 0,42
+G-02;1;4;6.0;90;859,06;390,03;Abajo;394 × 473;K 0,42
+G-05;2;4;6.0;90;704,06;174,03;Arriba / Abajo;178 × 534;K 0,42
+G-06;2;4;6.0;90;704,06;174,03;Arriba / Abajo;178 × 534;K 0,42
+G-07;2;4;6.0;90;704,06;174,03;Arriba / Abajo;178 × 534;K 0,42
+G-10;4;6;9.0;90;547,1;153,05;Arriba;159 × 400;K 0,42
+G-12;1;4;6.0;90;1263,06;223,03;Arriba;227 × 1044;K 0,42
+G-14;2;6;9.0;90;211,19;73,05;Abajo;79 × 126 × 30;K 0,42
+G-14;2;6;9.0;90;211,19;187,14;Arriba;79 × 126 × 30;K 0,42
+G-22;2;4;137;180;436,68;Continuo;Rolar;Ø exterior 282;Fibra media
+G-23;2;4;93;180;298,45;Continuo;Rolar;Ø exterior 194;Fibra media

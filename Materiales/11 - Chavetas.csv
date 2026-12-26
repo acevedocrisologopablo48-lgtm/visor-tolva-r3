@@ -1,0 +1,7 @@
+﻿Ubicación;Ø eje mm;Ancho h9;Altura;Largo total;Largo útil de cálculo;Profundidad eje;Profundidad cubo JS9;Luz radial mm;Par N·m;Corte MPa;Presión MPa con factor 1,5
+K87 · Chaveta de fábrica;60;18;11;110;66;7;4,4;0,4;760;21,32;143,94
+RUFLEX · Árbol inferior;70;20;12;75;75;7,5;4,9;0,4;760;14,48;96,51
+Piñón Z19;70;20;12;60;60;7,5;4,9;0,4;760;18,1;120,63
+Rueda Z45;80;22;14;60;60;9;5,4;0,4;1500;28,41;187,5
+Acople · Lado Ø75;75;20;12;34;34;7,5;4,9;0,4;1500;58,82;392,16
+Acople · Lado Ø80;80;22;14;43;43;9;5,4;0,4;1500;39,64;261,63
