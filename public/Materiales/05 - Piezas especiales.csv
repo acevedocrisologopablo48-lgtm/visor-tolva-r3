@@ -1,0 +1,51 @@
+﻿Plano;Pieza;Cant.;Envolvente en montaje (mm);Volumen (cm³);Archivo STEP
+ME-01;Terminal derecho;1;739 × 102 × 102;4403,013;ME-01 - Terminal derecho.step
+ME-01;Terminal izquierdo;1;581,3 × 102 × 102;3704,631;ME-01 - Terminal izquierdo.step
+ME-01;Tubo de sincronismo;1;3486 × 127 × 127;15873,774;ME-01 - Tubo de sincronismo.step
+ME-02;Arbol inferior;1;420 × 70 × 70;1597,401;ME-02 - Arbol inferior.step
+ME-02;Arbol superior;1;426 × 80 × 80;2122,071;ME-02 - Arbol superior.step
+ME-03;Aro del acople;1;89 × 89 × 10,5;18,593;ME-03 - Aro del acople.step
+ME-03;Aro derecho;1;89 × 89 × 18;9,599;ME-03 - Aro derecho.step
+ME-03;Aro izquierdo;1;90 × 90 × 6,5;4,380;ME-03 - Aro izquierdo.step
+ME-03;Disco de retencion;1;90 × 90 × 10;61,347;ME-03 - Disco de retencion.step
+ME-04;Caja fija;1;154 × 154 × 64,3;694,735;ME-04 - Caja fija.step
+ME-04;Caja libre;1;138 × 138 × 59;576,736;ME-04 - Caja libre.step
+ME-04;Tapa fija;1;152 × 152 × 7,5;90,330;ME-04 - Tapa fija.step
+ME-04;Tapa libre;1;136 × 136 × 19;86,802;ME-04 - Tapa libre.step
+ME-05;Asiento fijo der;1;187,3 × 150 × 25,4;705,571;ME-05 - Asiento fijo der.step
+ME-05;Asiento fijo izq;1;187,3 × 150 × 25,4;705,571;ME-05 - Asiento fijo izq.step
+ME-05;Asiento movil der;1;268 × 205 × 40;1432,533;ME-05 - Asiento movil der.step
+ME-05;Asiento movil izq;1;268 × 205 × 40;1432,533;ME-05 - Asiento movil izq.step
+ME-05;Cartela fija 1 der;1;149,6 × 112,3 × 12,7;106,681;ME-05 - Cartela fija 1 der.step
+ME-05;Cartela fija 1 izq;1;149,6 × 112,3 × 12,7;106,681;ME-05 - Cartela fija 1 izq.step
+ME-05;Cartela fija 2 der;1;149,6 × 112,3 × 12,7;106,681;ME-05 - Cartela fija 2 der.step
+ME-05;Cartela fija 2 izq;1;149,6 × 112,3 × 12,7;106,681;ME-05 - Cartela fija 2 izq.step
+ME-05;Respaldo fijo der;1;160 × 112,3 × 12,7;228,194;ME-05 - Respaldo fijo der.step
+ME-05;Respaldo fijo izq;1;160 × 112,3 × 12,7;228,194;ME-05 - Respaldo fijo izq.step
+ME-06;Aleta con radio der;1;200 × 150 × 12,7;351,218;ME-06 - Aleta con radio der.step
+ME-06;Aleta con radio izq;1;200 × 150 × 12,7;351,218;ME-06 - Aleta con radio izq.step
+ME-06;Aleta plana der;1;200 × 150 × 12,7;381,000;ME-06 - Aleta plana der.step
+ME-06;Aleta plana izq;1;200 × 150 × 12,7;381,000;ME-06 - Aleta plana izq.step
+ME-06;Brazo der;1;490 × 201 × 31,75;1161,733;ME-06 - Brazo der.step
+ME-06;Brazo izq;1;490 × 201 × 31,75;1161,733;ME-06 - Brazo izq.step
+ME-06;Cartela movil der;1;445 × 340 × 19;1795,737;ME-06 - Cartela movil der.step
+ME-06;Cartela movil izq;1;445 × 340 × 19;1795,737;ME-06 - Cartela movil izq.step
+ME-06;Mensula inferior der;1;222 × 61 × 44;595,848;ME-06 - Mensula inferior der.step
+ME-06;Mensula inferior izq;1;222 × 61 × 44;595,848;ME-06 - Mensula inferior izq.step
+ME-06;Mensula superior der;1;222 × 61 × 44;595,848;ME-06 - Mensula superior der.step
+ME-06;Mensula superior izq;1;222 × 61 × 44;595,848;ME-06 - Mensula superior izq.step
+ME-06;Nervio der;1;480 × 60 × 12,7;363,220;ME-06 - Nervio der.step
+ME-06;Nervio izq;1;480 × 60 × 12,7;363,220;ME-06 - Nervio izq.step
+ME-06;Oreja der;1;116 × 103 × 72;525,310;ME-06 - Oreja der.step
+ME-06;Oreja izq;1;116 × 103 × 72;525,310;ME-06 - Oreja izq.step
+ME-07;Guia der;1;1549 × 80 × 30;3671,796;ME-07 - Guia der.step
+ME-07;Guia izq;1;1549 × 80 × 30;3671,796;ME-07 - Guia izq.step
+ME-07;Respaldo guia der;1;1549 × 50 × 21;1601,116;ME-07 - Respaldo guia der.step
+ME-07;Respaldo guia izq;1;1549 × 50 × 21;1601,116;ME-07 - Respaldo guia izq.step
+ME-07;Soporte cremallera der;1;1130 × 79 × 19;1671,955;ME-07 - Soporte cremallera der.step
+ME-07;Soporte cremallera izq;1;1130 × 79 × 19;1671,955;ME-07 - Soporte cremallera izq.step
+ME-08;Base del motorreductor;1;460 × 330 × 25,4;3813,867;ME-08 - Base del motorreductor.step
+ME-08;Cartela inferior der;1;760 × 491,88 × 34;6355,090;ME-08 - Cartela inferior der.step
+ME-08;Cartela inferior izq;1;760 × 491,88 × 34;6355,090;ME-08 - Cartela inferior izq.step
+ME-08;Cartela superior der;1;760 × 615 × 34;7945,800;ME-08 - Cartela superior der.step
+ME-08;Cartela superior izq;1;760 × 615 × 34;7945,800;ME-08 - Cartela superior izq.step

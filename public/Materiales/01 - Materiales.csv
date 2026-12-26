@@ -1,0 +1,125 @@
+﻿Material o referencia;Medidas en mm;Cantidad;Unidad;Uso
+A572 Gr. 50;H 150×150×7×10 × 6000;5;barra;12 cortes
+A572 Gr. 50;H 300×150×6,5×9 × 6000;2;barra;2 cortes
+S355J2H;Tubo 100×100×10 × 6000;2;barra;10 cortes
+S355J2H;Tubo 250×150×8 × 6000;2;barra;4 cortes
+S355J2H;Tubo 100×80×5 × 6000;3;barra;5 cortes
+S355J2H;Tubo 140×140×10 × 6000;3;barra;17 cortes
+S460NH EN 10210;Tubo 120×60×10 × 6000;1;barra;2 cortes · R15 / R5
+S355J2H;Tubo 150×100×10 × 6000;1;barra;2 cortes
+A36;"Ángulo 2 1/2"" × 2 1/2"" × 3/8"" × 6000";7;barra;28 cortes
+A36;1.500 × 6.000 × 12,7;1;plancha;Receptor · R-01 a R-03 · ver 06
+A36;1.220 × 2.440 × 6,35;3;plancha;Realce · P-01 a P-14 · ver 06
+A572 Gr. 50;1500 × 6000 × 20;3;plancha;4 piezas · Fondo · ver 06
+A572 Gr. 50;1500 × 6000 × 12;3;plancha;27 piezas · Cuba, tramo 5 y hoja · ver 06
+A572 Gr. 50;130 × 371,51 × 12,7;4;pieza;Postes delanteros
+A572 Gr. 50;130 × 1035 × 12,7;2;pieza;Postes traseros
+A572 Gr. 50;130 × 220 × 12,7;2;pieza;Postes traseros
+A572 Gr. 50;180 × 282 × 12,7;16;pieza;Marcos
+A572 Gr. 50;380 × 282 × 12,7;4;pieza;Marcos
+A572 Gr. 50;130 × 2298,36 × 12,7;8;pieza;Cierres · BA-03
+S690QL;445 × 340 × 19;2;cartela;Raíz pasante de 340, extremo 45. Mecanizar desde 20 mm.
+A572 Gr. 50;1.130 × 79 × 19;2;pieza;Soporte de cremallera. Acabar desde 20.
+S690QL;200 × 150 × 12,7;4;aleta;Unión del brazo. Mecanizar desde 15 mm.
+S690QL;490 × 201 × 31,75;2;pieza;Brazo. Mecanizar desde 32 mm.
+A572 Gr. 50;1.870 × 1.100 × 40;1;placa;Torre
+A572 Gr. 50;600 × 500 × 60;2;placa;Pies traseros
+A572 Gr. 50;1.000 × 600 × 60;2;placa;Placas delanteras · 5 × Ø22 por placa
+S690QL · Fy ≥ 650 MPa a 60 mm;1.500 × 1.000 × 60;1;recorte;Dos almas, cuatro diafragmas · BA-05
+Aporte de bajo hidrógeno;FEXX ≥ 490 MPa;1;lote;Uniones de perfiles H y placas base
+ESAB Atom Arc 12018 o equivalente;E12018M · Fu ≥ 830 y Fy ≥ 690 MPa;1;lote;Aletas de la hoja · CP-02
+S690QL · Fy ≥ 690 MPa;222 × 61 × 44;4;pieza;Ménsulas de hoja · desde 45 · CP-02
+Acero · Fy ≥ 690 MPa;116 × 103 × 72;2;pieza;Orejas de hoja · CP-02
+S690QL;268 × 205 × 40;2;pieza;Asientos móviles · CP-04
+S690QL;480 × 60 × 12,7;2;pieza;Nervios de brazo · desde 15
+S690QL;187,3 × 150 × 25,4;2;asiento;Asientos fijos · desde 32 · CP-04
+A572 Gr. 50;112,3 × 160 × 12,7;2;respaldo;Apoyo del freno · CP-04
+A572 Gr. 50;149,6 × 112,3 × 12,7;4;cartela triangular;Doble a6 al respaldo y doble z8 al asiento
+PE-UHMW · TIVAR 88;12 mm;53;paño;Cuba · L-01 a L-53
+PE-UHMW · TIVAR 88;12 mm;3;paño;Hoja · H-01 a H-03
+42CrMo4 +QT;1549 × 80 × 30;2;pieza;Carril templado y revenido · CP-03
+A572 Gr. 50;1549 × 50 × 21;2;pieza;Respaldo · CP-03
+A572 Gr. 50;68 × 36 × 34;8;pieza;Apoyo · CP-03
+A572 Gr. 50;330 × 460 × 25,4;1;pieza;Motorreductor · TR-01
+A572 Gr. 50;760 × 615 × 34;2;pieza;Cartela superior de torre
+A572 Gr. 50;760 × 491,88 × 34;2;pieza;Cartela inferior de torre
+Hilti HAS-U 8.8 · 2223888;M20 × 400;10;juego;Pies delanteros. Cinco por placa. Empotramiento 280 desde el fondo del rebaje. Tuerca clase 8.
+Hilti Filling Set M20;Ø60 × 13;10;juego;Pies delanteros. Rellenar la holgura de la placa según ETA.
+HAS-U 8.8;M16 × 260, rosca completa;8;juego;Pies traseros. Cuatro por placa con tuerca y juego de relleno M16. Empotramiento 140.
+HAS-U clase 8.8;M20 × 260;4;juego;Torre con tuerca y arandela
+HIT-RE 500 V4;Resina de anclaje;22;punto;10 delanteros M20, 8 traseros M16, 4 de torre M20. Instalación a percusión. Ver interfaz civil.
+Concreto;42 MPa;15,664;m³;Volumen CAD de platea sin merma
+Mortero sin retracción;20 mm;87,87;litro;Neto de los 5 rebajes
+Acero corrugado;5/8 pulg.;56;corte 7.150;Platea, dos caras, hipótesis civil
+Acero corrugado;5/8 pulg.;100;corte 4.000;Platea, dos caras, hipótesis civil
+42CrMo4 +QT;Ø127 × Ø101,6 × 3486;1;pieza;Tubo · ME-01
+42CrMo4 +QT;Ø102 × 581,3;1;pieza;Terminal izquierdo · ME-01
+42CrMo4 +QT;Ø102 × 739;1;pieza;Terminal derecho · ME-01
+42CrMo4 +QT;Ø80 × 426;1;pieza;Árbol superior · ME-02
+42CrMo4 +QT;Ø70 × 420;1;pieza;Árbol inferior · ME-02
+Salida del SEW K87;Ø60 m6 × 120 saliente;1;incluida;Incluida en el K87 · ME-02
+42CrMo4 +QT;Ø90 × 10;1;pieza;Disco · ME-03
+42CrMo4 +QT;Ø90 × 6,5;1;pieza;Aro izquierdo · ME-03
+42CrMo4 +QT;Ø89 × 18;1;pieza;Aro derecho · ME-03
+42CrMo4 +QT;Ø89 × 10,5;1;pieza;Aro de acople · ME-03
+A572 Gr. 50;154 × 154 × 64,3;1;pieza;Caja fija · ME-04
+A572 Gr. 50;138 × 138 × 59;1;pieza;Caja libre · ME-04
+A572 Gr. 50;152 × 152 × 7,5;1;pieza;Tapa fija · ME-04
+A572 Gr. 50;136 × 136 × 19;1;pieza;Tapa libre · ME-04
+SEW K87 con BE5;2,2 kW · i 126,91;1;juego;Motorreductor. Variador en el tablero.
+KTR RUFLEX 5 / ROTEX 90;1 TF · Ø60 H7 / Ø70 H7;1;juego;Chaveteros JS9 de 18 y 20 · Ajuste de par por ensayo
+Acople superior de acero, fluencia mínima 500 MPa;Ø75 / Ø80. Luz 12. Par nominal mínimo 2250 N·m;1;juego;Envolvente Ø170 × 120 a comprobar con referencia comercial
+Cadena ANSI 80-2;104 pasos × 25,4;1;juego;Dúplex
+Piñón Z19 80-2;Ø70;1;juego;Motriz
+Rueda Z45 80-2;Ø80;1;juego;Conducida
+Tensor para 80-2;Zapatas y soportes de tensor;2;juego;Uno por ramal
+Chumacera;Ø70;2;juego;Inferior
+Chumacera;Ø80;2;juego;Superior
+ATLANTA 24 89 420;m8 Z20 · Ø85 H6;2;juego;Piñón de cremallera
+ATLANTA 80 80 125;Disco de contracción;2;juego;Sincronismo
+ATLANTA HPR 28 81 205;m8 · longitud útil 1130;2;juego;Cremallera
+SKF 32016 X/DF;Apoyo fijo · Ø80;1;juego;Izquierdo
+SKF NKI 80/35;Apoyo libre · Ø80;1;juego;Derecho
+SKF KRVE 52 PPA;Ø52;8;juego;Rodillos de guía
+SITEMA KSE 022 02;Ø22 · 10 kN;2;ud.;Incluye portadetectores
+SITEMA STB 022 01;M20 × 1,5 · 8 M8;2;ud.;Soporte flotante superior
+Barra para KSE · Re ≥ 580 MPa;Ø22 h6 × 1619,5;2;ud.;56 HRC mín. a 1 mm · extremo M20 × 1,5 según STB
+SITEMA SiBox SB 20 1 KSE 22/S;Parametrizada por SITEMA;2;ud.;Desmagnetización y supervisión de los frenos
+Sensor inductivo enrasable NA;M12 × 1 · alcance nominal 2 mm;4;ud.;S1 y S2 · NHT de fábrica · M12 L70
+Medición de par;Con registro de pico y parada;1;juego;Eje común
+Control de seguridad;Vigilancia independiente de movimiento y sustentación de la hoja;1;conjunto;STO, BE5 y dos SiBox · par ≤ 10 ms · conmutación ≤ 70 ms · cierre final ≤ 3 mm/s
+ABB ACS580-01-07A3-4;3 kW · 7,2 A · 400 V · STO de dos canales;1;ud.;Variador para SEW de 2,2 kW · STO interno ≤ 5 ms
+Chaveta B · 42CrMo4 QT;20 × 12 × 34;1;ud.;Extremos planos · Re ≥ 500 MPa
+Chaveta B · 42CrMo4 QT;20 × 12 × 60;1;ud.;Extremos planos · Re ≥ 500 MPa
+Chaveta B · 42CrMo4 QT;22 × 14 × 43;1;ud.;Extremos planos · Re ≥ 500 MPa
+Chaveta B · 42CrMo4 QT;22 × 14 × 60;1;ud.;Extremos planos · Re ≥ 500 MPa
+Chaveta de salida K87;18 × 11 × 110;1;incluida;Suministro SEW · A 5 del extremo
+Chaveta B · 42CrMo4 QT;20 × 12 × 75;1;ud.;RUFLEX · Re ≥ 500 MPa
+Buje de hombro 316;M6;69;ud.;24 en cuba y 45 en hoja
+Buje de hombro 316;M8;403;ud.;Cuba
+Tornillo ISO 10642 clase 8.8;M6 × 35;69;ud.;24 en cuba y 45 en hoja
+Tornillo ISO 10642 clase 8.8;M8 × 40;175;ud.;Cuba
+Tornillo ISO 10642 clase 8.8;M8 × 50;228;ud.;Cuba
+Tuerca ISO 7040 y arandela ISO 7089;M6;69;juego;Cuba y hoja
+Tuerca ISO 7040 y arandela ISO 7089;M8;403;juego;Cuba
+Tornillo de guía 10.9 con arandela;M16 × 55;12;juego;Guías
+Tornillo de cremallera 10.9 con arandela;M16 × 50;10;juego;Cremalleras
+Tornillo de guarda con arandela;M12 × 20;18;juego;Resguardos
+Tornillo de tapa;M6 × 20;8;ud.;Tapas de rodamiento
+Tornillo de patín;M6;8;ud.;Guías
+Tornillo del freno;M6 × 40;12;ud.;6 por KSE · Entrada nominal 10 en 11
+Tornillo de suspensión;M8 · 10.9;16;incluidos;8 por soporte STB
+Tornillo de chumacera;M20 × 60;8;juego;Comprobar espesor de pie
+Fijación del motorreductor;M20;4;juego;Placa de motor
+Tornillo de tapa de cadena;M6;6;ud.;Transmisión
+Fijación de guardas;M8;8;juego;Acople y cadena
+Fijación de tensor;M10;4;ud.;Dos por tensor
+Portadetectores KSE 22;Sensor M12;4;incluidos;Suministro KSE · 2 por freno
+A36 · Guardas;1500 × 6000 × 4;3;plancha;31 recortes · Ver 10
+A36 · Soporte lateral;548 × 40 × 6,35;4;recorte;G-10 · Acabar a 6 antes del corte o plegado
+A36 · Oreja de unión;212 × 80 × 6,35;2;recorte;G-14 · Acabar a 6 antes del corte o plegado
+A36 · Pletina de fijación;28 × 2721 × 12,7;2;recorte;G-11 · Acabar a 10 antes del corte o plegado
+A36 · Listón de registro;16 × 1180 × 12,7;2;recorte;G-21 · Acabar a 12 antes del corte o plegado
+A36 · Taco superior;28 × 59 × 19,05;2;recorte;G-25 · Acabar a 16 antes del corte o plegado
+A36 · Taco inferior;28 × 82 × 31,75;2;recorte;G-24 · Acabar a 26 antes del corte o plegado
+Resguardo perimetral de accionamiento;Fijo y acceso enclavado;1;conjunto;Instalación de planta · dimensionar accesos y distancias en sitio

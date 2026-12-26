@@ -2,12 +2,16 @@
 
 [Abrir visor](https://acevedocrisologopablo48-lgtm.github.io/visor-tolva-r3/)
 
-- Modelo SolidWorks R25 con motorreductor, limitador, cadena #80-2 y las dos cremalleras.
-- Vista de la unión superior, cálculo de captura con uno o dos frenos y cimentación enrasada independiente.
-- Vista explosionada regulable por conjuntos y opción de ocultar las guardas.
-- Recorrido de la compuerta en vacío, arranque calculado a 6.000 kg y acceso del cucharón de 3,30 m.
-- Reproducción de las dos tandas de la simulación granular R17 con μ = 0,30.
-- Paquete SolidWorks y resultados de la revisión de ingeniería.
+## R26 S · Anclajes M20
+
+- Conjunto y vista explosionada con guardas desmontables en pantalla.
+- Transmisión con motorreductor, cadena 80-2 de 104 pasos, dos cremalleras y detalle de chavetas.
+- Reproducción de la descarga simulada y del recorrido en vacío.
+- [58 hojas de taller](public/Tolva%20de%20carbon%20-%20Taller%20A3.pdf), [listas de materiales](public/Materiales), [cortes y mecanizados](public/Cortes.zip) y [control de montaje](public/Control%20de%20montaje.csv).
+
+Consultar [las condiciones de montaje](https://acevedocrisologopablo48-lgtm.github.io/visor-tolva-r3/Montaje.html) antes de intervenir el equipo. Los detalles de los acoples y los asientos se incluyen en la carpeta `Interfaces` del ZIP. Para el mecanizado prevalecen estos detalles sobre las envolventes del conjunto general.
+
+El archivo `index.html` contiene los datos 3D comprimidos. La interacción está en `src/r26s.js`.
 
 ```sh
 npm ci
