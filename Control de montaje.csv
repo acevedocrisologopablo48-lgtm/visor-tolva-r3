@@ -1,5 +1,6 @@
 ﻿Fase;Control;Criterio;Responsable;Medición / evidencia;Resultado;Firma;Fecha
 Antes de montar;Aislamiento;Tolva vacía, cinta bloqueada y accionamiento consignado. Comprobar ausencia de energía y sostener la hoja con retención mecánica independiente dimensionada. Delimitar izaje.;Jefe de montaje;;;;
+Antes de montar;Terminales del eje · ME-01;Medir tubo y espigas a igual temperatura. Apriete diametral 0,069 a 0,126 mm. Registrar rugosidad y concentricidad. Calificar el procedimiento de montaje y comprobar ausencia de giro relativo.;Mecanizado / Calidad;;;;
 Antes de montar;Platea independiente;520 mm, concreto de 42 MPa. Verificar armado, curado, terreno, contacto parcial y mortero. Contrastar 109,83 kPa en impacto y 159,62 kPa en sensibilidad con el informe civil.;Obra civil;;;;
 Antes de montar;Fijación a la platea;10 M20 × 400 delanteros con 280 de empotramiento, 8 M16 × 260 atrás con 140 y 4 M20 × 260 en torre con 160. Registrar limpieza, lote, curado y apriete según ficha Hilti y temperatura.;Obra civil;;;;
 Taller;Uniones críticas;Certificados de colada, límites elásticos a espesor real y procedimiento de soldadura aprobado. Inspeccionar la penetración completa al pie y el control ultrasónico indicado en BA-05.;Calidad;;;;

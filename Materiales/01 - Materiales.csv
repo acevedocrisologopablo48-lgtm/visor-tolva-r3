@@ -39,7 +39,7 @@ PE-UHMW · TIVAR 88;12 mm;53;paño;Cuba · L-01 a L-53
 PE-UHMW · TIVAR 88;12 mm;3;paño;Hoja · H-01 a H-03
 42CrMo4 +QT;1549 × 80 × 30;2;pieza;Carril templado y revenido · CP-03
 A572 Gr. 50;1549 × 50 × 21;2;pieza;Respaldo · CP-03
-A572 Gr. 50;68 × 36 × 34;8;pieza;Apoyo · CP-03
+A572 Gr. 50;68 × 36 × 34;8;pieza;A23 · Apoyo · CP-03 y AX · incluido en la lista 13
 A572 Gr. 50;330 × 460 × 25,4;1;pieza;Motorreductor · TR-01
 A572 Gr. 50;760 × 615 × 34;2;pieza;Cartela superior de torre
 A572 Gr. 50;760 × 491,88 × 34;2;pieza;Cartela inferior de torre
@@ -53,8 +53,8 @@ Mortero sin retracción;20 mm;87,87;litro;Neto de los 5 rebajes
 Acero corrugado;5/8 pulg.;56;corte 7.150;Platea, dos caras, hipótesis civil
 Acero corrugado;5/8 pulg.;100;corte 4.000;Platea, dos caras, hipótesis civil
 42CrMo4 +QT;Ø127 × Ø101,6 × 3486;1;pieza;Tubo · ME-01
-42CrMo4 +QT;Ø102 × 581,3;1;pieza;Terminal izquierdo · ME-01
-42CrMo4 +QT;Ø102 × 739;1;pieza;Terminal derecho · ME-01
+42CrMo4 +QT;Ø110 × 600;1;pieza;Terminal izquierdo · ME-01 · Largo final 581,3 · Espiga Ø102 t6
+42CrMo4 +QT;Ø110 × 750;1;pieza;Terminal derecho · ME-01 · Largo final 739 · Espiga Ø102 t6
 42CrMo4 +QT;Ø80 × 426;1;pieza;Árbol superior · ME-02
 42CrMo4 +QT;Ø70 × 420;1;pieza;Árbol inferior · ME-02
 Salida del SEW K87;Ø60 m6 × 120 saliente;1;incluida;Incluida en el K87 · ME-02
@@ -95,8 +95,8 @@ Chaveta B · 42CrMo4 QT;22 × 14 × 43;1;ud.;Extremos planos · Re ≥ 500 MPa
 Chaveta B · 42CrMo4 QT;22 × 14 × 60;1;ud.;Extremos planos · Re ≥ 500 MPa
 Chaveta de salida K87;18 × 11 × 110;1;incluida;Suministro SEW · A 5 del extremo
 Chaveta B · 42CrMo4 QT;20 × 12 × 75;1;ud.;RUFLEX · Re ≥ 500 MPa
-Buje de hombro 316;M6;69;ud.;24 en cuba y 45 en hoja
-Buje de hombro 316;M8;403;ud.;Cuba
+Buje de hombro 316;M6;69;ud.;24 en cuba y 45 en hoja · BU-01 · B1 · Largo 11,4
+Buje de hombro 316;M8;403;ud.;Cuba · BU-01 · B2 · Largo 11,4
 Tornillo ISO 10642 clase 8.8;M6 × 35;69;ud.;24 en cuba y 45 en hoja
 Tornillo ISO 10642 clase 8.8;M8 × 40;175;ud.;Cuba
 Tornillo ISO 10642 clase 8.8;M8 × 50;228;ud.;Cuba
@@ -106,13 +106,13 @@ Tornillo de guía 10.9 con arandela;M16 × 55;12;juego;Guías
 Tornillo de cremallera 10.9 con arandela;M16 × 50;10;juego;Cremalleras
 Tornillo de guarda con arandela;M12 × 20;18;juego;Resguardos
 Tornillo de tapa;M6 × 20;8;ud.;Tapas de rodamiento
-Tornillo de patín;M6;8;ud.;Guías
+Tornillo de patín;M6 × 50;8;ud.;Guías
 Tornillo del freno;M6 × 40;12;ud.;6 por KSE · Entrada nominal 10 en 11
 Tornillo de suspensión;M8 · 10.9;16;incluidos;8 por soporte STB
 Tornillo de chumacera;M20 × 60;8;juego;Comprobar espesor de pie
-Fijación del motorreductor;M20;4;juego;Placa de motor
-Tornillo de tapa de cadena;M6;6;ud.;Transmisión
-Fijación de guardas;M8;8;juego;Acople y cadena
+Fijación del motorreductor;M20 × 80;4;juego;Placa de motor · Tuerca y dos arandelas
+Tornillo de tapa de cadena;M6 × 15;6;ud.;Transmisión · Longitud nominal del modelo
+Fijación de guardas;M8 × 40;4;juego;Acoples
 Fijación de tensor;M10;4;ud.;Dos por tensor
 Portadetectores KSE 22;Sensor M12;4;incluidos;Suministro KSE · 2 por freno
 A36 · Guardas;1500 × 6000 × 4;3;plancha;31 recortes · Incluye 2 G-22 de 436,68 × 293 · Ver 10
@@ -123,3 +123,43 @@ A36 · Listón de registro;16 × 1180 × 12,7;2;recorte;G-21 · Acabar a 12 ante
 A36 · Taco superior;28 × 59 × 19,05;2;recorte;G-25 · Acabar a 16 antes del corte o plegado
 A36 · Taco inferior;28 × 82 × 31,75;2;recorte;G-24 · Acabar a 26 antes del corte o plegado
 Resguardo perimetral de accionamiento;Fijo y acceso enclavado;1;conjunto;Instalación de planta · dimensionar accesos y distancias en sitio
+Fijación de guardas;M8 pasante;4;juego;Caja de cadena · Verificar largo de apriete con arandelas y tuerca
+Tornillo de cabeza cilíndrica;M16 × 2 × 30;1;ud.;Disco de retención · ME-03 · Entrada 19,8
+A572 Gr. 50;220 × 100 × 20;8;pieza;A01 · Cartela de pie · AX-01 · Medida terminada
+A572 Gr. 50;240 × 144 × 20;2;pieza;A02 · Asiento de riostra · AX-01 · Medida terminada
+A572 Gr. 50;100 × 80 × 20;2;pieza;A03 · Enlace de guía · AX-01 · Medida terminada
+A572 Gr. 50;225 × 207 × 50;2;pieza;A04 · Apoyo escalonado · AX-01 · Medida terminada
+A572 Gr. 50;250 × 210 × 40;2;pieza;A05 · Apoyo superior · AX-01 · Medida terminada
+A572 Gr. 50;207 × 130 × 40;2;pieza;A06 · Enlace de poste · AX-01 · Medida terminada
+A572 Gr. 50;2040 × 200 × 12,7;2;pieza;A07 · Cierre de pórtico · AX-01 · Medida terminada
+A572 Gr. 50;2500 × 108,98 × 29;1;pieza;A08 · Asiento delantero · AX-02 · Medida terminada
+A572 Gr. 50;2500 × 48 × 34,87;1;pieza;A09 · Cuña delantera · AX-02 · Medida terminada
+A572 Gr. 50;4520 × 108,98 × 33;1;pieza;A10 · Asiento posterior · AX-02 · Medida terminada
+A572 Gr. 50;4520 × 27 × 19,62;1;pieza;A11 · Cuña posterior · AX-02 · Medida terminada
+A572 Gr. 50;70 × 54 × 53;2;pieza;A12 · Costado alto · AX-03 · Medida terminada
+A572 Gr. 50;70 × 54 × 53;2;pieza;A13 · Costado central alto · AX-03 · Medida terminada
+A572 Gr. 50;70 × 54 × 53;2;pieza;A14 · Costado central bajo · AX-03 · Medida terminada
+A572 Gr. 50;70 × 54 × 53;2;pieza;A15 · Costado bajo · AX-03 · Medida terminada
+A572 Gr. 50;80 × 44 × 42;2;pieza;A16 · Enlace lateral · AX-03 · Medida terminada
+A572 Gr. 50;80 × 45 × 43;2;pieza;A17 · Remate trasero · AX-03 · Medida terminada
+A572 Gr. 50;79 × 50 × 42;2;pieza;A18 · Extremo de salida · AX-03 · Medida terminada
+A572 Gr. 50;90 × 90 × 25;2;pieza;A19 · Tope de guía · AX-04 · Medida terminada
+A572 Gr. 50;74 × 67,8 × 54;1;pieza;A20 · Apoyo fijo · AX-04 · Medida terminada
+A572 Gr. 50;75,8 × 74 × 54;1;pieza;A21 · Apoyo libre · AX-04 · Medida terminada
+A572 Gr. 50;164 × 110 × 12;2;pieza;A22 · Placa de enlace · AX-04 · Medida terminada
+A572 Gr. 50;173 × 144,5 × 120;2;pieza;A24 · Carro inferior · AX-05 · Medida terminada
+A572 Gr. 50;146 × 143,5 × 72;2;pieza;A25 · Carro superior · AX-05 · Medida terminada
+PE-UHMW;106 × 45 × 13,8;2;pieza;A26 · Patín de respaldo · AX-05 · Medida terminada
+PE-UHMW;106 × 45 × 13,8;2;pieza;A27 · Patín opuesto · AX-05 · Medida terminada
+A572 Gr. 50;320 × 108 × 65,6;1;pieza;A28 · Inferior izquierdo · AX-06 · Medida terminada
+A572 Gr. 50;320 × 99 × 65,6;1;pieza;A29 · Inferior derecho · AX-06 · Medida terminada
+A572 Gr. 50;320 × 94 × 56,1;1;pieza;A30 · Superior izquierdo · AX-06 · Medida terminada
+A572 Gr. 50;320 × 108 × 56,1;1;pieza;A31 · Superior derecho · AX-06 · Medida terminada
+A572 Gr. 50;310 × 100 × 12,7;1;pieza;A32 · Puente de pedestal · AX-07 · Medida terminada
+A572 Gr. 50;150 × 65 × 30;2;pieza;A33 · Soporte de caja · AX-07 · Medida terminada
+A572 Gr. 50;108 × 25,4 × 22;1;pieza;A34 · Soporte de guarda · AX-07 · Medida terminada
+A572 Gr. 50;260 × 108 × 3;1;pieza;A35 · Calce izquierdo · AX-07 · Medida terminada
+A572 Gr. 50;260 × 99 × 3;1;pieza;A36 · Calce derecho · AX-07 · Medida terminada
+A572 Gr. 50;260 × 230 × 3;1;pieza;A37 · Calce de motor · AX-07 · Medida terminada
+A572 Gr. 50;482 × 105 × 88,78;1;pieza;A38 · Soporte trasero · AX-08 · Medida terminada
+A572 Gr. 50;482 × 218,78 × 105;1;pieza;A39 · Soporte delantero · AX-08 · Medida terminada
